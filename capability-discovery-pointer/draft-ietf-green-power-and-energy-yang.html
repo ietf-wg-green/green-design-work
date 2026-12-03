@@ -14,7 +14,7 @@
 monitoring and control of devices within or connected to communication
 networks. 
     " name="description">
-<meta content="xml2rfc 3.34.1" name="generator">
+<meta content="xml2rfc 3.35.0" name="generator">
 <meta content="Internet-Draft" name="keyword">
 <meta content="GREEN" name="keyword">
 <meta content="YANG" name="keyword">
@@ -22,19 +22,19 @@ networks.
 <meta content="Energy" name="keyword">
 <meta content="draft-ietf-green-power-and-energy-yang-latest" name="ietf.draft">
 <!-- Generator version information:
-  xml2rfc 3.34.1
-    Python 3.14.8
-    ConfigArgParse 1.8.0
+  xml2rfc 3.35.0
+    Python 3.14.10
+    ConfigArgParse 1.10.1
     google-i18n-address 3.1.1
     intervaltree 3.2.1
     Jinja2 3.1.6
     lxml 6.1.1
     natsort 8.4.0
-    platformdirs 4.13.4
+    platformdirs 4.14.7
     pycountry 24.6.1
     PyYAML 6.0.3
     requests 2.33.1
-    wcwidth 0.9.2
+    wcwidth 0.9.4
 -->
 <link href="draft-ietf-green-power-and-energy-yang.xml" rel="alternate" type="application/rfc+xml">
 <link href="#copyright" rel="license">
@@ -1035,7 +1035,7 @@ svg {
   & :is([stroke="white"], [stroke^="#fff"]) {
     stroke: var(--background-color);
   }
-  & :is([fill="black"], [fill^="#000"], :not([fill])) {
+  & :is([fill="black"], [fill^="#000"], :not([fill], [fill] *)) {
     fill: var(--text-color);
   }
   & :is([fill="white"], [fill^="#fff"]) {
@@ -1050,11 +1050,11 @@ svg {
 <thead><tr>
 <td class="left">Internet-Draft</td>
 <td class="center">GREEN-PEM-YANG</td>
-<td class="right">November 2026</td>
+<td class="right">December 2026</td>
 </tr></thead>
 <tfoot><tr>
 <td class="left">Claise, et al.</td>
-<td class="center">Expires 6 May 2027</td>
+<td class="center">Expires 6 June 2027</td>
 <td class="right">[Page]</td>
 </tr></tfoot>
 </table>
@@ -1067,12 +1067,12 @@ svg {
 <dd class="internet-draft">draft-ietf-green-power-and-energy-yang-latest</dd>
 <dt class="label-published">Published:</dt>
 <dd class="published">
-<time datetime="2026-11-02" class="published">2 November 2026</time>
+<time datetime="2026-12-03" class="published">3 December 2026</time>
     </dd>
 <dt class="label-intended-status">Intended Status:</dt>
 <dd class="intended-status">Standards Track</dd>
 <dt class="label-expires">Expires:</dt>
-<dd class="expires"><time datetime="2027-05-06">6 May 2027</time></dd>
+<dd class="expires"><time datetime="2027-06-06">6 June 2027</time></dd>
 <dt class="label-authors">Authors:</dt>
 <dd class="authors">
 <div class="author">
@@ -1120,7 +1120,7 @@ networks.<a href="#section-abstract-1" class="pilcrow">¶</a></p>
         time. It is inappropriate to use Internet-Drafts as reference
         material or to cite them other than as "work in progress."<a href="#section-boilerplate.1-3" class="pilcrow">¶</a></p>
 <p id="section-boilerplate.1-4">
-        This Internet-Draft will expire on 6 May 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
+        This Internet-Draft will expire on 6 June 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="copyright">
@@ -1187,38 +1187,61 @@ networks.<a href="#section-abstract-1" class="pilcrow">¶</a></p>
             </ul>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.8">
-            <p id="section-toc.1-1.8.1"><a href="#section-8" class="auto internal xref">8</a>.  <a href="#name-security-considerations" class="internal xref">Security Considerations</a></p>
+            <p id="section-toc.1-1.8.1"><a href="#section-8" class="auto internal xref">8</a>.  <a href="#name-implementation-status" class="internal xref">Implementation Status</a></p>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.9">
-            <p id="section-toc.1-1.9.1"><a href="#section-9" class="auto internal xref">9</a>.  <a href="#name-iana-considerations" class="internal xref">IANA Considerations</a></p>
-<ul class="compact toc ulBare ulEmpty">
-<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.9.2.1">
-                <p id="section-toc.1-1.9.2.1.1"><a href="#section-9.1" class="auto internal xref">9.1</a>.  <a href="#name-yang-module-name-and-uri-re" class="internal xref">YANG Module Name and URI Registry</a></p>
-</li>
-              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.9.2.2">
-                <p id="section-toc.1-1.9.2.2.1"><a href="#section-9.2" class="auto internal xref">9.2</a>.  <a href="#name-accelerator-hardware-class" class="internal xref">Accelerator Hardware Class</a></p>
-</li>
-              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.9.2.3">
-                <p id="section-toc.1-1.9.2.3.1"><a href="#section-9.3" class="auto internal xref">9.3</a>.  <a href="#name-power-and-energy-certificat" class="internal xref">Power and Energy Certification Types Registry</a></p>
-</li>
-            </ul>
+            <p id="section-toc.1-1.9.1"><a href="#section-9" class="auto internal xref">9</a>.  <a href="#name-security-considerations" class="internal xref">Security Considerations</a></p>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.10">
-            <p id="section-toc.1-1.10.1"><a href="#section-10" class="auto internal xref">10</a>. <a href="#name-acknowledgments" class="internal xref">Acknowledgments</a></p>
-</li>
-          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.11">
-            <p id="section-toc.1-1.11.1"><a href="#section-11" class="auto internal xref">11</a>. <a href="#name-references" class="internal xref">References</a></p>
+            <p id="section-toc.1-1.10.1"><a href="#section-10" class="auto internal xref">10</a>. <a href="#name-iana-considerations" class="internal xref">IANA Considerations</a></p>
 <ul class="compact toc ulBare ulEmpty">
-<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.11.2.1">
-                <p id="section-toc.1-1.11.2.1.1"><a href="#section-11.1" class="auto internal xref">11.1</a>.  <a href="#name-normative-references" class="internal xref">Normative References</a></p>
+<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.10.2.1">
+                <p id="section-toc.1-1.10.2.1.1"><a href="#section-10.1" class="auto internal xref">10.1</a>.  <a href="#name-yang-module-name-and-uri-re" class="internal xref">YANG Module Name and URI Registry</a></p>
 </li>
-              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.11.2.2">
-                <p id="section-toc.1-1.11.2.2.1"><a href="#section-11.2" class="auto internal xref">11.2</a>.  <a href="#name-informative-references" class="internal xref">Informative References</a></p>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.10.2.2">
+                <p id="section-toc.1-1.10.2.2.1"><a href="#section-10.2" class="auto internal xref">10.2</a>.  <a href="#name-accelerator-hardware-class" class="internal xref">Accelerator Hardware Class</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.10.2.3">
+                <p id="section-toc.1-1.10.2.3.1"><a href="#section-10.3" class="auto internal xref">10.3</a>.  <a href="#name-power-and-energy-certificat" class="internal xref">Power and Energy Certification Types Registry</a></p>
 </li>
             </ul>
 </li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.11">
+            <p id="section-toc.1-1.11.1"><a href="#section-11" class="auto internal xref">11</a>. <a href="#name-acknowledgments" class="internal xref">Acknowledgments</a></p>
+</li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.12">
-            <p id="section-toc.1-1.12.1"><a href="#appendix-A" class="auto internal xref"></a><a href="#name-authors-addresses" class="internal xref">Authors' Addresses</a></p>
+            <p id="section-toc.1-1.12.1"><a href="#section-12" class="auto internal xref">12</a>. <a href="#name-references" class="internal xref">References</a></p>
+<ul class="compact toc ulBare ulEmpty">
+<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.12.2.1">
+                <p id="section-toc.1-1.12.2.1.1"><a href="#section-12.1" class="auto internal xref">12.1</a>.  <a href="#name-normative-references" class="internal xref">Normative References</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.12.2.2">
+                <p id="section-toc.1-1.12.2.2.1"><a href="#section-12.2" class="auto internal xref">12.2</a>.  <a href="#name-informative-references" class="internal xref">Informative References</a></p>
+</li>
+            </ul>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.13">
+            <p id="section-toc.1-1.13.1"><a href="#appendix-A" class="auto internal xref">Appendix A</a>.  <a href="#name-example-modeling-a-750-w-po" class="internal xref">Example: Modeling a 750 W Power Supply</a></p>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.14">
+            <p id="section-toc.1-1.14.1"><a href="#appendix-B" class="auto internal xref">Appendix B</a>.  <a href="#name-changes" class="internal xref">Changes</a></p>
+<ul class="compact toc ulBare ulEmpty">
+<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.14.2.1">
+                <p id="section-toc.1-1.14.2.1.1"><a href="#appendix-B.1" class="auto internal xref">B.1</a>.  <a href="#name-changes-from-03-to-04" class="internal xref">Changes from 03 to 04</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.14.2.2">
+                <p id="section-toc.1-1.14.2.2.1"><a href="#appendix-B.2" class="auto internal xref">B.2</a>.  <a href="#name-changes-from-04-to-05" class="internal xref">Changes from 04 to 05</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.14.2.3">
+                <p id="section-toc.1-1.14.2.3.1"><a href="#appendix-B.3" class="auto internal xref">B.3</a>.  <a href="#name-changes-from-05-to-06" class="internal xref">Changes from 05 to 06</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.14.2.4">
+                <p id="section-toc.1-1.14.2.4.1"><a href="#appendix-B.4" class="auto internal xref">B.4</a>.  <a href="#name-changes-from-06-to-07" class="internal xref">Changes from 06 to 07</a></p>
+</li>
+            </ul>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.15">
+            <p id="section-toc.1-1.15.1"><a href="#appendix-C" class="auto internal xref"></a><a href="#name-authors-addresses" class="internal xref">Authors' Addresses</a></p>
 </li>
         </ul>
 </nav>
@@ -1274,28 +1297,40 @@ Processing Unit (MPU).<a href="#section-1-6" class="pilcrow">¶</a></p>
             <p id="section-1.1-2.3.1">Power State<a href="#section-1.1-2.3.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-1.1-2.4">
-            <p id="section-1.1-2.4.1">Energy<a href="#section-1.1-2.4.1" class="pilcrow">¶</a></p>
+            <p id="section-1.1-2.4.1">Power Interface<a href="#section-1.1-2.4.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-1.1-2.5">
-            <p id="section-1.1-2.5.1">Energy Object<a href="#section-1.1-2.5.1" class="pilcrow">¶</a></p>
+            <p id="section-1.1-2.5.1">Power Inlet<a href="#section-1.1-2.5.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-1.1-2.6">
-            <p id="section-1.1-2.6.1">Component<a href="#section-1.1-2.6.1" class="pilcrow">¶</a></p>
+            <p id="section-1.1-2.6.1">Power Outlet<a href="#section-1.1-2.6.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-1.1-2.7">
-            <p id="section-1.1-2.7.1">Energy Monitoring<a href="#section-1.1-2.7.1" class="pilcrow">¶</a></p>
+            <p id="section-1.1-2.7.1">Power Factor<a href="#section-1.1-2.7.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-1.1-2.8">
-            <p id="section-1.1-2.8.1">Energy Efficiency<a href="#section-1.1-2.8.1" class="pilcrow">¶</a></p>
+            <p id="section-1.1-2.8.1">Energy<a href="#section-1.1-2.8.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-1.1-2.9">
-            <p id="section-1.1-2.9.1">Device Level Energy Efficiency (DLEE)<a href="#section-1.1-2.9.1" class="pilcrow">¶</a></p>
+            <p id="section-1.1-2.9.1">Energy Object<a href="#section-1.1-2.9.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-1.1-2.10">
-            <p id="section-1.1-2.10.1">Component Level Energy Efficiency (CLEE)<a href="#section-1.1-2.10.1" class="pilcrow">¶</a></p>
+            <p id="section-1.1-2.10.1">Component<a href="#section-1.1-2.10.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-1.1-2.11">
-            <p id="section-1.1-2.11.1">Service Level Energy Efficiency (SLEE)<a href="#section-1.1-2.11.1" class="pilcrow">¶</a></p>
+            <p id="section-1.1-2.11.1">Energy Monitoring<a href="#section-1.1-2.11.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="section-1.1-2.12">
+            <p id="section-1.1-2.12.1">Energy Efficiency<a href="#section-1.1-2.12.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="section-1.1-2.13">
+            <p id="section-1.1-2.13.1">Device Level Energy Efficiency (DLEE)<a href="#section-1.1-2.13.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="section-1.1-2.14">
+            <p id="section-1.1-2.14.1">Component Level Energy Efficiency (CLEE)<a href="#section-1.1-2.14.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="section-1.1-2.15">
+            <p id="section-1.1-2.15.1">Service Level Energy Efficiency (SLEE)<a href="#section-1.1-2.15.1" class="pilcrow">¶</a></p>
 </li>
         </ul>
 <p id="section-1.1-3">The terms reused from <span>[<a href="#I-D.ietf-green-terminology" class="cite xref">I-D.ietf-green-terminology</a>]</span> and
@@ -1305,8 +1340,8 @@ specification.<a href="#section-1.1-3" class="pilcrow">¶</a></p>
 <span class="break"></span><dl class="dlParallel" id="section-1.1-5">
           <dt id="section-1.1-5.1">Power Cap:</dt>
           <dd style="margin-left: 1.5em" id="section-1.1-5.2">
-            <p id="section-1.1-5.2.1">An upper limit on the Power of an Energy Object, set by an
-administrator or a controller and enforced by the device, for
+            <p id="section-1.1-5.2.1">An upper limit on the Power that an Energy Object receives, set by
+an administrator or a controller and enforced by the device, for
 example by reducing the clock frequency of a Component. Unlike the
 Nameplate Power, which is a fixed design value, a Power Cap can
 change during operation.<a href="#section-1.1-5.2.1" class="pilcrow">¶</a></p>
@@ -1351,11 +1386,29 @@ requirements, please refer to the "GREEN reference model" in
 <a href="#section-3" class="section-number selfRef">3. </a><a href="#name-power-and-energy-data-model" class="section-name selfRef">Power and Energy Data Model</a>
       </h2>
 <p id="section-3-1">The Power and Energy Data Model reports the Power and Energy of each
-Energy Object, in fixed units per leaf (for example, milliwatts for
-instantaneous Power and milliwatt-hours for Energy), together with the
-sign of the Power (consumption or generation), the measurement
-accuracy, etc.<a href="#section-3-1" class="pilcrow">¶</a></p>
-<p id="section-3-2">A containment tree view of the Power and Energy Monitoring is presented.
+Energy Object, in fixed units per leaf (milliwatts for instantaneous
+Power and the Power Cap, watts for the Nameplate Power, and
+milliwatt-hours for Energy), together with the measurement accuracy,
+etc.<a href="#section-3-1" class="pilcrow">¶</a></p>
+<p id="section-3-2">Power and Energy are reported per direction, as unsigned values.
+Received is the Power or Energy flowing into the Energy Object through
+its Power Inlets, and provided is the Power or Energy flowing out of
+it to other Energy Objects through its Power Outlets. Both can be
+non-zero at the same time: a power supply receives Power from its
+source and provides Power to the device, and the difference is its
+loss. The same Power Interface can act as a Power Inlet and a Power
+Outlet: a battery receives Power while charging and provides Power
+while discharging. The state of a battery, such as its charge and
+capacity, is out of scope of this document; it is covered by the
+Battery MIB <span>[<a href="#RFC7577" class="cite xref">RFC7577</a>]</span>. For Power over Ethernet, the Power provided
+by a switch is measured at its PoE ports, and the Power received by a
+powered device at its own Power Inlet; the difference is dissipated
+mainly in the cable and connectors.<a href="#section-3-2" class="pilcrow">¶</a></p>
+<p id="section-3-3">The net Power of an Energy Object is its received Power
+minus its provided Power, so that Power passed from one Energy Object
+to another is not counted twice when the net Power of several Energy
+Objects is summed. An example is given in <a href="#psu-example" class="auto internal xref">Appendix A</a>.<a href="#section-3-3" class="pilcrow">¶</a></p>
+<p id="section-3-4">A containment tree view of the Power and Energy Monitoring is presented.
 The model uses the admin and oper leaves within the power-state
 container to represent the intended (administrative) and operational
 (actual) Power States respectively. The two leaves together form the
@@ -1367,17 +1420,18 @@ to explicitly provisioned entries, provides a compact self-contained
 view of the intent. For this reason, although an NMDA
 (Network Management Datastore Architecture) design with a single
 "state" leaf (per <span>[<a href="#RFC8342" class="cite xref">RFC8342</a>]</span>) was considered, it is not adopted in
-this document.<a href="#section-3-2" class="pilcrow">¶</a></p>
-<p id="section-3-3">The model also allows an administrator or controller to request a
+this document.<a href="#section-3-4" class="pilcrow">¶</a></p>
+<p id="section-3-5">The model also allows an administrator or controller to request a
 Power Cap on an Energy Object, for example to cap the Power of a GPU
 in a cluster. The requested limit is
 configured in the power-cap container in /energy-control. The device
 enforces the requested limit, or the closest value that the Energy
 Object supports, and reports the limit in effect in the power-cap
-container of the Power attributes in /energy-objects. Discovering the
-range of limits that an Energy Object supports is out of scope of this
-document.<a href="#section-3-3" class="pilcrow">¶</a></p>
-<p id="section-3-4">The existence of a Power Cap and its effect are reported separately. The
+container of the Power attributes in /energy-objects. The range of
+limits that a Component accepts can be discovered before a limit is
+requested, with "A YANG Data Model for Power State Capability
+Discovery" <span>[<a href="#I-D.claise-green-capability-discovery" class="cite xref">I-D.claise-green-capability-discovery</a>]</span>.<a href="#section-3-5" class="pilcrow">¶</a></p>
+<p id="section-3-6">The existence of a Power Cap and its effect are reported separately. The
 power-cap container in /energy-objects is present only while a cap is
 enforced, and the Energy Object then does not draw more Power than the
 enforced limit. The limiting leaf indicates whether the cap is
@@ -1387,14 +1441,14 @@ operation is reduced to stay within the limit. For example, with a cap
 of 300 W, a GPU that would draw 80 W when idle, or 200 W with a light
 workload, is not constrained (limiting is false), whereas a GPU that
 would draw 450 W during a training job is held at 300 W and runs more
-slowly (limiting is true).<a href="#section-3-4" class="pilcrow">¶</a></p>
-<p id="section-3-5">A management system cannot reliably derive the limiting indication by
-comparing the instantaneous Power with the enforced limit: the Power
+slowly (limiting is true).<a href="#section-3-6" class="pilcrow">¶</a></p>
+<p id="section-3-7">A management system cannot reliably derive the limiting indication by
+comparing the received Power with the enforced limit: the Power
 that the Energy Object would draw without the cap is not observable,
 caps are typically enforced as an average over a time window, and the
 measurement accuracy blurs the comparison. The device, which applies
-the cap, knows whether it is constraining the Energy Object.<a href="#section-3-5" class="pilcrow">¶</a></p>
-<p id="section-3-6">The id of an entry in /energy-control/energy-objects/energy-object
+the cap, knows whether it is constraining the Energy Object.<a href="#section-3-7" class="pilcrow">¶</a></p>
+<p id="section-3-8">The id of an entry in /energy-control/energy-objects/energy-object
 <span class="bcp14">SHOULD</span> be the id of an existing or anticipated entry in
 /energy-objects/energy-object. This allows an administrator or
 controller to correlate a configured Power State intent with the Energy
@@ -1402,15 +1456,15 @@ Object being monitored. The id is a leafref with require-instance
 false, so that the configuration can be created before the Energy
 Object is introduced and remains after it has disappeared from the
 system. If the referred Energy Object does not currently exist, the
-configuration item for it has no effect.<a href="#section-3-6" class="pilcrow">¶</a></p>
-<p id="section-3-7">The relationship list models the relationship between an Energy
+configuration item for it has no effect.<a href="#section-3-8" class="pilcrow">¶</a></p>
+<p id="section-3-9">The relationship list models the relationship between an Energy
 Object and its peer Energy Objects, using the
 <code>energy-relationship-type</code> identities: <code>powered-by</code> and <code>powering</code>
 (Power Source Relationship), <code>metered-by</code> and <code>metering</code> (Metering
 Relationship), <code>aggregated-by</code> and <code>aggregating</code> (Aggregation
 Relationship), and <code>enabled-by</code> and <code>enabling</code> (Functional Enablement
-Relationship).<a href="#section-3-7" class="pilcrow">¶</a></p>
-<p id="section-3-8">Each pair of identities expresses the same relationship from the
+Relationship).<a href="#section-3-9" class="pilcrow">¶</a></p>
+<p id="section-3-10">Each pair of identities expresses the same relationship from the
 perspective of each participant (e.g., if Energy Object A is powered-by
 Energy Object B, then Energy Object B is powering Energy Object A).
 These relationship categories, including their use for power/metering
@@ -1419,25 +1473,25 @@ are defined in <span>[<a href="#I-D.ietf-green-framework" class="cite xref">I-D.
 type, one or more peer Energy Objects can be identified via the <code>id</code>
 leaf within the <code>peer</code> list, a string value that is preferably the
 peer's UUID; if the UUID is not known, another identifier can be used,
-together with human-readable details captured in the <code>details</code> leaf.<a href="#section-3-8" class="pilcrow">¶</a></p>
-<p id="section-3-9">Regarding relationships among Energy Objects, this document does not
+together with human-readable details captured in the <code>details</code> leaf.<a href="#section-3-10" class="pilcrow">¶</a></p>
+<p id="section-3-11">Regarding relationships among Energy Objects, this document does not
 provide a mechanism to configure relationships on the device (i.e.,
 there is no relationship list under /energy-control); the
 relationship list under /energy-objects/energy-object is read-only
-operational data (config false).<a href="#section-3-9" class="pilcrow">¶</a></p>
-<p id="section-3-10">For relationships between Components within the same device (e.g.,
+operational data (config false).<a href="#section-3-11" class="pilcrow">¶</a></p>
+<p id="section-3-12">For relationships between Components within the same device (e.g.,
 between a Line Processing Unit (LPU) and a Switch Fabric Unit (SFU)),
 the device can typically determine and populate this data directly,
-without requiring external configuration.<a href="#section-3-10" class="pilcrow">¶</a></p>
-<p id="section-3-11">Relationships between Energy Objects located on different devices are
+without requiring external configuration.<a href="#section-3-12" class="pilcrow">¶</a></p>
+<p id="section-3-13">Relationships between Energy Objects located on different devices are
 generally established and maintained at the controller or Energy
 Management System (EnMS) level, which has visibility into the
 broader network topology, as discussed in
 <span>[<a href="#I-D.ietf-green-framework" class="cite xref">I-D.ietf-green-framework</a>]</span>. A device may still report a known
 inter-device relationship (e.g., using the peer's network-level UUID)
 when it has been made aware of it, but this module does not provide a
-mechanism to configure such relationships on the device itself.<a href="#section-3-11" class="pilcrow">¶</a></p>
-<div class="lang-yangtree sourcecode" id="section-3-12">
+mechanism to configure such relationships on the device itself.<a href="#section-3-13" class="pilcrow">¶</a></p>
+<div class="lang-yangtree sourcecode" id="section-3-14">
 <pre>
 module: ietf-power-and-energy
   +--ro energy-objects
@@ -1445,19 +1499,21 @@ module: ietf-power-and-energy
   |     +--ro id                     string
   |     +--ro source-component-id?   -&gt; /hw:hardware/component/name
   |     +--ro power
-  |     |  +--ro instantaneous-power?    int64
-  |     |  +--ro nameplate-power?        uint32
-  |     |  +--ro data-source-accuracy?   identityref
-  |     |  +--ro power-factor?           power-factor
-  |     |  +--ro measurement-local?      boolean
+  |     |  +--ro instantaneous-power-received?   uint64
+  |     |  +--ro instantaneous-power-provided?   uint64
+  |     |  +--ro nameplate-power?                uint32
+  |     |  +--ro data-source-accuracy?           identityref
+  |     |  +--ro power-factor?                   power-factor
+  |     |  +--ro measurement-local?              boolean
   |     |  +--ro power-cap!
   |     |     +--ro limit       uint64
   |     |     +--ro limiting?   boolean
   |     +--ro energy
-  |     |  +--ro total-energy-consumed?    uint64
-  |     |  +--ro total-energy-delivered?   uint64
-  |     |  +--ro data-source-accuracy?     identityref
-  |     |  +--ro measurement-local?        boolean
+  |     |  +--ro total-energy-received?   yang:counter64
+  |     |  +--ro total-energy-provided?   yang:counter64
+  |     |  +--ro discontinuity-time?      yang:date-and-time
+  |     |  +--ro data-source-accuracy?    identityref
+  |     |  +--ro measurement-local?       boolean
   |     +--ro certifications*        identityref
   |     +--ro power-state
   |     |  +--ro oper?   identityref
@@ -1477,7 +1533,7 @@ module: ietf-power-and-energy
            |             /power-state/oper
            +--rw power-cap
               +--rw limit?   uint64
-</pre><a href="#section-3-12" class="pilcrow">¶</a>
+</pre><a href="#section-3-14" class="pilcrow">¶</a>
 </div>
 </section>
 </div>
@@ -1486,10 +1542,8 @@ module: ietf-power-and-energy
       <h2 id="name-relationship-to-the-hardwar">
 <a href="#section-4" class="section-number selfRef">4. </a><a href="#name-relationship-to-the-hardwar" class="section-name selfRef">Relationship to the Hardware YANG Data Model</a>
       </h2>
-<p id="section-4-1">To enable stable component identification across systems with the
-'uuid' YANG leaf from the ietf-hardware YANG Data Model for Hardware
-Management <span>[<a href="#RFC8348" class="cite xref">RFC8348</a>]</span>, the ietf-hardware YANG module <span>[<a href="#RFC8348" class="cite xref">RFC8348</a>]</span> is
-required in connection with the 'source-component-id'.<a href="#section-4-1" class="pilcrow">¶</a></p>
+<p id="section-4-1">The ietf-hardware YANG Data Model for Hardware Management <span>[<a href="#RFC8348" class="cite xref">RFC8348</a>]</span>
+is required in connection with the 'source-component-id' leaf.<a href="#section-4-1" class="pilcrow">¶</a></p>
 <p id="section-4-2">In the Power and Energy YANG Module defined in this specification,
 the leaf 'source-component-id' refers to a hardware component
 defined in the ietf-hardware module <span>[<a href="#RFC8348" class="cite xref">RFC8348</a>]</span>.<a href="#section-4-2" class="pilcrow">¶</a></p>
@@ -1504,16 +1558,18 @@ leaf is a Universally Unique Identifier <span>[<a href="#RFC9562" class="cite xr
 be unique across space and time, and therefore suitable for
 stable identification of a component across management systems.<a href="#section-4-3" class="pilcrow">¶</a></p>
 <p id="section-4-4">The GREEN YANG module imports the ietf-hardware module <span>[<a href="#RFC8348" class="cite xref">RFC8348</a>]</span>
-and uses the 'uuid' leaf as the value of 'source-component-id',
-enabling unambiguous component identification across management
-systems independent of device-local naming conventions.<a href="#section-4-4" class="pilcrow">¶</a></p>
+and uses the 'name' leaf as the value of 'source-component-id'. The
+'name' leaf is the list key of the hardware components and uniquely
+identifies a component within a single device. For component
+identification across devices and management systems, the device
+<span class="bcp14">SHOULD</span> also report the 'uuid' leaf of the referenced component.<a href="#section-4-4" class="pilcrow">¶</a></p>
 <p id="section-4-5">The mapping between energy-object entries in this YANG Module and the
 hardware-components in ietf-hardware YANG module <span>[<a href="#RFC8348" class="cite xref">RFC8348</a>]</span> is
 designed to be 1:1, architecturally aligning each energy-object entry
 with exactly one physical hardware component via source-component-id.
 As no hardware class exists for hardware accelerators such as GPUs,
 this document requests a new "accelerator" hardware class (see
-<a href="#accelerator-class" class="auto internal xref">Section 9.2</a>).<a href="#section-4-5" class="pilcrow">¶</a></p>
+<a href="#accelerator-class" class="auto internal xref">Section 10.2</a>).<a href="#section-4-5" class="pilcrow">¶</a></p>
 <p id="section-4-6">There are also cases where controllers generate their own set of UUIDs
 for the hardware components. In such a case, it might be necessary to
 document the mappings between the UUIDs generated on the hardware side
@@ -1535,8 +1591,8 @@ contains-child relationship in RFC 8348).<a href="#section-4-7" class="pilcrow">
 Group that produced several RFCs in the domain of Power and
 Energy. The Working Group produced MIB modules for monitoring and
 control for Power and Energy, for the context information, for battery
-monitoring, and an extension to the ENTITY-MIB to add the UUID
-definition <span>[<a href="#RFC6933" class="cite xref">RFC6933</a>]</span>.<a href="#section-5-1" class="pilcrow">¶</a></p>
+monitoring <span>[<a href="#RFC7577" class="cite xref">RFC7577</a>]</span>, and an extension to the ENTITY-MIB to add the
+UUID definition <span>[<a href="#RFC6933" class="cite xref">RFC6933</a>]</span>.<a href="#section-5-1" class="pilcrow">¶</a></p>
 <p id="section-5-2">For various reasons, those MIB modules were not implemented by
 vendors.<a href="#section-5-2" class="pilcrow">¶</a></p>
 <p id="section-5-3">The Power and Energy data model defined in this specification uses the
@@ -1548,7 +1604,10 @@ YANG module. The changes compared to the EMAN MIB modules are mainly
 due to the alignment with the up-to-date requirements of the network
 carriers on Energy Efficiency. Compared to the MIB modules, some
 definitions and types are optimized, some new data nodes are added,
-and some legacy MIB objects are removed accordingly.<a href="#section-5-4" class="pilcrow">¶</a></p>
+and some legacy MIB objects are removed accordingly.
+For example, the signed eoPower object of <span>[<a href="#RFC7460" class="cite xref">RFC7460</a>]</span> is replaced by
+the Power received and the Power provided, as unsigned values, in the
+same way as the Energy counters.<a href="#section-5-4" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="power-and-energy-yang-module">
@@ -1575,6 +1634,12 @@ module ietf-power-and-energy {
     prefix hw;
     reference
       "RFC 8348: A YANG Data Model for Hardware Management";
+  }
+
+  import ietf-yang-types {
+    prefix yang;
+    reference
+      "RFC 9911: Common YANG Data Types";
   }
 
   import iana-power-and-energy {
@@ -1607,9 +1672,10 @@ module ietf-power-and-energy {
      communication networks.
 
      The capitalized terms used in this module (for example,
-     Power, Energy, Energy Object, Component, Power State, and
-     Nameplate Power) are defined in
-     I-D.ietf-green-terminology.
+     Power, Energy, Energy Object, Component, Power State,
+     Nameplate Power, and Power Inlet) are defined in
+     I-D.ietf-green-terminology, except Power Cap, which is
+     defined in RFC XXXX.
 
      The key words 'MUST', 'MUST NOT', 'REQUIRED', 'SHALL', 'SHALL
      NOT', 'SHOULD', 'SHOULD NOT', 'RECOMMENDED', 'NOT RECOMMENDED',
@@ -1728,10 +1794,20 @@ module ietf-power-and-energy {
   identity accuracy-like-parent {
     base data-source-accuracy;
     description
-      "The accuracy of the Power/Energy data is the same as this
-       Energy Object's parent object. This identity is useful for
-       hierarchical Energy Objects where child objects inherit the
-       accuracy characteristics.";
+      "The accuracy of the Power or Energy data is the same as the
+       accuracy of the same data for the parent Energy Object. The
+       parent Energy Object is found by following the 'parent' leaf
+       of ietf-hardware up the containment tree towards the root,
+       starting from the Component that this Energy Object
+       describes (see source-component-id): it is the Energy Object
+       of the first Component found that has one. This identity is
+       useful for hierarchical Energy Objects where child objects
+       inherit the accuracy characteristics. If there is no parent
+       Energy Object, the accuracy is unknown, as for
+       accuracy-unknown.";
+    reference
+      "RFC 8348: A YANG Data Model for Hardware Management
+       RFC 6933: Entity MIB (Version 4)";
   }
   identity accuracy-estimated {
     base data-source-accuracy;
@@ -1920,7 +1996,7 @@ module ietf-power-and-energy {
     }
     default 100;
     description
-      "The percent value of the power factor measurement.
+      "The percent value of the Power Factor measurement.
        Leaf often omitted, implying 100%.";
   }
 
@@ -2008,18 +2084,33 @@ module ietf-power-and-energy {
       description
         "Container for Power measurement attributes.";
 
-      leaf instantaneous-power {
-        type int64;
+      leaf instantaneous-power-received {
+        type uint64;
         units "milliwatts";
         mandatory false;
         description
-         "The Power usage measurement for the Energy Object right
-          now. This value represents the instantaneous Power
-          consumption of the Component. This value is
-          specified in milliwatts (mW). Positive values
-          indicate Power consumption, while negative values can
-          indicate Power generation (e.g., for devices with
-          battery backup or renewable energy sources).";
+          "The Power that the Energy Object receives right now,
+           summed over all its Power Inlets. It includes the Power
+           that the Energy Object uses itself and the Power that it
+           converts, passes on, or stores, for example in a power
+           supply or a charging battery. If the device can measure
+           this value, it MUST report it.";
+      }
+
+      leaf instantaneous-power-provided {
+        type uint64;
+        units "milliwatts";
+        mandatory false;
+        description
+          "The Power that the Energy Object provides right now to
+           other Energy Objects, summed over all its Power Outlets,
+           for example the output of a power supply, Power over
+           Ethernet, or a discharging battery. The difference
+           between the received and the provided Power is the
+           Power that the Energy Object dissipates or stores. An
+           Energy Object without Power Outlets does not report this
+           leaf; otherwise, if the device can measure this value,
+           it MUST report it.";
       }
 
       leaf nameplate-power {
@@ -2028,7 +2119,9 @@ module ietf-power-and-energy {
         description
           "The Nameplate Power of the Energy Object: the maximum
            continuous Power the Energy Object is designed to consume
-           or deliver, as specified by the manufacturer. It is a
+           or deliver, as specified by the manufacturer. For an
+           Energy Object that provides Power, such as a power
+           supply, it is the rated provided Power. It is a
            rated design value, not an expected operating value or an
            observed maximum, and does not change during operation.
            Used for power budget calculations and capacity
@@ -2048,21 +2141,29 @@ module ietf-power-and-energy {
            whether the data source is a direct measurement, an
            estimate, or unavailable and also the accuracy level of
            the data source. By default, the accuracy is inherited
-           from the parent Energy Object, facilitating
-           hierarchical accuracy definitions without the need to
-           specify accuracy at every level. This metadata is
-           crucial for network management applications to assess
-           the reliability and accuracy of the Power data.";
+           from the parent Energy Object (see accuracy-like-parent),
+           facilitating hierarchical accuracy definitions without
+           the need to specify accuracy at every level. An Energy
+           Object without a parent Energy Object, such as the one
+           at the top of the containment tree, SHOULD report this
+           leaf explicitly. A module that reuses this grouping
+           outside a device can refine the default, for example to
+           accuracy-unknown. It applies to both the received and the
+           provided Power; when their accuracy differs, it reports
+           the accuracy of the less accurate of the two. This
+           metadata is crucial for network management applications
+           to assess the reliability and accuracy of the Power
+           data.";
       }
 
       leaf power-factor {
         type power-factor;
         description
-          "The percent value of the power factor measurement for
-           the Energy Object. This information is important for
-           understanding the electrical characteristics of the
-           Energy Object and for correctly interpreting the Power
-           data.";
+          "The percent value of the Power Factor measured at the
+           Power Inlets of the Energy Object. This information is
+           important for understanding the electrical
+           characteristics of the Energy Object and for correctly
+           interpreting the received Power data.";
       }
       leaf measurement-local {
         type boolean;
@@ -2087,11 +2188,11 @@ module ietf-power-and-energy {
           units "milliwatts";
           mandatory true;
           description
-            "The upper limit on the Power of this Energy Object that
-             is currently enforced: the Energy Object does not draw
-             more Power than this limit, whether or not the cap is
-             constraining it at this time (see 'limiting'). It
-             differs from the requested limit when the requested
+            "The upper limit on the Power that this Energy Object
+             receives, currently enforced: the Energy Object does
+             not draw more Power than this limit, whether or not the
+             cap is constraining it at this time (see 'limiting').
+             It differs from the requested limit when the requested
              limit is outside the range that the Energy Object
              supports.";
         }
@@ -2123,28 +2224,53 @@ module ietf-power-and-energy {
       description
         "Container for Energy measurement attributes.";
 
-      leaf total-energy-consumed {
-        type uint64;
+      leaf total-energy-received {
+        type yang:counter64;
         units "milliwatt-hours";
         description
-         "The total cumulative Energy consumed by the Energy
-          Object since the last reset. This value is specified as
-          milliwatt-hours (mWh). This value is useful for tracking
-          overall Energy usage over time for billing, reporting,
-          or optimization purposes.";
+          "The total cumulative Energy received by the Energy
+           Object, in the same direction as
+           instantaneous-power-received. This value is useful for
+           tracking overall Energy usage over time for billing,
+           reporting, or optimization purposes. If the device can
+           measure this value, it MUST report it.
+           Discontinuities in the value of this counter can occur
+           at re-initialization of the management system and at
+           other times as indicated by the value of
+           discontinuity-time.";
       }
 
-      leaf total-energy-delivered {
-        type uint64;
+      leaf total-energy-provided {
+        type yang:counter64;
         units "milliwatt-hours";
         description
-         "The total cumulative Energy delivered by the Energy
-          Object since the last reset. This value is specified as
-          milliwatt-hours (mWh). This value is relevant for Energy
-          Objects capable of generating Power, such as those with
-          renewable energy sources or battery backup systems, or
-          capable of providing Energy to other Energy Objects
-          (e.g., PoE switches).";
+          "The total cumulative Energy provided by the Energy
+           Object to other Energy Objects, in the same direction
+           as instantaneous-power-provided.
+           This value is relevant for Energy Objects that provide
+           Energy, such as power supplies, PoE switches,
+           batteries, or renewable energy sources. An Energy Object
+           without Power Outlets does not report this leaf;
+           otherwise, if the device can measure this value, it MUST
+           report it. Discontinuities in the value of this
+           counter can occur at re-initialization of the
+           management system and at other times as indicated by
+           the value of discontinuity-time.";
+      }
+
+      leaf discontinuity-time {
+        type yang:date-and-time;
+        description
+          "The time on the most recent occasion at which one or more
+           of the Energy counters of this Energy Object
+           (total-energy-received and total-energy-provided)
+           suffered a discontinuity, for example when the Energy
+           Object was created or its Energy measurement was reset.
+           If no such discontinuity has occurred since the last
+           re-initialization of the local management subsystem,
+           then this leaf contains the time the local management
+           subsystem re-initialized itself. If the device reports
+           an Energy counter, it SHOULD report this leaf.";
       }
       leaf data-source-accuracy {
         type identityref {
@@ -2153,15 +2279,22 @@ module ietf-power-and-energy {
         default accuracy-like-parent;
         description
           "The accuracy of the Energy data source. Indicates
-           whether the data source is a direct measurement,
-           an estimate, or unavailable and also the accuracy
-           level of the data source.
-           By default, the accuracy is inherited from the parent
-           Energy Object, facilitating hierarchical accuracy
-           definitions without the need to specify accuracy at
-           every level. This metadata is crucial for network
-           management applications to assess the reliability and
-           accuracy of the Energy data.";
+           whether the data source is a direct measurement, an
+           estimate, or unavailable and also the accuracy level of
+           the data source. By default, the accuracy is inherited
+           from the parent Energy Object (see accuracy-like-parent),
+           facilitating hierarchical accuracy definitions without
+           the need to specify accuracy at every level. An Energy
+           Object without a parent Energy Object, such as the one
+           at the top of the containment tree, SHOULD report this
+           leaf explicitly. A module that reuses this grouping
+           outside a device can refine the default, for example to
+           accuracy-unknown. It applies to both the received and the
+           provided Energy; when their accuracy differs, it reports
+           the accuracy of the less accurate of the two. This
+           metadata is crucial for network management applications
+           to assess the reliability and accuracy of the Energy
+           data.";
       }
       leaf measurement-local {
         type boolean;
@@ -2273,7 +2406,9 @@ module ietf-power-and-energy {
           "Reference to the component name in the ietf-hardware
            model. This leaf creates a direct semantic link between
            the Power/Energy attributes and the physical component
-           they describe.";
+           they describe. The name is unique only within a device;
+           for identification across devices, use the 'uuid' leaf
+           of the referenced component.";
         reference
           "RFC 8348: A YANG Data Model for Hardware Management";
       }
@@ -2365,7 +2500,7 @@ module ietf-power-and-energy {
             units "milliwatts";
             description
               "The administratively requested upper limit on the
-               Power that this Energy Object may consume. The device
+               Power that this Energy Object may receive. The device
                enforces it by adjusting the operation of the Energy
                Object, for example by lowering its clock frequency.
                Absence of a configured value means that no cap is
@@ -2520,22 +2655,91 @@ module iana-power-and-energy {
 and Energy aggregation. Operators must use the data-source-accuracy
 identities (e.g., accuracy-measured-bronze vs. accuracy-estimated) to
 weight data reliability carefully before aggregating Power
-(instantaneous-power) and Energy (total-energy-consumed and/or
-total-energy-delivered) values to avoid skewing Device Level Energy
-Efficiency (DLEE) metrics.<a href="#section-7-1" class="pilcrow">¶</a></p>
-<p id="section-7-2">Operators might not always be interested in the accuracy of individual
+(instantaneous-power-received and instantaneous-power-provided) and
+Energy (total-energy-received and total-energy-provided) values to
+avoid skewing Device Level Energy Efficiency (DLEE) metrics.<a href="#section-7-1" class="pilcrow">¶</a></p>
+<p id="section-7-2">The device reports the Power and Energy that each Energy Object
+receives and provides, not a single consumption value. The consumption
+of an Energy Object is its net value, received minus provided, which a
+management system or a controller computes when needed. For a power
+supply, this net value is its loss (see <a href="#psu-example" class="auto internal xref">Appendix A</a>).<a href="#section-7-2" class="pilcrow">¶</a></p>
+<p id="section-7-3">For implementers familiar with <span>[<a href="#RFC7460" class="cite xref">RFC7460</a>]</span>, the following table maps
+its Power and Energy objects to this module. The values in <span>[<a href="#RFC7460" class="cite xref">RFC7460</a>]</span>
+are scaled by a unit multiplier, while this module uses fixed units;
+the Energy objects of <span>[<a href="#RFC7460" class="cite xref">RFC7460</a>]</span> cover a configured interval, while
+the Energy counters of this module are cumulative; and the
+discontinuity time of <span>[<a href="#RFC7460" class="cite xref">RFC7460</a>]</span> is a sysUpTime value, while this
+module reports a date and time.<a href="#section-7-3" class="pilcrow">¶</a></p>
+<span id="name-mapping-of-rfc-7460-power-a"></span><table class="center" id="table-1">
+        <caption>
+<a href="#table-1" class="selfRef">Table 1</a>:
+<a href="#name-mapping-of-rfc-7460-power-a" class="selfRef">Mapping of RFC 7460 Power and Energy Objects</a>
+        </caption>
+<thead>
+          <tr>
+            <th class="text-left" rowspan="1" colspan="1">RFC 7460 object</th>
+            <th class="text-left" rowspan="1" colspan="1">This module</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="text-left" rowspan="1" colspan="1">eoPower</td>
+            <td class="text-left" rowspan="1" colspan="1">instantaneous-power-received minus instantaneous-power-provided</td>
+          </tr>
+          <tr>
+            <td class="text-left" rowspan="1" colspan="1">eoEnergyConsumed</td>
+            <td class="text-left" rowspan="1" colspan="1">total-energy-received</td>
+          </tr>
+          <tr>
+            <td class="text-left" rowspan="1" colspan="1">eoEnergyProvided</td>
+            <td class="text-left" rowspan="1" colspan="1">total-energy-provided</td>
+          </tr>
+          <tr>
+            <td class="text-left" rowspan="1" colspan="1">eoEnergyDiscontinuityTime</td>
+            <td class="text-left" rowspan="1" colspan="1">discontinuity-time</td>
+          </tr>
+        </tbody>
+      </table>
+<p id="section-7-5">The Energy counters are of type counter64 <span>[<a href="#RFC9911" class="cite xref">RFC9911</a>]</span>. With a unit
+of one milliwatt-hour, a counter64 wraps around only after about 18
+billion MWh, which does not happen in practice. The risk is rather a
+reset that goes unnoticed: an Energy counter can restart at times
+other than the re-initialization of the management system, for
+example when a power supply is hot-swapped, when a line card is
+reinserted, or when the Energy measurement is reset. A client that
+computes the Energy over a period from two readings of a counter
+therefore needs to check the discontinuity-time leaf: if it has
+changed between the two readings, the difference between them is not
+valid. If the device does not report discontinuity-time, a decrease
+between two consecutive readings reveals most resets and locates them
+between the times at which the two readings were measured; with
+YANG-Push <span>[<a href="#RFC8641" class="cite xref">RFC8641</a>]</span>, these times are given by the observation
+timestamp defined in <span>[<a href="#I-D.ietf-netconf-notif-envelope" class="cite xref">I-D.ietf-netconf-notif-envelope</a>]</span>. A reset
+after which the counter exceeds its previous value before the next
+reading still goes unnoticed.<a href="#section-7-5" class="pilcrow">¶</a></p>
+<p id="section-7-6">Operators might not always be interested in the accuracy of individual
 Components; what matters is the accuracy at the device or domain
 level. The accuracy-like-parent identity is introduced for this
-purpose. From an implementation point of view, to facilitate data
-collection and aggregation at runtime and to avoid post-aggregation
-data confidence interval issues, operators and implementers should use
-the accuracy-like-parent identity as much as possible.<a href="#section-7-2" class="pilcrow">¶</a></p>
-<p id="section-7-3">YANG Push support eliminates device-side bucket storage by streaming
+purpose. The parent Energy Object is determined by the containment
+tree <span>[<a href="#RFC6933" class="cite xref">RFC6933</a>]</span>, which ietf-hardware <span>[<a href="#RFC8348" class="cite xref">RFC8348</a>]</span> represents with the
+parent leaf: starting from the Component of an Energy Object and
+following the parent leaf up the containment tree towards the root,
+the first Component that has an Energy Object provides the parent
+Energy Object. The Energy Object at the top of the containment tree
+has no parent, so its accuracy should be reported explicitly. A module
+that reuses the power-values or energy-values groupings outside a
+device, such as a controller-side module, can refine the default of
+data-source-accuracy, for example to accuracy-unknown. From an
+implementation point of view, to facilitate data collection and
+aggregation at runtime and to avoid post-aggregation data confidence
+interval issues, operators and implementers should use the
+accuracy-like-parent identity as much as possible.<a href="#section-7-6" class="pilcrow">¶</a></p>
+<p id="section-7-7">YANG Push support eliminates device-side bucket storage by streaming
 Energy telemetry directly to controller-side via subscriptions.
 Operators must verify the 'yang-push' bundle is enabled and validate
 push-max-operational limits accommodate all Component subscriptions,
 preventing notification flooding while avoiding memory overhead on the
-device.<a href="#section-7-3" class="pilcrow">¶</a></p>
+device.<a href="#section-7-7" class="pilcrow">¶</a></p>
 <div id="hardware-component-identification">
 <section id="section-7.1">
         <h3 id="name-hardware-component-identifi">
@@ -2544,19 +2748,20 @@ device.<a href="#section-7-3" class="pilcrow">¶</a></p>
 <p id="section-7.1-1">The GREEN YANG module relies on the ietf-hardware module <span>[<a href="#RFC8348" class="cite xref">RFC8348</a>]</span>
 for hardware component identification.  Among the three identifiers
 that ietf-hardware provides for each component: 'name',
-'physical-index', and 'uuid', only <code>uuid</code> is intended to be
+'physical-index', and 'uuid', only 'uuid' is intended to be
 unique beyond a single device.
 The 'name' leaf, while serving as the list key within a device,
 is meaningful only in the context of that specific device.  The
 'physical-index' leaf, where present, provides a mapping to the
 legacy Entity MIB <span>[<a href="#RFC6933" class="cite xref">RFC6933</a>]</span>, but its availability depends on
 whether the entity-mib feature is supported.<a href="#section-7.1-1" class="pilcrow">¶</a></p>
-<p id="section-7.1-2">For these reasons, the 'source-component-id' leaf in this module
-is bound to the 'uuid' leaf of the corresponding ietf-hardware
-component, as defined in <span>[<a href="#RFC9562" class="cite xref">RFC9562</a>]</span>.  This choice ensures that
-Energy Objects can be unambiguously referenced and correlated across
-devices, management systems, and administrative domains without
-relying on device-local naming conventions.<a href="#section-7.1-2" class="pilcrow">¶</a></p>
+<p id="section-7.1-2">The 'source-component-id' leaf in this module is bound to the 'name'
+leaf of the corresponding ietf-hardware component, since 'name' is
+the list key and always present, whereas 'uuid' is optional in
+<span>[<a href="#RFC8348" class="cite xref">RFC8348</a>]</span>. To correlate Energy Objects across devices, management
+systems, and administrative domains without relying on device-local
+naming conventions, a client uses the 'uuid' leaf <span>[<a href="#RFC9562" class="cite xref">RFC9562</a>]</span> of the
+referenced component.<a href="#section-7.1-2" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="measurement-accuracy-and-data-source-classification">
@@ -2757,8 +2962,10 @@ Energy Object.<a href="#section-7.3-9" class="pilcrow">¶</a></p>
 <p id="section-7.3-10">Example: A power supply might have:<a href="#section-7.3-10" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="section-7.3-11.1">
-            <p id="section-7.3-11.1.1">Certification: <code>c80-PLUS-Platinum</code>
-(&gt;=92% efficient at 50% load, independently verified)<a href="#section-7.3-11.1.1" class="pilcrow">¶</a></p>
+            <p id="section-7.3-11.1.1">Certification: <code>c80-plus</code>
+(80 PLUS certified; at the Platinum level, &gt;=92% efficient at 50%
+load, independently verified. The identity does not convey the
+level.)<a href="#section-7.3-11.1.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-7.3-11.2">
             <p id="section-7.3-11.2.1">Measurement Accuracy: <code>accuracy-measured-silver</code>
@@ -2773,30 +2980,43 @@ performance.<a href="#section-7.3-12" class="pilcrow">¶</a></p>
 </div>
 </section>
 </div>
-<div id="security-considerations">
+<div id="implementation-status">
 <section id="section-8">
-      <h2 id="name-security-considerations">
-<a href="#section-8" class="section-number selfRef">8. </a><a href="#name-security-considerations" class="section-name selfRef">Security Considerations</a>
+      <h2 id="name-implementation-status">
+<a href="#section-8" class="section-number selfRef">8. </a><a href="#name-implementation-status" class="section-name selfRef">Implementation Status</a>
       </h2>
-<p id="section-8-1">This section is modeled after the template described in Section 3.7.1
-of <span>[<a href="#RFC9907" class="cite xref">RFC9907</a>]</span>.<a href="#section-8-1" class="pilcrow">¶</a></p>
-<p id="section-8-2">The Power and Energy YANG module defines a data model that is designed
+<p id="section-8-1">Note to the RFC Editor: please remove this section and the reference
+to <span>[<a href="#RFC7942" class="cite xref">RFC7942</a>]</span> before publication.<a href="#section-8-1" class="pilcrow">¶</a></p>
+<p id="section-8-2">Arrcus implemented the Power-related YANG leaves of
+draft-ietf-green-power-and-energy-yang-05 in its ArcOS software,
+exported with YANG-Push over UDP-based Transport for Configured
+Subscriptions <span>[<a href="#I-D.ietf-netconf-udp-notif" class="cite xref">I-D.ietf-netconf-udp-notif</a>]</span>.<a href="#section-8-2" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="security-considerations">
+<section id="section-9">
+      <h2 id="name-security-considerations">
+<a href="#section-9" class="section-number selfRef">9. </a><a href="#name-security-considerations" class="section-name selfRef">Security Considerations</a>
+      </h2>
+<p id="section-9-1">This section is modeled after the template described in Section 3.7.1
+of <span>[<a href="#RFC9907" class="cite xref">RFC9907</a>]</span>.<a href="#section-9-1" class="pilcrow">¶</a></p>
+<p id="section-9-2">The Power and Energy YANG module defines a data model that is designed
 to be accessed via YANG-based management protocols, such as NETCONF
 <span>[<a href="#RFC6241" class="cite xref">RFC6241</a>]</span> and RESTCONF <span>[<a href="#RFC8040" class="cite xref">RFC8040</a>]</span>. These YANG-based management
 protocols (1) have to use a secure transport layer (e.g., SSH
 <span>[<a href="#RFC4252" class="cite xref">RFC4252</a>]</span>, TLS <span>[<a href="#RFC9846" class="cite xref">RFC9846</a>]</span>, and QUIC <span>[<a href="#RFC9000" class="cite xref">RFC9000</a>]</span>) and (2) have to use
-mutual authentication.<a href="#section-8-2" class="pilcrow">¶</a></p>
-<p id="section-8-3">The Network Configuration Access Control Model (NACM) <span>[<a href="#RFC8341" class="cite xref">RFC8341</a>]</span>
+mutual authentication.<a href="#section-9-2" class="pilcrow">¶</a></p>
+<p id="section-9-3">The Network Configuration Access Control Model (NACM) <span>[<a href="#RFC8341" class="cite xref">RFC8341</a>]</span>
 provides the means to restrict access for particular NETCONF or
 RESTCONF users to a preconfigured subset of all available NETCONF or
-RESTCONF protocol operations and content.<a href="#section-8-3" class="pilcrow">¶</a></p>
-<p id="section-8-4">There are two writable data nodes defined in this YANG module that
+RESTCONF protocol operations and content.<a href="#section-9-3" class="pilcrow">¶</a></p>
+<p id="section-9-4">There are two writable data nodes defined in this YANG module that
 may be considered sensitive or vulnerable in some network environments.
 Write operations (e.g., edit-config) to these data nodes without proper
-protection can have a negative effect on network operations:<a href="#section-8-4" class="pilcrow">¶</a></p>
+protection can have a negative effect on network operations:<a href="#section-9-4" class="pilcrow">¶</a></p>
 <ul class="normal">
-<li class="normal" id="section-8-5.1">
-          <p id="section-8-5.1.1">/energy-control/energy-objects/energy-object/power-state/admin:
+<li class="normal" id="section-9-5.1">
+          <p id="section-9-5.1.1">/energy-control/energy-objects/energy-object/power-state/admin:
 Unauthorized write access to this leaf allows an attacker to change
 the administratively requested Power State of an Energy Object.
 Depending on the target device or Component, this could be used to
@@ -2804,25 +3024,25 @@ power down critical network infrastructure (resulting in denial of
 service), force a Component into a state that damages hardware, or
 mask an ongoing attack by cycling Power States to disrupt
 monitoring. Access to this data node <span class="bcp14">SHOULD</span> be limited to
-authorized administrators via NACM.<a href="#section-8-5.1.1" class="pilcrow">¶</a></p>
+authorized administrators via NACM.<a href="#section-9-5.1.1" class="pilcrow">¶</a></p>
 </li>
-        <li class="normal" id="section-8-5.2">
-          <p id="section-8-5.2.1">/energy-control/energy-objects/energy-object/power-cap/limit:
+        <li class="normal" id="section-9-5.2">
+          <p id="section-9-5.2.1">/energy-control/energy-objects/energy-object/power-cap/limit:
 Unauthorized write access to this leaf allows an attacker to set a
 very low Power Cap on an Energy Object, degrading or disrupting its
 operation (resulting in denial of service), or to remove a cap that
 protects the power budget of a site. Access to this data node <span class="bcp14">SHOULD</span>
-be limited to authorized administrators via NACM.<a href="#section-8-5.2.1" class="pilcrow">¶</a></p>
+be limited to authorized administrators via NACM.<a href="#section-9-5.2.1" class="pilcrow">¶</a></p>
 </li>
       </ul>
-<p id="section-8-6">Some of the readable data nodes in this YANG module may be considered
+<p id="section-9-6">Some of the readable data nodes in this YANG module may be considered
 sensitive or vulnerable in some network environments. It is thus
 important to control read access (e.g., via get, get-config, or
 notification) to these data nodes. Specifically, the following
-subtrees and data nodes have particular sensitivities:<a href="#section-8-6" class="pilcrow">¶</a></p>
+subtrees and data nodes have particular sensitivities:<a href="#section-9-6" class="pilcrow">¶</a></p>
 <ul class="normal">
-<li class="normal" id="section-8-7.1">
-          <p id="section-8-7.1.1">/energy-objects/energy-object/power and
+<li class="normal" id="section-9-7.1">
+          <p id="section-9-7.1.1">/energy-objects/energy-object/power and
 /energy-objects/energy-object/energy: These subtrees expose
 real-time and cumulative Power and Energy consumption for
 individual hardware components. Fine-grained, time-correlated
@@ -2831,38 +3051,38 @@ workload levels, traffic volume, or usage schedules, of a device
 or of the network behind it. In some environments, this
 information could be leveraged as a side channel to infer
 sensitive operational or business information (e.g., data center
-utilization, capacity, or customer activity patterns).<a href="#section-8-7.1.1" class="pilcrow">¶</a></p>
+utilization, capacity, or customer activity patterns).<a href="#section-9-7.1.1" class="pilcrow">¶</a></p>
 </li>
-        <li class="normal" id="section-8-7.2">
-          <p id="section-8-7.2.1">/energy-objects/energy-object/relationship: This list exposes
+        <li class="normal" id="section-9-7.2">
+          <p id="section-9-7.2.1">/energy-objects/energy-object/relationship: This list exposes
 relationships (e.g., powered-by, powering, metered-by) and UUIDs
 between Energy Objects, which can reveal the physical and logical
 power topology of a site. Disclosure of this information could
 assist an attacker in identifying high-value targets (e.g., shared
 power infrastructure whose disruption has a broad impact) or in
-correlating Energy Objects across administrative domains.<a href="#section-8-7.2.1" class="pilcrow">¶</a></p>
+correlating Energy Objects across administrative domains.<a href="#section-9-7.2.1" class="pilcrow">¶</a></p>
 </li>
       </ul>
-<p id="section-8-8">This document does not define any RPC operations or YANG
-notifications.<a href="#section-8-8" class="pilcrow">¶</a></p>
+<p id="section-9-8">This document does not define any RPC operations or YANG
+notifications.<a href="#section-9-8" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="iana-considerations">
-<section id="section-9">
+<section id="section-10">
       <h2 id="name-iana-considerations">
-<a href="#section-9" class="section-number selfRef">9. </a><a href="#name-iana-considerations" class="section-name selfRef">IANA Considerations</a>
+<a href="#section-10" class="section-number selfRef">10. </a><a href="#name-iana-considerations" class="section-name selfRef">IANA Considerations</a>
       </h2>
-<p id="section-9-1">This document requests IANA to perform the following actions.<a href="#section-9-1" class="pilcrow">¶</a></p>
+<p id="section-10-1">This document requests IANA to perform the following actions.<a href="#section-10-1" class="pilcrow">¶</a></p>
 <div id="yang-module-name-and-uri-registry">
-<section id="section-9.1">
+<section id="section-10.1">
         <h3 id="name-yang-module-name-and-uri-re">
-<a href="#section-9.1" class="section-number selfRef">9.1. </a><a href="#name-yang-module-name-and-uri-re" class="section-name selfRef">YANG Module Name and URI Registry</a>
+<a href="#section-10.1" class="section-number selfRef">10.1. </a><a href="#name-yang-module-name-and-uri-re" class="section-name selfRef">YANG Module Name and URI Registry</a>
         </h3>
-<p id="section-9.1-1">IANA is requested to register the following URIs in the "IETF XML
-Registry" <span>[<a href="#RFC3688" class="cite xref">RFC3688</a>]</span>.<a href="#section-9.1-1" class="pilcrow">¶</a></p>
-<span id="name-ietf-uri-registry-ietf-powe"></span><table class="center" id="table-1">
+<p id="section-10.1-1">IANA is requested to register the following URIs in the "IETF XML
+Registry" <span>[<a href="#RFC3688" class="cite xref">RFC3688</a>]</span>.<a href="#section-10.1-1" class="pilcrow">¶</a></p>
+<span id="name-ietf-uri-registry-ietf-powe"></span><table class="center" id="table-2">
           <caption>
-<a href="#table-1" class="selfRef">Table 1</a>:
+<a href="#table-2" class="selfRef">Table 2</a>:
 <a href="#name-ietf-uri-registry-ietf-powe" class="selfRef">IETF URI Registry: ietf-power-and-energy</a>
           </caption>
 <thead>
@@ -2886,9 +3106,9 @@ Registry" <span>[<a href="#RFC3688" class="cite xref">RFC3688</a>]</span>.<a hre
             </tr>
           </tbody>
         </table>
-<span id="name-ietf-uri-registry-iana-powe"></span><table class="center" id="table-2">
+<span id="name-ietf-uri-registry-iana-powe"></span><table class="center" id="table-3">
           <caption>
-<a href="#table-2" class="selfRef">Table 2</a>:
+<a href="#table-3" class="selfRef">Table 3</a>:
 <a href="#name-ietf-uri-registry-iana-powe" class="selfRef">IETF URI Registry: iana-power-and-energy</a>
           </caption>
 <thead>
@@ -2912,12 +3132,12 @@ Registry" <span>[<a href="#RFC3688" class="cite xref">RFC3688</a>]</span>.<a hre
             </tr>
           </tbody>
         </table>
-<p id="section-9.1-4">IANA is also requested to register the following YANG modules in the
+<p id="section-10.1-4">IANA is also requested to register the following YANG modules in the
 "YANG Module Names" registry <span>[<a href="#RFC6020" class="cite xref">RFC6020</a>]</span> <span>[<a href="#RFC9890" class="cite xref">RFC9890</a>]</span> within the "YANG
-Parameters" registry group.<a href="#section-9.1-4" class="pilcrow">¶</a></p>
-<span id="name-ietf-yang-module-name-regis"></span><table class="center" id="table-3">
+Parameters" registry group.<a href="#section-10.1-4" class="pilcrow">¶</a></p>
+<span id="name-ietf-yang-module-name-regis"></span><table class="center" id="table-4">
           <caption>
-<a href="#table-3" class="selfRef">Table 3</a>:
+<a href="#table-4" class="selfRef">Table 4</a>:
 <a href="#name-ietf-yang-module-name-regis" class="selfRef">IETF YANG Module Name Registry: ietf-power-and-energy</a>
           </caption>
 <thead>
@@ -2949,9 +3169,9 @@ Parameters" registry group.<a href="#section-9.1-4" class="pilcrow">¶</a></p>
             </tr>
           </tbody>
         </table>
-<span id="name-ietf-yang-module-name-regist"></span><table class="center" id="table-4">
+<span id="name-ietf-yang-module-name-regist"></span><table class="center" id="table-5">
           <caption>
-<a href="#table-4" class="selfRef">Table 4</a>:
+<a href="#table-5" class="selfRef">Table 5</a>:
 <a href="#name-ietf-yang-module-name-regist" class="selfRef">IETF YANG Module Name Registry: iana-power-and-energy</a>
           </caption>
 <thead>
@@ -2986,22 +3206,22 @@ Parameters" registry group.<a href="#section-9.1-4" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="accelerator-class">
-<section id="section-9.2">
+<section id="section-10.2">
         <h3 id="name-accelerator-hardware-class">
-<a href="#section-9.2" class="section-number selfRef">9.2. </a><a href="#name-accelerator-hardware-class" class="section-name selfRef">Accelerator Hardware Class</a>
+<a href="#section-10.2" class="section-number selfRef">10.2. </a><a href="#name-accelerator-hardware-class" class="section-name selfRef">Accelerator Hardware Class</a>
         </h3>
-<p id="section-9.2-1">IANA is requested to add the following enumeration to the
+<p id="section-10.2-1">IANA is requested to add the following enumeration to the
 IANAPhysicalClass textual convention in the IANA-maintained
-IANA-ENTITY-MIB module <span>[<a href="#RFC6933" class="cite xref">RFC6933</a>]</span>:<a href="#section-9.2-1" class="pilcrow">¶</a></p>
-<div class="alignLeft art-text artwork" id="section-9.2-2">
+IANA-ENTITY-MIB module <span>[<a href="#RFC6933" class="cite xref">RFC6933</a>]</span>:<a href="#section-10.2-1" class="pilcrow">¶</a></p>
+<div class="alignLeft art-text artwork" id="section-10.2-2">
 <pre>
    accelerator(TBD1)   -- e.g., GPU, TPU, NPU, or FPGA card
-</pre><a href="#section-9.2-2" class="pilcrow">¶</a>
+</pre><a href="#section-10.2-2" class="pilcrow">¶</a>
 </div>
-<p id="section-9.2-3">As the iana-hardware YANG module reflects IANA-ENTITY-MIB <span>[<a href="#RFC8348" class="cite xref">RFC8348</a>]</span>,
+<p id="section-10.2-3">As the iana-hardware YANG module reflects IANA-ENTITY-MIB <span>[<a href="#RFC8348" class="cite xref">RFC8348</a>]</span>,
 IANA is also requested to add the following identity to the
-iana-hardware YANG module, with a new revision statement:<a href="#section-9.2-3" class="pilcrow">¶</a></p>
-<div class="alignLeft art-text artwork" id="section-9.2-4">
+iana-hardware YANG module, with a new revision statement:<a href="#section-10.2-3" class="pilcrow">¶</a></p>
+<div class="alignLeft art-text artwork" id="section-10.2-4">
 <pre>
    identity accelerator {
      base hardware-class;
@@ -3013,31 +3233,31 @@ iana-hardware YANG module, with a new revision statement:<a href="#section-9.2-3
      reference
        "RFC XXXX: Power and Energy YANG Module";
    }
-</pre><a href="#section-9.2-4" class="pilcrow">¶</a>
+</pre><a href="#section-10.2-4" class="pilcrow">¶</a>
 </div>
-<p id="section-9.2-5">Note to IANA: the value 16, the next unassigned IANAPhysicalClass
-value, is suggested for TBD1.<a href="#section-9.2-5" class="pilcrow">¶</a></p>
+<p id="section-10.2-5">Note to IANA: the value 16, the next unassigned IANAPhysicalClass
+value, is suggested for TBD1.<a href="#section-10.2-5" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="power-and-energy-certification-types-registry">
-<section id="section-9.3">
+<section id="section-10.3">
         <h3 id="name-power-and-energy-certificat">
-<a href="#section-9.3" class="section-number selfRef">9.3. </a><a href="#name-power-and-energy-certificat" class="section-name selfRef">Power and Energy Certification Types Registry</a>
+<a href="#section-10.3" class="section-number selfRef">10.3. </a><a href="#name-power-and-energy-certificat" class="section-name selfRef">Power and Energy Certification Types Registry</a>
         </h3>
-<p id="section-9.3-1">IANA is requested to create a new registry named
+<p id="section-10.3-1">IANA is requested to create a new registry named
 "Power and Energy Certification Types" within the "Power and Energy"
-registry group.<a href="#section-9.3-1" class="pilcrow">¶</a></p>
-<p id="section-9.3-2">This document defines the initial version of the IANA-maintained
+registry group.<a href="#section-10.3-1" class="pilcrow">¶</a></p>
+<p id="section-10.3-2">This document defines the initial version of the IANA-maintained
 <code>certification-type</code> identity in the <code>iana-power-and-energy</code> YANG
 module. The registry assigns string identity names for power and energy
 efficiency certification types, for use as identityref values in
 "ietf-power-and-energy" YANG module. The registered value is the
 unqualified identity name (e.g., energy-star or c80-plus). No
 numeric code points are assigned by this registry. Registry Template is
-as follows.<a href="#section-9.3-2" class="pilcrow">¶</a></p>
-<span id="name-ietf-power-and-energy-certi"></span><table class="center" id="table-5">
+as follows.<a href="#section-10.3-2" class="pilcrow">¶</a></p>
+<span id="name-ietf-power-and-energy-certi"></span><table class="center" id="table-6">
           <caption>
-<a href="#table-5" class="selfRef">Table 5</a>:
+<a href="#table-6" class="selfRef">Table 6</a>:
 <a href="#name-ietf-power-and-energy-certi" class="selfRef">IETF Power and Energy Certification Types Registry</a>
           </caption>
 <thead>
@@ -3066,9 +3286,9 @@ as follows.<a href="#section-9.3-2" class="pilcrow">¶</a></p>
             </tr>
           </tbody>
         </table>
-<span id="name-initial-registries"></span><table class="center" id="table-6">
+<span id="name-initial-registries"></span><table class="center" id="table-7">
           <caption>
-<a href="#table-6" class="selfRef">Table 6</a>:
+<a href="#table-7" class="selfRef">Table 7</a>:
 <a href="#name-initial-registries" class="selfRef">Initial Registries</a>
           </caption>
 <thead>
@@ -3111,83 +3331,83 @@ as follows.<a href="#section-9.3-2" class="pilcrow">¶</a></p>
             </tr>
           </tbody>
         </table>
-<p id="section-9.3-5">New entries to "Power and Energy Certification Types" registry require
-Expert Review <span>[<a href="#RFC8126" class="cite xref">RFC8126</a>]</span>. The Designated Expert(s) should verify that:<a href="#section-9.3-5" class="pilcrow">¶</a></p>
+<p id="section-10.3-5">New entries to "Power and Energy Certification Types" registry require
+Expert Review <span>[<a href="#RFC8126" class="cite xref">RFC8126</a>]</span>. The Designated Expert(s) should verify that:<a href="#section-10.3-5" class="pilcrow">¶</a></p>
 <ul class="normal">
-<li class="normal" id="section-9.3-6.1">
-            <p id="section-9.3-6.1.1">The certification is issued by a recognized and independent
+<li class="normal" id="section-10.3-6.1">
+            <p id="section-10.3-6.1.1">The certification is issued by a recognized and independent
 standards body, testing laboratory, regulatory authority, or
-equivalent organization.<a href="#section-9.3-6.1.1" class="pilcrow">¶</a></p>
+equivalent organization.<a href="#section-10.3-6.1.1" class="pilcrow">¶</a></p>
 </li>
-          <li class="normal" id="section-9.3-6.2">
-            <p id="section-9.3-6.2.1">The certification has a stable, publicly accessible reference.<a href="#section-9.3-6.2.1" class="pilcrow">¶</a></p>
+          <li class="normal" id="section-10.3-6.2">
+            <p id="section-10.3-6.2.1">The certification has a stable, publicly accessible reference.<a href="#section-10.3-6.2.1" class="pilcrow">¶</a></p>
 </li>
-          <li class="normal" id="section-9.3-6.3">
-            <p id="section-9.3-6.3.1">The proposed identity name <span class="bcp14">SHOULD</span> be a short mnemonic derived
-from the official certification name.<a href="#section-9.3-6.3.1" class="pilcrow">¶</a></p>
+          <li class="normal" id="section-10.3-6.3">
+            <p id="section-10.3-6.3.1">The proposed identity name <span class="bcp14">SHOULD</span> be a short mnemonic derived
+from the official certification name.<a href="#section-10.3-6.3.1" class="pilcrow">¶</a></p>
 </li>
         </ul>
-<p id="section-9.3-7">When a new certification type is added to the registry, a new
+<p id="section-10.3-7">When a new certification type is added to the registry, a new
 <code>identity</code> statement <span class="bcp14">MUST</span> be added to the <code>iana-power-and-energy</code> YANG
 module. The following substatements to the <code>identity</code> statement <span class="bcp14">MUST</span> be
-defined:<a href="#section-9.3-7" class="pilcrow">¶</a></p>
+defined:<a href="#section-10.3-7" class="pilcrow">¶</a></p>
 <ul class="normal">
-<li class="normal" id="section-9.3-8.1">
-            <p id="section-9.3-8.1.1"><code>base</code>: <span class="bcp14">MUST</span> contain the value <code>certification-type</code>.<a href="#section-9.3-8.1.1" class="pilcrow">¶</a></p>
+<li class="normal" id="section-10.3-8.1">
+            <p id="section-10.3-8.1.1"><code>base</code>: <span class="bcp14">MUST</span> contain the value <code>certification-type</code>.<a href="#section-10.3-8.1.1" class="pilcrow">¶</a></p>
 </li>
-          <li class="normal" id="section-9.3-8.2">
-            <p id="section-9.3-8.2.1"><code>status</code>: Include only if a registration has been deprecated (use the
-value <code>deprecated</code>) or obsoleted (use the value <code>obsolete</code>).<a href="#section-9.3-8.2.1" class="pilcrow">¶</a></p>
+          <li class="normal" id="section-10.3-8.2">
+            <p id="section-10.3-8.2.1"><code>status</code>: Include only if a registration has been deprecated (use the
+value <code>deprecated</code>) or obsoleted (use the value <code>obsolete</code>).<a href="#section-10.3-8.2.1" class="pilcrow">¶</a></p>
 </li>
-          <li class="normal" id="section-9.3-8.3">
-            <p id="section-9.3-8.3.1"><code>description</code>: <span class="bcp14">MUST</span> include the full name of the certification
+          <li class="normal" id="section-10.3-8.3">
+            <p id="section-10.3-8.3.1"><code>description</code>: <span class="bcp14">MUST</span> include the full name of the certification
 program and a brief description of its energy efficiency scope.
-Lines <span class="bcp14">MUST NOT</span> exceed 72 characters.<a href="#section-9.3-8.3.1" class="pilcrow">¶</a></p>
+Lines <span class="bcp14">MUST NOT</span> exceed 72 characters.<a href="#section-10.3-8.3.1" class="pilcrow">¶</a></p>
 </li>
-          <li class="normal" id="section-9.3-8.4">
-            <p id="section-9.3-8.4.1"><code>reference</code>: <span class="bcp14">MUST</span> include a stable URI to the certification program's
-official documentation or registry.<a href="#section-9.3-8.4.1" class="pilcrow">¶</a></p>
+          <li class="normal" id="section-10.3-8.4">
+            <p id="section-10.3-8.4.1"><code>reference</code>: <span class="bcp14">MUST</span> include a stable URI to the certification program's
+official documentation or registry.<a href="#section-10.3-8.4.1" class="pilcrow">¶</a></p>
 </li>
         </ul>
-<p id="section-9.3-9">Unassigned or reserved values <span class="bcp14">MUST NOT</span> be present in the module.<a href="#section-9.3-9" class="pilcrow">¶</a></p>
-<p id="section-9.3-10">When the "Power and Energy Certification Types" registry is updated
+<p id="section-10.3-9">Unassigned or reserved values <span class="bcp14">MUST NOT</span> be present in the module.<a href="#section-10.3-9" class="pilcrow">¶</a></p>
+<p id="section-10.3-10">When the "Power and Energy Certification Types" registry is updated
 with a new entry, a corresponding new <code>identity</code> statement <span class="bcp14">MUST</span> be
 added to the <code>iana-power-and-energy</code> YANG module, and a new revision
-statement <span class="bcp14">MUST</span> be added in front of the existing revision statements.<a href="#section-9.3-10" class="pilcrow">¶</a></p>
-<p id="section-9.3-11">IANA is requested to add the following note to the "Power and Energy
-Certification Types" registry:<a href="#section-9.3-11" class="pilcrow">¶</a></p>
-<p id="section-9.3-12">Certification types <span class="bcp14">MUST NOT</span> be directly added to the
+statement <span class="bcp14">MUST</span> be added in front of the existing revision statements.<a href="#section-10.3-10" class="pilcrow">¶</a></p>
+<p id="section-10.3-11">IANA is requested to add the following note to the "Power and Energy
+Certification Types" registry:<a href="#section-10.3-11" class="pilcrow">¶</a></p>
+<p id="section-10.3-12">Certification types <span class="bcp14">MUST NOT</span> be directly added to the
 iana-power-and-energy YANG module. They <span class="bcp14">MUST</span> instead be added to the
 "Power and Energy Certification Types" registry. When this registry is
 updated, the iana-power-and-energy YANG module <span class="bcp14">MUST</span> be updated as
-defined in RFC XXXX.<a href="#section-9.3-12" class="pilcrow">¶</a></p>
+defined in RFC XXXX.<a href="#section-10.3-12" class="pilcrow">¶</a></p>
 </section>
 </div>
 </section>
 </div>
 <div id="acknowledgments">
-<section id="section-10">
+<section id="section-11">
       <h2 id="name-acknowledgments">
-<a href="#section-10" class="section-number selfRef">10. </a><a href="#name-acknowledgments" class="section-name selfRef">Acknowledgments</a>
+<a href="#section-11" class="section-number selfRef">11. </a><a href="#name-acknowledgments" class="section-name selfRef">Acknowledgments</a>
       </h2>
-<p id="section-10-1">This work has benefited from the regular discussions on the GREEN
+<p id="section-11-1">This work has benefited from the regular discussions on the GREEN
 Design Meetings. The authors wish to thank the WG chairs, Rob Wilton
 and Diego Lopez, for organizing the recurring calls and progressing
 the work. The authors also wish to thank Rob Wilton, Diego Lopez,
 Tony Li, Per Andersson, Qin Wu, Chih-Tsung Huang, Alex Huang Feng,
 and Amanda Baber for their helpful comments and reviews of this
-document.<a href="#section-10-1" class="pilcrow">¶</a></p>
+document.<a href="#section-11-1" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="sec-combined-references">
-<section id="section-11">
+<section id="section-12">
       <h2 id="name-references">
-<a href="#section-11" class="section-number selfRef">11. </a><a href="#name-references" class="section-name selfRef">References</a>
+<a href="#section-12" class="section-number selfRef">12. </a><a href="#name-references" class="section-name selfRef">References</a>
       </h2>
 <div id="sec-normative-references">
-<section id="section-11.1">
+<section id="section-12.1">
         <h3 id="name-normative-references">
-<a href="#section-11.1" class="section-number selfRef">11.1. </a><a href="#name-normative-references" class="section-name selfRef">Normative References</a>
+<a href="#section-12.1" class="section-number selfRef">12.1. </a><a href="#name-normative-references" class="section-name selfRef">Normative References</a>
         </h3>
 <dl class="references">
 <dt id="I-D.ietf-green-terminology">[I-D.ietf-green-terminology]</dt>
@@ -3259,33 +3479,65 @@ document.<a href="#section-10-1" class="pilcrow">¶</a></p>
 <span class="refTitle">"The Transport Layer Security (TLS) Protocol Version 1.3"</span>, <time datetime="2026-07" class="refDate">July 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/rfc9846">https://datatracker.ietf.org/doc/html/rfc9846</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 <dt id="RFC9890">[RFC9890]</dt>
-      <dd>
+        <dd>
 <span class="refTitle">"An Update to YANG Module Names Registration"</span>, <time datetime="2025-10" class="refDate">October 2025</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/rfc9890">https://datatracker.ietf.org/doc/html/rfc9890</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="RFC9911">[RFC9911]</dt>
+      <dd>
+<span class="refAuthor">Schönwälder, J., Ed.</span>, <span class="refTitle">"Common YANG Data Types"</span>, <span class="seriesInfo">RFC 9911</span>, <span class="seriesInfo">DOI 10.17487/RFC9911</span>, <time datetime="2025-12" class="refDate">December 2025</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc9911">https://www.rfc-editor.org/rfc/rfc9911</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 </dl>
 </section>
 </div>
 <div id="sec-informative-references">
-<section id="section-11.2">
+<section id="section-12.2">
         <h3 id="name-informative-references">
-<a href="#section-11.2" class="section-number selfRef">11.2. </a><a href="#name-informative-references" class="section-name selfRef">Informative References</a>
+<a href="#section-12.2" class="section-number selfRef">12.2. </a><a href="#name-informative-references" class="section-name selfRef">Informative References</a>
         </h3>
 <dl class="references">
+<dt id="I-D.claise-green-capability-discovery">[I-D.claise-green-capability-discovery]</dt>
+        <dd>
+<span class="refAuthor">Claise, B.</span>, <span class="refAuthor">Warnke, N.</span>, <span class="refAuthor">Rahman, R.</span>, <span class="refAuthor">Chen, G.</span>, and <span class="refAuthor">G. Woodward</span>, <span class="refTitle">"A YANG Data Model for Power State Capability Discovery"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-claise-green-capability-discovery-05</span>, <time datetime="2026-11-26" class="refDate">26 November 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-claise-green-capability-discovery-05">https://datatracker.ietf.org/doc/html/draft-claise-green-capability-discovery-05</a>&gt;</span>. </dd>
+<dd class="break"></dd>
 <dt id="I-D.ietf-green-framework">[I-D.ietf-green-framework]</dt>
         <dd>
-<span class="refAuthor">Claise, B.</span>, <span class="refAuthor">Contreras, L. M.</span>, <span class="refAuthor">Lindblad, J.</span>, <span class="refAuthor">Palmero, M. P.</span>, <span class="refAuthor">Stephan, E.</span>, and <span class="refAuthor">Q. Wu</span>, <span class="refTitle">"Framework for Energy Efficiency Management"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-ietf-green-framework-02</span>, <time datetime="2026-07-05" class="refDate">5 July 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-ietf-green-framework-02">https://datatracker.ietf.org/doc/html/draft-ietf-green-framework-02</a>&gt;</span>. </dd>
+<span class="refAuthor">Claise, B.</span>, <span class="refAuthor">Contreras, L. M.</span>, <span class="refAuthor">Lindblad, J.</span>, <span class="refAuthor">Palmero, M. P.</span>, <span class="refAuthor">Stephan, E.</span>, and <span class="refAuthor">Q. Wu</span>, <span class="refTitle">"Framework for Energy Efficiency Management"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-ietf-green-framework-03</span>, <time datetime="2026-11-02" class="refDate">2 November 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-ietf-green-framework-03">https://datatracker.ietf.org/doc/html/draft-ietf-green-framework-03</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 <dt id="I-D.ietf-green-use-cases">[I-D.ietf-green-use-cases]</dt>
         <dd>
 <span class="refAuthor">Stephan, E.</span>, <span class="refAuthor">Palmero, M. P.</span>, <span class="refAuthor">Claise, B.</span>, <span class="refAuthor">Wu, Q.</span>, <span class="refAuthor">Contreras, L. M.</span>, <span class="refAuthor">Bernardos, C. J.</span>, and <span class="refAuthor">X. Chen</span>, <span class="refTitle">"Use Cases for Energy Efficiency Management"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-ietf-green-use-cases-02</span>, <time datetime="2026-08-07" class="refDate">7 August 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-ietf-green-use-cases-02">https://datatracker.ietf.org/doc/html/draft-ietf-green-use-cases-02</a>&gt;</span>. </dd>
 <dd class="break"></dd>
+<dt id="I-D.ietf-netconf-notif-envelope">[I-D.ietf-netconf-notif-envelope]</dt>
+        <dd>
+<span class="refAuthor">Feng, A. H.</span>, <span class="refAuthor">Francois, P.</span>, <span class="refAuthor">Graf, T.</span>, and <span class="refAuthor">B. Claise</span>, <span class="refTitle">"Extensible YANG Model for YANG-Push Notifications"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-ietf-netconf-notif-envelope-07</span>, <time datetime="2026-10-31" class="refDate">31 October 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-ietf-netconf-notif-envelope-07">https://datatracker.ietf.org/doc/html/draft-ietf-netconf-notif-envelope-07</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="I-D.ietf-netconf-udp-notif">[I-D.ietf-netconf-udp-notif]</dt>
+        <dd>
+<span class="refAuthor">Feng, A. H.</span>, <span class="refAuthor">Francois, P.</span>, <span class="refAuthor">Zhou, T.</span>, <span class="refAuthor">Graf, T.</span>, and <span class="refAuthor">P. Lucente</span>, <span class="refTitle">"UDP-based Transport for Configured Subscriptions"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-ietf-netconf-udp-notif-27</span>, <time datetime="2026-11-17" class="refDate">17 November 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-ietf-netconf-udp-notif-27">https://datatracker.ietf.org/doc/html/draft-ietf-netconf-udp-notif-27</a>&gt;</span>. </dd>
+<dd class="break"></dd>
 <dt id="RFC7460">[RFC7460]</dt>
         <dd>
 <span class="refAuthor">Chandramouli, M.</span>, <span class="refAuthor">Claise, B.</span>, <span class="refAuthor">Schoening, B.</span>, <span class="refAuthor">Quittek, J.</span>, and <span class="refAuthor">T. Dietz</span>, <span class="refTitle">"Monitoring and Control MIB for Power and Energy"</span>, <span class="seriesInfo">RFC 7460</span>, <span class="seriesInfo">DOI 10.17487/RFC7460</span>, <time datetime="2015-03" class="refDate">March 2015</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc7460">https://www.rfc-editor.org/rfc/rfc7460</a>&gt;</span>. </dd>
 <dd class="break"></dd>
+<dt id="RFC7577">[RFC7577]</dt>
+        <dd>
+<span class="refAuthor">Quittek, J.</span>, <span class="refAuthor">Winter, R.</span>, and <span class="refAuthor">T. Dietz</span>, <span class="refTitle">"Definition of Managed Objects for Battery Monitoring"</span>, <span class="seriesInfo">RFC 7577</span>, <span class="seriesInfo">DOI 10.17487/RFC7577</span>, <time datetime="2015-07" class="refDate">July 2015</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc7577">https://www.rfc-editor.org/rfc/rfc7577</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="RFC7942">[RFC7942]</dt>
+        <dd>
+<span class="refAuthor">Sheffer, Y.</span> and <span class="refAuthor">A. Farrel</span>, <span class="refTitle">"Improving Awareness of Running Code: The Implementation Status Section"</span>, <span class="seriesInfo">BCP 205</span>, <span class="seriesInfo">RFC 7942</span>, <span class="seriesInfo">DOI 10.17487/RFC7942</span>, <time datetime="2016-07" class="refDate">July 2016</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc7942">https://www.rfc-editor.org/rfc/rfc7942</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="RFC7951">[RFC7951]</dt>
+        <dd>
+<span class="refAuthor">Lhotka, L.</span>, <span class="refTitle">"JSON Encoding of Data Modeled with YANG"</span>, <span class="seriesInfo">RFC 7951</span>, <span class="seriesInfo">DOI 10.17487/RFC7951</span>, <time datetime="2016-08" class="refDate">August 2016</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc7951">https://www.rfc-editor.org/rfc/rfc7951</a>&gt;</span>. </dd>
+<dd class="break"></dd>
 <dt id="RFC8342">[RFC8342]</dt>
         <dd>
 <span class="refAuthor">Bjorklund, M.</span>, <span class="refAuthor">Schoenwaelder, J.</span>, <span class="refAuthor">Shafer, P.</span>, <span class="refAuthor">Watsen, K.</span>, and <span class="refAuthor">R. Wilton</span>, <span class="refTitle">"Network Management Datastore Architecture (NMDA)"</span>, <span class="seriesInfo">RFC 8342</span>, <span class="seriesInfo">DOI 10.17487/RFC8342</span>, <time datetime="2018-03" class="refDate">March 2018</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc8342">https://www.rfc-editor.org/rfc/rfc8342</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="RFC8641">[RFC8641]</dt>
+        <dd>
+<span class="refAuthor">Clemm, A.</span> and <span class="refAuthor">E. Voit</span>, <span class="refTitle">"Subscription to YANG Notifications for Datastore Updates"</span>, <span class="seriesInfo">RFC 8641</span>, <span class="seriesInfo">DOI 10.17487/RFC8641</span>, <time datetime="2019-09" class="refDate">September 2019</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc8641">https://www.rfc-editor.org/rfc/rfc8641</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 <dt id="RFC9907">[RFC9907]</dt>
       <dd>
@@ -3296,8 +3548,268 @@ document.<a href="#section-10-1" class="pilcrow">¶</a></p>
 </div>
 </section>
 </div>
-<div id="authors-addresses">
+<div id="psu-example">
 <section id="appendix-A">
+      <h2 id="name-example-modeling-a-750-w-po">
+<a href="#appendix-A" class="section-number selfRef">Appendix A. </a><a href="#name-example-modeling-a-750-w-po" class="section-name selfRef">Example: Modeling a 750 W Power Supply</a>
+      </h2>
+<p id="appendix-A-1">This appendix shows how a 750 W power supply is modeled. The power
+supply, psu-1, is fed by outlet 7 of a PDU and powers the chassis of
+the device. Both are Components in the ietf-hardware module
+<span>[<a href="#RFC8348" class="cite xref">RFC8348</a>]</span>, and psu-1 is contained in the chassis. The values are
+illustrative: the power supply receives 400 W from the PDU and
+provides 376 W to the chassis, an efficiency of 94% at about half its
+Nameplate Power, and the Energy counters cover the 30 days at that load
+since their last discontinuity, reported in discontinuity-time.<a href="#appendix-A-1" class="pilcrow">¶</a></p>
+<p id="appendix-A-2">The following instance data is encoded in JSON <span>[<a href="#RFC7951" class="cite xref">RFC7951</a>]</span>. Power is
+in milliwatts and Energy in milliwatt-hours, and the uint64 values are
+encoded as JSON strings.<a href="#appendix-A-2" class="pilcrow">¶</a></p>
+<div class="lang-json sourcecode" id="appendix-A-3">
+<pre>
+{
+  "ietf-power-and-energy:energy-objects": {
+    "energy-object": [
+      {
+        "id": "psu-1",
+        "source-component-id": "psu-1",
+        "power": {
+          "instantaneous-power-received": "400000",
+          "instantaneous-power-provided": "376000",
+          "nameplate-power": 750,
+          "data-source-accuracy": "accuracy-measured-gold",
+          "power-factor": 98
+        },
+        "energy": {
+          "total-energy-received": "288000000",
+          "total-energy-provided": "270720000",
+          "discontinuity-time": "2026-10-01T00:00:00Z"
+        },
+        "certifications": [ "iana-power-and-energy:c80-plus" ],
+        "relationship": [
+          { "type": "powered-by",
+            "peer": [ { "id": "pdu-a-outlet-7",
+                        "details": "PDU A, outlet 7" } ] },
+          { "type": "powering",
+            "peer": [ { "id": "chassis" } ] }
+        ]
+      },
+      {
+        "id": "chassis",
+        "source-component-id": "chassis",
+        "power": {
+          "instantaneous-power-received": "376000"
+        },
+        "energy": {
+          "total-energy-received": "270720000",
+          "discontinuity-time": "2026-10-01T00:00:00Z"
+        },
+        "relationship": [
+          { "type": "powered-by",
+            "peer": [ { "id": "psu-1" } ] }
+        ]
+      }
+    ]
+  }
+}
+</pre><a href="#appendix-A-3" class="pilcrow">¶</a>
+</div>
+<p id="appendix-A-4">From these values, a management system derives:<a href="#appendix-A-4" class="pilcrow">¶</a></p>
+<ul class="normal">
+<li class="normal" id="appendix-A-5.1">
+          <p id="appendix-A-5.1.1">the loss of the power supply: 400 W - 376 W = 24 W;<a href="#appendix-A-5.1.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="appendix-A-5.2">
+          <p id="appendix-A-5.2.1">its efficiency: 376 W / 400 W = 94%, which the Energy counters
+confirm over the period (270,720 Wh / 288,000 Wh);<a href="#appendix-A-5.2.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="appendix-A-5.3">
+          <p id="appendix-A-5.3.1">the Power drawn from the PDU, by summing the net Power of the Energy
+Objects: 24 W for the power supply plus 376 W for the chassis, that
+is 400 W, without counting twice the Power passed from the power
+supply to the chassis.<a href="#appendix-A-5.3.1" class="pilcrow">¶</a></p>
+</li>
+      </ul>
+<p id="appendix-A-6">The Power Factor and the efficiency are distinct metrics. The Power
+Factor is the ratio of real power to apparent power at an Alternating
+Current (AC) Power Inlet, and is considered to be 100% for Direct
+Current (DC). The efficiency of an Energy Object that provides Power,
+such as a power supply, is the ratio of the Power it provides to the
+Power it receives. A high Power Factor does not imply a high
+efficiency: in this example, the Power Factor is 98% and the
+efficiency is 94%.<a href="#appendix-A-6" class="pilcrow">¶</a></p>
+<p id="appendix-A-7">A battery is modeled in the same way: it reports received Power and
+Energy while charging, and provided Power and Energy while
+discharging.<a href="#appendix-A-7" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="changes">
+<section id="appendix-B">
+      <h2 id="name-changes">
+<a href="#appendix-B" class="section-number selfRef">Appendix B. </a><a href="#name-changes" class="section-name selfRef">Changes</a>
+      </h2>
+<p id="appendix-B-1">Note to the RFC Editor: please remove this appendix before
+publication.<a href="#appendix-B-1" class="pilcrow">¶</a></p>
+<div id="changes-from-03-to-04">
+<section id="appendix-B.1">
+        <h3 id="name-changes-from-03-to-04">
+<a href="#appendix-B.1" class="section-number selfRef">B.1. </a><a href="#name-changes-from-03-to-04" class="section-name selfRef">Changes from 03 to 04</a>
+        </h3>
+<ul class="normal">
+<li class="normal" id="appendix-B.1-1.1">
+            <p id="appendix-B.1-1.1.1">Removed the unit-multiplier leaves: each leaf now has a fixed unit;
+instantaneous-power is in milliwatts, int64, and optional.<a href="#appendix-B.1-1.1.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="appendix-B.1-1.2">
+            <p id="appendix-B.1-1.2.1">Renamed energy-entry to energy-object, object-id to id, and
+power-state-admin and power-state-oper to admin and oper.<a href="#appendix-B.1-1.2.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="appendix-B.1-1.3">
+            <p id="appendix-B.1-1.3.1">Based the admin and oper leaves on the power-state identity, so
+that both can take the Power State values.<a href="#appendix-B.1-1.3.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="appendix-B.1-1.4">
+            <p id="appendix-B.1-1.4.1">/energy-control mirrors /energy-objects, and its id references the
+Energy Object with require-instance false.<a href="#appendix-B.1-1.4.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="appendix-B.1-1.5">
+            <p id="appendix-B.1-1.5.1">Relationship to the Hardware YANG Data Model: explained the three
+ietf-hardware identifiers; added the Hardware Component
+Identification section.<a href="#appendix-B.1-1.5.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="appendix-B.1-1.6">
+            <p id="appendix-B.1-1.6.1">The absolute thresholds of the accuracy identities (suffixes -1, -10,
+-100, -1000) are expressed in milliwatts instead of the
+unit-multiplier scale.<a href="#appendix-B.1-1.6.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="appendix-B.1-1.7">
+            <p id="appendix-B.1-1.7.1">IANA Considerations: addressed the IANA early review: registration
+in the IETF XML Registry and the YANG Module Names registry, and the
+template and initial entries of the Power and Energy Certification
+Types registry.<a href="#appendix-B.1-1.7.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="appendix-B.1-1.8">
+            <p id="appendix-B.1-1.8.1">Took the Energy Object term from draft-ietf-green-terminology, and
+referenced the latest versions of draft-ietf-green-terminology and
+draft-ietf-green-framework.<a href="#appendix-B.1-1.8.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="appendix-B.1-1.9">
+            <p id="appendix-B.1-1.9.1">Editorial changes.<a href="#appendix-B.1-1.9.1" class="pilcrow">¶</a></p>
+</li>
+        </ul>
+</section>
+</div>
+<div id="changes-from-04-to-05">
+<section id="appendix-B.2">
+        <h3 id="name-changes-from-04-to-05">
+<a href="#appendix-B.2" class="section-number selfRef">B.2. </a><a href="#name-changes-from-04-to-05" class="section-name selfRef">Changes from 04 to 05</a>
+        </h3>
+<ul class="normal">
+<li class="normal" id="appendix-B.2-1.1">
+            <p id="appendix-B.2-1.1.1">Reported Power and Energy per direction, as unsigned values:
+instantaneous-power is replaced by instantaneous-power-received and
+instantaneous-power-provided; total-energy-consumed and
+total-energy-delivered are renamed total-energy-received and
+total-energy-provided.<a href="#appendix-B.2-1.1.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="appendix-B.2-1.2">
+            <p id="appendix-B.2-1.2.1">Added the Power Cap: definition, requested limit in /energy-control,
+and enforced limit in /energy-objects.<a href="#appendix-B.2-1.2.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="appendix-B.2-1.3">
+            <p id="appendix-B.2-1.3.1">Moved certifications to the energy-object level.<a href="#appendix-B.2-1.3.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="appendix-B.2-1.4">
+            <p id="appendix-B.2-1.4.1">Fixed the Energy units (milliwatt-hours).<a href="#appendix-B.2-1.4.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="appendix-B.2-1.5">
+            <p id="appendix-B.2-1.5.1">Added the power-values, energy-values, relationships, and
+certifications groupings.<a href="#appendix-B.2-1.5.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="appendix-B.2-1.6">
+            <p id="appendix-B.2-1.6.1">Defined the parent of accuracy-like-parent.<a href="#appendix-B.2-1.6.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="appendix-B.2-1.7">
+            <p id="appendix-B.2-1.7.1">The absolute thresholds of the accuracy identities are expressed in
+the unit of the qualified value: milliwatts for Power, and
+milliwatt-hours for Energy.<a href="#appendix-B.2-1.7.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="appendix-B.2-1.8">
+            <p id="appendix-B.2-1.8.1">Operational Considerations: consumption as the net Power, and the
+mapping of the RFC 7460 objects.<a href="#appendix-B.2-1.8.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="appendix-B.2-1.9">
+            <p id="appendix-B.2-1.9.1">Added the reporting rule for measurable values, and text on Power
+over Ethernet and batteries.<a href="#appendix-B.2-1.9.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="appendix-B.2-1.10">
+            <p id="appendix-B.2-1.10.1">Added Appendix A, an example of a 750 W power supply.<a href="#appendix-B.2-1.10.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="appendix-B.2-1.11">
+            <p id="appendix-B.2-1.11.1">IANA Considerations: registered the ietf-power-and-energy module,
+requested an "accelerator" hardware class, renamed eu-energy-level
+and cn-energy-level to eu-energy-label and cn-energy-label, and fixed
+the registry table (c80-plus, cqc).<a href="#appendix-B.2-1.11.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="appendix-B.2-1.12">
+            <p id="appendix-B.2-1.12.1">Capitalized the terms defined in draft-ietf-green-terminology.<a href="#appendix-B.2-1.12.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="appendix-B.2-1.13">
+            <p id="appendix-B.2-1.13.1">Updated references, and editorial changes.<a href="#appendix-B.2-1.13.1" class="pilcrow">¶</a></p>
+</li>
+        </ul>
+</section>
+</div>
+<div id="changes-from-05-to-06">
+<section id="appendix-B.3">
+        <h3 id="name-changes-from-05-to-06">
+<a href="#appendix-B.3" class="section-number selfRef">B.3. </a><a href="#name-changes-from-05-to-06" class="section-name selfRef">Changes from 05 to 06</a>
+        </h3>
+<ul class="normal">
+<li class="normal" id="appendix-B.3-1.1">
+            <p id="appendix-B.3-1.1.1">Added Power Factor to the Terminology.<a href="#appendix-B.3-1.1.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="appendix-B.3-1.2">
+            <p id="appendix-B.3-1.2.1">Appendix A: distinguished the Power Factor from the efficiency.<a href="#appendix-B.3-1.2.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="appendix-B.3-1.3">
+            <p id="appendix-B.3-1.3.1">Relationship to the Hardware YANG Data Model and Operational
+Considerations: source-component-id is bound to the 'name' leaf of
+the hardware component; the device <span class="bcp14">SHOULD</span> also report the 'uuid'
+leaf.<a href="#appendix-B.3-1.3.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="appendix-B.3-1.4">
+            <p id="appendix-B.3-1.4.1">Energy counters: yang:counter64 instead of uint64, and a
+discontinuity-time leaf, which the device <span class="bcp14">SHOULD</span> report, mapped from
+eoEnergyDiscontinuityTime of RFC 7460 and shown in Appendix A.<a href="#appendix-B.3-1.4.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="appendix-B.3-1.5">
+            <p id="appendix-B.3-1.5.1">Operational Considerations: counter wrap and reset, and how a reset
+is located with the YANG-Push observation timestamp when
+discontinuity-time is not reported.<a href="#appendix-B.3-1.5.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="appendix-B.3-1.6">
+            <p id="appendix-B.3-1.6.1">Added the Implementation Status section.<a href="#appendix-B.3-1.6.1" class="pilcrow">¶</a></p>
+</li>
+        </ul>
+</section>
+</div>
+<div id="changes-from-06-to-07">
+<section id="appendix-B.4">
+        <h3 id="name-changes-from-06-to-07">
+<a href="#appendix-B.4" class="section-number selfRef">B.4. </a><a href="#name-changes-from-06-to-07" class="section-name selfRef">Changes from 06 to 07</a>
+        </h3>
+<ul class="normal">
+<li class="normal" id="appendix-B.4-1.1">
+            <p id="appendix-B.4-1.1.1">Power and Energy Data Model: pointer to the Power State Capability
+Discovery draft for the range of Power Cap limits.<a href="#appendix-B.4-1.1.1" class="pilcrow">¶</a></p>
+</li>
+        </ul>
+</section>
+</div>
+</section>
+</div>
+<div id="authors-addresses">
+<section id="appendix-C">
       <h2 id="name-authors-addresses">
 <a href="#name-authors-addresses" class="section-name selfRef">Authors' Addresses</a>
       </h2>

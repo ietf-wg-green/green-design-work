@@ -5,12 +5,12 @@
 GREEN                                                          B. Claise
 Internet-Draft                                   Everything OPS & Arrcus
 Intended status: Standards Track                                 G. Chen
-Expires: 5 May 2027                                               Huawei
+Expires: 6 June 2027                                              Huawei
                                                               M. Palmero
                                                               Individual
                                                              J. Lindblad
                                                              All For Eco
-                                                         1 November 2026
+                                                         3 December 2026
 
 
                       Power and Energy YANG Module
@@ -37,7 +37,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 5 May 2027.
+   This Internet-Draft will expire on 6 June 2027.
 
 Copyright Notice
 
@@ -66,14 +66,22 @@ Table of Contents
      7.1.  Hardware Component Identification
      7.2.  Measurement Accuracy and Data Source Classification
      7.3.  Industry-Standard Certifications
-   8.  Security Considerations
-   9.  IANA Considerations
-     9.1.  YANG Module Name and URI Registry
-     9.2.  Power and Energy Certification Types Registry
-   10. Acknowledgments
-   11. References
-     11.1.  Normative References
-     11.2.  Informative References
+   8.  Implementation Status
+   9.  Security Considerations
+   10. IANA Considerations
+     10.1.  YANG Module Name and URI Registry
+     10.2.  Accelerator Hardware Class
+     10.3.  Power and Energy Certification Types Registry
+   11. Acknowledgments
+   12. References
+     12.1.  Normative References
+     12.2.  Informative References
+   Appendix A.  Example: Modeling a 750 W Power Supply
+   Appendix B.  Changes
+     B.1.  Changes from 03 to 04
+     B.2.  Changes from 04 to 05
+     B.3.  Changes from 05 to 06
+     B.4.  Changes from 06 to 07
    Authors' Addresses
 
 1.  Introduction
@@ -99,18 +107,18 @@ Table of Contents
    Power and Energy Monitoring and Control can be applied to devices in
    communication networks.  All identifiable devices with measurable or
    representable Power and Energy characteristics fall within the scope
-   of this specification.  Target devices include (but are not limited
-   to) routers, switches, Power over Ethernet (PoE) endpoints, smart
-   PDU, storage and compute servers, etc.
+   of this specification.  Target devices include, but are not limited
+   to, routers, switches, Power over Ethernet (PoE) endpoints, smart
+   Power Distribution Units (PDUs), and storage and compute servers.
 
    Where applicable, device monitoring extends to the Components of the
-   device as well as software and service running on the device.  As a
+   device as well as software and services running on the device.  As a
    result, the metrics to be monitored include Device Level Energy
-   Efficiency (DLEE), Component Level Energy Efficiency (CLEE) and
-   potential Service Level Energy Efficiency (SLEE) at the orchestrator-
-   level, etc.  For example, a router can contain Components such as
-   Line Processing Unit (LPU), Switch Fabric Unit (SFU), Main Processing
-   Unit (MPU).
+   Efficiency (DLEE), Component Level Energy Efficiency (CLEE), and
+   potential Service Level Energy Efficiency (SLEE) at the orchestrator
+   level.  For example, a router can contain Components such as a Line
+   Processing Unit (LPU), a Switch Fabric Unit (SFU), and a Main
+   Processing Unit (MPU).
 
 1.1.  Terminology
 
@@ -122,6 +130,14 @@ Table of Contents
    *  Nameplate Power
 
    *  Power State
+
+   *  Power Interface
+
+   *  Power Inlet
+
+   *  Power Outlet
+
+   *  Power Factor
 
    *  Energy
 
@@ -141,6 +157,14 @@ Table of Contents
 
    The terms reused from [I-D.ietf-green-terminology] and
    [I-D.ietf-green-framework] are capitalized in this specification.
+
+   This document defines the following term, which is also capitalized:
+
+   Power Cap:  An upper limit on the Power that an Energy Object
+      receives, set by an administrator or a controller and enforced by
+      the device, for example by reducing the clock frequency of a
+      Component.  Unlike the Nameplate Power, which is a fixed design
+      value, a Power Cap can change during operation.
 
    This document uses the terms Power and Energy in accordance with
    [I-D.ietf-green-terminology].  Power refers to the instantaneous rate
@@ -165,16 +189,36 @@ Table of Contents
    includes measuring Power, Energy, demand and attributes of Power.
 
    For the whole picture of the monitoring interfaces and the relevant
-   requirements, please refer to "GREEN reference model" in section 4 in
+   requirements, please refer to the "GREEN reference model" in
    [I-D.ietf-green-framework].
 
 3.  Power and Energy Data Model
 
    The Power and Energy Data Model reports the Power and Energy of each
-   Energy Object, in fixed units per leaf (for example, milliwatts for
-   instantaneous Power and milliwatt-hours for Energy), together with
-   the sign of the Power (consumption or generation), the measurement
-   accuracy, etc.
+   Energy Object, in fixed units per leaf (milliwatts for instantaneous
+   Power and the Power Cap, watts for the Nameplate Power, and
+   milliwatt-hours for Energy), together with the measurement accuracy,
+   etc.
+
+   Power and Energy are reported per direction, as unsigned values.
+   Received is the Power or Energy flowing into the Energy Object
+   through its Power Inlets, and provided is the Power or Energy flowing
+   out of it to other Energy Objects through its Power Outlets.  Both
+   can be non-zero at the same time: a power supply receives Power from
+   its source and provides Power to the device, and the difference is
+   its loss.  The same Power Interface can act as a Power Inlet and a
+   Power Outlet: a battery receives Power while charging and provides
+   Power while discharging.  The state of a battery, such as its charge
+   and capacity, is out of scope of this document; it is covered by the
+   Battery MIB [RFC7577].  For Power over Ethernet, the Power provided
+   by a switch is measured at its PoE ports, and the Power received by a
+   powered device at its own Power Inlet; the difference is dissipated
+   mainly in the cable and connectors.
+
+   The net Power of an Energy Object is its received Power minus its
+   provided Power, so that Power passed from one Energy Object to
+   another is not counted twice when the net Power of several Energy
+   Objects is summed.  An example is given in Appendix A.
 
    A containment tree view of the Power and Energy Monitoring is
    presented.  The model uses the admin and oper leaves within the
@@ -190,15 +234,45 @@ Table of Contents
    "state" leaf (per [RFC8342]) was considered, it is not adopted in
    this document.
 
-   Entries in /energy-control/energy-objects/energy-object SHOULD
-   reference the /energy-objects/energy-object/id using a leafref with
-   require-instance false.  This allows an administrator or controller
-   to correlate a configured Power State intent with the Energy Object
-   being monitored.  The require-instance false statement allows the
-   configuration to remain after an Energy Object has disappeared from
-   the system, or before it has been introduced.  If the referred Energy
-   Object does not currently exist, the configuration item for it has no
-   effect.
+   The model also allows an administrator or controller to request a
+   Power Cap on an Energy Object, for example to cap the Power of a GPU
+   in a cluster.  The requested limit is configured in the power-cap
+   container in /energy-control.  The device enforces the requested
+   limit, or the closest value that the Energy Object supports, and
+   reports the limit in effect in the power-cap container of the Power
+   attributes in /energy-objects.  The range of limits that a Component
+   accepts can be discovered before a limit is requested, with "A YANG
+   Data Model for Power State Capability Discovery"
+   [I-D.claise-green-capability-discovery].
+
+   The existence of a Power Cap and its effect are reported separately.
+   The power-cap container in /energy-objects is present only while a
+   cap is enforced, and the Energy Object then does not draw more Power
+   than the enforced limit.  The limiting leaf indicates whether the cap
+   is constraining the Energy Object at this time, that is, whether the
+   Energy Object would draw more Power without the cap, so that its
+   operation is reduced to stay within the limit.  For example, with a
+   cap of 300 W, a GPU that would draw 80 W when idle, or 200 W with a
+   light workload, is not constrained (limiting is false), whereas a GPU
+   that would draw 450 W during a training job is held at 300 W and runs
+   more slowly (limiting is true).
+
+   A management system cannot reliably derive the limiting indication by
+   comparing the received Power with the enforced limit: the Power that
+   the Energy Object would draw without the cap is not observable, caps
+   are typically enforced as an average over a time window, and the
+   measurement accuracy blurs the comparison.  The device, which applies
+   the cap, knows whether it is constraining the Energy Object.
+
+   The id of an entry in /energy-control/energy-objects/energy-object
+   SHOULD be the id of an existing or anticipated entry in /energy-
+   objects/energy-object.  This allows an administrator or controller to
+   correlate a configured Power State intent with the Energy Object
+   being monitored.  The id is a leafref with require-instance false, so
+   that the configuration can be created before the Energy Object is
+   introduced and remains after it has disappeared from the system.  If
+   the referred Energy Object does not currently exist, the
+   configuration item for it has no effect.
 
    The relationship list models the relationship between an Energy
    Object and its peer Energy Objects, using the energy-relationship-
@@ -245,16 +319,21 @@ Table of Contents
      |     +--ro id                     string
      |     +--ro source-component-id?   -> /hw:hardware/component/name
      |     +--ro power
-     |     |  +--ro instantaneous-power?    int64
-     |     |  +--ro nameplate-power?        uint32
-     |     |  +--ro data-source-accuracy?   identityref
-     |     |  +--ro power-factor?           power-factor
-     |     |  +--ro measurement-local?      boolean
+     |     |  +--ro instantaneous-power-received?   uint64
+     |     |  +--ro instantaneous-power-provided?   uint64
+     |     |  +--ro nameplate-power?                uint32
+     |     |  +--ro data-source-accuracy?           identityref
+     |     |  +--ro power-factor?                   power-factor
+     |     |  +--ro measurement-local?              boolean
+     |     |  +--ro power-cap!
+     |     |     +--ro limit       uint64
+     |     |     +--ro limiting?   boolean
      |     +--ro energy
-     |     |  +--ro total-energy-consumed?    uint64
-     |     |  +--ro total-energy-delivered?   uint64
-     |     |  +--ro data-source-accuracy?     identityref
-     |     |  +--ro measurement-local?        boolean
+     |     |  +--ro total-energy-received?   yang:counter64
+     |     |  +--ro total-energy-provided?   yang:counter64
+     |     |  +--ro discontinuity-time?      yang:date-and-time
+     |     |  +--ro data-source-accuracy?    identityref
+     |     |  +--ro measurement-local?       boolean
      |     +--ro certifications*        identityref
      |     +--ro power-state
      |     |  +--ro oper?   identityref
@@ -268,17 +347,17 @@ Table of Contents
            +--rw energy-object* [id]
               +--rw id             -> /energy-objects/energy-object/id
               +--rw power-state
-                 +--rw admin?   identityref
-                 +--rw oper?
-                         -> /energy-objects/energy-object
-                            /power-state/oper
+              |  +--rw admin?   identityref
+              |  +--rw oper?
+              |          -> /energy-objects/energy-object
+              |             /power-state/oper
+              +--rw power-cap
+                 +--rw limit?   uint64
 
 4.  Relationship to the Hardware YANG Data Model
 
-   To enable stable component identification across systems with the
-   'uuid' YANG leaf from the ietf-hardware YANG Data Model for Hardware
-   Management [RFC8348], the ietf-hardware YANG module [RFC8348] is
-   required in connection with the 'source-component-id'.
+   The ietf-hardware YANG Data Model for Hardware Management [RFC8348]
+   is required in connection with the 'source-component-id' leaf.
 
    In the Power and Energy YANG Module defined in this specification,
    the leaf 'source-component-id' refers to a hardware component defined
@@ -296,21 +375,26 @@ Table of Contents
    across management systems.
 
    The GREEN YANG module imports the ietf-hardware module [RFC8348] and
-   uses the 'uuid' leaf as the value of 'source-component-id', enabling
-   unambiguous component identification across management systems
-   independent of device-local naming conventions.
+   uses the 'name' leaf as the value of 'source-component-id'.  The
+   'name' leaf is the list key of the hardware components and uniquely
+   identifies a component within a single device.  For component
+   identification across devices and management systems, the device
+   SHOULD also report the 'uuid' leaf of the referenced component.
 
    The mapping between energy-object entries in this YANG Module and the
    hardware-components in ietf-hardware YANG module [RFC8348] is
    designed to be 1:1, architecturally aligning each energy-object entry
    with exactly one physical hardware component via source-component-id.
+   As no hardware class exists for hardware accelerators such as GPUs,
+   this document requests a new "accelerator" hardware class (see
+   Section 10.2).
 
-   There are also cases where the controllers also generate their own
-   set of UUIDs for the hardware (components).  In such a case, it might
-   be necessary to document the mappings between the UUIDs generated on
-   the hardware side and the UUIDs on the controller side.  Basically,
-   the devices (such as routers) generate the UUID and the controller
-   can query it.
+   There are also cases where controllers generate their own set of
+   UUIDs for the hardware components.  In such a case, it might be
+   necessary to document the mappings between the UUIDs generated on the
+   hardware side and the UUIDs on the controller side.  In general, the
+   devices (such as routers) generate the UUID, and the controller can
+   query it.
 
    The ietf-hardware YANG module [RFC8348] allows discovering all the
    device components, including the containment tree, and the parent/
@@ -320,11 +404,11 @@ Table of Contents
 5.  Relationship to the EMAN Work
 
    The EMAN IETF Working Group (https://datatracker.ietf.org/wg/eman/
-   about/) is a concluded Working Group that produced a couple of RFCs
-   in the domain of Power and Energy.  The Working Group produced MIB
+   about/) is a concluded Working Group that produced several RFCs in
+   the domain of Power and Energy.  The Working Group produced MIB
    modules for monitoring and control for Power and Energy, for the
-   context information, for battery monitoring, and an extension to the
-   ENTITY-MIB to add the UUID definition [RFC6933].
+   context information, for battery monitoring [RFC7577], and an
+   extension to the ENTITY-MIB to add the UUID definition [RFC6933].
 
    For various reasons, those MIB modules were not implemented by
    vendors.
@@ -338,10 +422,18 @@ Table of Contents
    YANG module.  The changes compared to the EMAN MIB modules are mainly
    due to the alignment with the up-to-date requirements of the network
    carriers on Energy Efficiency.  Compared to the MIB modules, some
-   definitions and types are optimized, some new Energy Objects are
-   added and some legacy Energy Objects are removed accordingly.
+   definitions and types are optimized, some new data nodes are added,
+   and some legacy MIB objects are removed accordingly.  For example,
+   the signed eoPower object of [RFC7460] is replaced by the Power
+   received and the Power provided, as unsigned values, in the same way
+   as the Energy counters.
 
 6.  Power and Energy YANG Module
+
+   Note to the RFC Editor: Please replace all occurrences of "XXXX" in
+   this document with the RFC number assigned to this document, and the
+   revision date of both YANG modules with the date of publication of
+   this document.  Please remove this note before publication.
 
    This YANG Module is used to monitor and control Power and Energy
    usage of network devices and the Components on these devices.
@@ -359,18 +451,33 @@ Table of Contents
          "RFC 8348: A YANG Data Model for Hardware Management";
      }
 
+     import ietf-yang-types {
+       prefix yang;
+       reference
+         "RFC 9911: Common YANG Data Types";
+     }
+
      import iana-power-and-energy {
        prefix ianaeo;
        reference
-         "RFC XXX: Power and Energy YANG Module";
+         "RFC XXXX: Power and Energy YANG Module";
      }
 
      organization
        "IETF GREEN Working Group";
 
      contact
-       "WG Web: <https://datatracker.ietf.org/wg/green/>
-        WG List: <mailto:green@ietf.org>";
+       "WG Web:  <https://datatracker.ietf.org/wg/green/>
+        WG List: <mailto:green@ietf.org>
+
+        Author:  Benoit Claise
+                 <mailto:benoit@everything-ops.net>
+        Author:  Gen Chen
+                 <mailto:chengen@huawei.com>
+        Author:  Marisol Palmero
+                 <mailto:marisol.ietf@gmail.com>
+        Author:  Jan Lindblad
+                 <mailto:jan.lindblad@for.eco>";
 
 
 
@@ -380,9 +487,10 @@ Table of Contents
         communication networks.
 
         The capitalized terms used in this module (for example,
-        Power, Energy, Energy Object, Component, Power State, and
-        Nameplate Power) are defined in
-        I-D.ietf-green-terminology.
+        Power, Energy, Energy Object, Component, Power State,
+        Nameplate Power, and Power Inlet) are defined in
+        I-D.ietf-green-terminology, except Power Cap, which is
+        defined in RFC XXXX.
 
         The key words 'MUST', 'MUST NOT', 'REQUIRED', 'SHALL', 'SHALL
         NOT', 'SHOULD', 'SHOULD NOT', 'RECOMMENDED', 'NOT RECOMMENDED',
@@ -400,15 +508,15 @@ Table of Contents
         Relating to IETF Documents
         (https://trustee.ietf.org/license-info).
 
-        This version of this YANG module is part of RFC XXX
-        (https://www.rfc-editor.org/info/rfcXXX); see the RFC itself
+        This version of this YANG module is part of RFC XXXX
+        (https://www.rfc-editor.org/info/rfcXXXX); see the RFC itself
         for full legal notices.";
 
      revision 2026-11-01 {
        description
          "Initial revision";
        reference
-         "RFC XXX: Power and Energy YANG Module";
+         "RFC XXXX: Power and Energy YANG Module";
      }
 
      identity data-source-accuracy {
@@ -501,10 +609,20 @@ Table of Contents
      identity accuracy-like-parent {
        base data-source-accuracy;
        description
-         "The accuracy of the Power/Energy data is the same as this
-          Energy Object's parent object. This identity is useful for
-          hierarchical Energy Objects where child objects inherit the
-          accuracy characteristics.";
+         "The accuracy of the Power or Energy data is the same as the
+          accuracy of the same data for the parent Energy Object. The
+          parent Energy Object is found by following the 'parent' leaf
+          of ietf-hardware up the containment tree towards the root,
+          starting from the Component that this Energy Object
+          describes (see source-component-id): it is the Energy Object
+          of the first Component found that has one. This identity is
+          useful for hierarchical Energy Objects where child objects
+          inherit the accuracy characteristics. If there is no parent
+          Energy Object, the accuracy is unknown, as for
+          accuracy-unknown.";
+       reference
+         "RFC 8348: A YANG Data Model for Hardware Management
+          RFC 6933: Entity MIB (Version 4)";
      }
      identity accuracy-estimated {
        base data-source-accuracy;
@@ -693,7 +811,7 @@ Table of Contents
        }
        default 100;
        description
-         "The percent value of the power factor measurement.
+         "The percent value of the Power Factor measurement.
           Leaf often omitted, implying 100%.";
      }
 
@@ -781,18 +899,33 @@ Table of Contents
          description
            "Container for Power measurement attributes.";
 
-         leaf instantaneous-power {
-           type int64;
+         leaf instantaneous-power-received {
+           type uint64;
            units "milliwatts";
            mandatory false;
            description
-            "The Power usage measurement for the Energy Object right
-             now. This value represents the instantaneous Power
-             consumption of the Component. This value is
-             specified in milliwatts (mW). Positive values
-             indicate Power consumption, while negative values can
-             indicate Power generation (e.g., for devices with
-             battery backup or renewable energy sources).";
+             "The Power that the Energy Object receives right now,
+              summed over all its Power Inlets. It includes the Power
+              that the Energy Object uses itself and the Power that it
+              converts, passes on, or stores, for example in a power
+              supply or a charging battery. If the device can measure
+              this value, it MUST report it.";
+         }
+
+         leaf instantaneous-power-provided {
+           type uint64;
+           units "milliwatts";
+           mandatory false;
+           description
+             "The Power that the Energy Object provides right now to
+              other Energy Objects, summed over all its Power Outlets,
+              for example the output of a power supply, Power over
+              Ethernet, or a discharging battery. The difference
+              between the received and the provided Power is the
+              Power that the Energy Object dissipates or stores. An
+              Energy Object without Power Outlets does not report this
+              leaf; otherwise, if the device can measure this value,
+              it MUST report it.";
          }
 
          leaf nameplate-power {
@@ -801,7 +934,9 @@ Table of Contents
            description
              "The Nameplate Power of the Energy Object: the maximum
               continuous Power the Energy Object is designed to consume
-              or deliver, as specified by the manufacturer. It is a
+              or deliver, as specified by the manufacturer. For an
+              Energy Object that provides Power, such as a power
+              supply, it is the rated provided Power. It is a
               rated design value, not an expected operating value or an
               observed maximum, and does not change during operation.
               Used for power budget calculations and capacity
@@ -821,21 +956,29 @@ Table of Contents
               whether the data source is a direct measurement, an
               estimate, or unavailable and also the accuracy level of
               the data source. By default, the accuracy is inherited
-              from the parent Energy Object, facilitating
-              hierarchical accuracy definitions without the need to
-              specify accuracy at every level. This metadata is
-              crucial for network management applications to assess
-              the reliability and accuracy of the Power data.";
+              from the parent Energy Object (see accuracy-like-parent),
+              facilitating hierarchical accuracy definitions without
+              the need to specify accuracy at every level. An Energy
+              Object without a parent Energy Object, such as the one
+              at the top of the containment tree, SHOULD report this
+              leaf explicitly. A module that reuses this grouping
+              outside a device can refine the default, for example to
+              accuracy-unknown. It applies to both the received and the
+              provided Power; when their accuracy differs, it reports
+              the accuracy of the less accurate of the two. This
+              metadata is crucial for network management applications
+              to assess the reliability and accuracy of the Power
+              data.";
          }
 
          leaf power-factor {
            type power-factor;
            description
-             "The percent value of the power factor measurement for
-              the Energy Object. This information is important for
-              understanding the electrical characteristics of the
-              Energy Object and for correctly interpreting the Power
-              data.";
+             "The percent value of the Power Factor measured at the
+              Power Inlets of the Energy Object. This information is
+              important for understanding the electrical
+              characteristics of the Energy Object and for correctly
+              interpreting the received Power data.";
          }
          leaf measurement-local {
            type boolean;
@@ -846,6 +989,40 @@ Table of Contents
               measurement is collected from an external source.
               This information can be useful for troubleshooting and
               understanding the data source.";
+         }
+         container power-cap {
+           presence
+             "A Power Cap is enforced for this Energy Object. When this
+              container is absent, no cap is enforced and the Nameplate
+              Power is the upper limit.";
+           description
+             "Container for the Power Cap in effect for this Energy
+              Object.";
+           leaf limit {
+             type uint64;
+             units "milliwatts";
+             mandatory true;
+             description
+               "The upper limit on the Power that this Energy Object
+                receives, currently enforced: the Energy Object does
+                not draw more Power than this limit, whether or not the
+                cap is constraining it at this time (see 'limiting').
+                It differs from the requested limit when the requested
+                limit is outside the range that the Energy Object
+                supports.";
+           }
+           leaf limiting {
+             type boolean;
+             description
+               "True if the cap is currently constraining the Energy
+                Object: without the cap, it would draw more Power than
+                the limit, so its operation (for example, its clock
+                frequency) is reduced to stay within the limit. False
+                if the Energy Object would not draw more Power than the
+                limit even without the cap, so the cap has no effect
+                at this time. Absent if the device cannot determine
+                whether the cap is constraining the Energy Object.";
+           }
          }
        }
      }
@@ -862,28 +1039,53 @@ Table of Contents
          description
            "Container for Energy measurement attributes.";
 
-         leaf total-energy-consumed {
-           type uint64;
+         leaf total-energy-received {
+           type yang:counter64;
            units "milliwatt-hours";
            description
-            "The total cumulative Energy consumed by the Energy
-             Object since the last reset. This value is specified as
-             milliwatt-hours (mWh). This value is useful for tracking
-             overall Energy usage over time for billing, reporting,
-             or optimization purposes.";
+             "The total cumulative Energy received by the Energy
+              Object, in the same direction as
+              instantaneous-power-received. This value is useful for
+              tracking overall Energy usage over time for billing,
+              reporting, or optimization purposes. If the device can
+              measure this value, it MUST report it.
+              Discontinuities in the value of this counter can occur
+              at re-initialization of the management system and at
+              other times as indicated by the value of
+              discontinuity-time.";
          }
 
-         leaf total-energy-delivered {
-           type uint64;
+         leaf total-energy-provided {
+           type yang:counter64;
            units "milliwatt-hours";
            description
-            "The total cumulative Energy delivered by the Energy
-             Object since the last reset. This value is specified as
-             milliwatt-hours (mWh). This value is relevant for Energy
-             Objects capable of generating Power, such as those with
-             renewable energy sources or battery backup systems, or
-             capable of providing Energy to other Energy Objects
-             (e.g., PoE switches).";
+             "The total cumulative Energy provided by the Energy
+              Object to other Energy Objects, in the same direction
+              as instantaneous-power-provided.
+              This value is relevant for Energy Objects that provide
+              Energy, such as power supplies, PoE switches,
+              batteries, or renewable energy sources. An Energy Object
+              without Power Outlets does not report this leaf;
+              otherwise, if the device can measure this value, it MUST
+              report it. Discontinuities in the value of this
+              counter can occur at re-initialization of the
+              management system and at other times as indicated by
+              the value of discontinuity-time.";
+         }
+
+         leaf discontinuity-time {
+           type yang:date-and-time;
+           description
+             "The time on the most recent occasion at which one or more
+              of the Energy counters of this Energy Object
+              (total-energy-received and total-energy-provided)
+              suffered a discontinuity, for example when the Energy
+              Object was created or its Energy measurement was reset.
+              If no such discontinuity has occurred since the last
+              re-initialization of the local management subsystem,
+              then this leaf contains the time the local management
+              subsystem re-initialized itself. If the device reports
+              an Energy counter, it SHOULD report this leaf.";
          }
          leaf data-source-accuracy {
            type identityref {
@@ -892,15 +1094,22 @@ Table of Contents
            default accuracy-like-parent;
            description
              "The accuracy of the Energy data source. Indicates
-              whether the data source is a direct measurement,
-              an estimate, or unavailable and also the accuracy
-              level of the data source.
-              By default, the accuracy is inherited from the parent
-              Energy Object, facilitating hierarchical accuracy
-              definitions without the need to specify accuracy at
-              every level. This metadata is crucial for network
-              management applications to assess the reliability and
-              accuracy of the Energy data.";
+              whether the data source is a direct measurement, an
+              estimate, or unavailable and also the accuracy level of
+              the data source. By default, the accuracy is inherited
+              from the parent Energy Object (see accuracy-like-parent),
+              facilitating hierarchical accuracy definitions without
+              the need to specify accuracy at every level. An Energy
+              Object without a parent Energy Object, such as the one
+              at the top of the containment tree, SHOULD report this
+              leaf explicitly. A module that reuses this grouping
+              outside a device can refine the default, for example to
+              accuracy-unknown. It applies to both the received and the
+              provided Energy; when their accuracy differs, it reports
+              the accuracy of the less accurate of the two. This
+              metadata is crucial for network management applications
+              to assess the reliability and accuracy of the Energy
+              data.";
          }
          leaf measurement-local {
            type boolean;
@@ -1012,7 +1221,9 @@ Table of Contents
              "Reference to the component name in the ietf-hardware
               model. This leaf creates a direct semantic link between
               the Power/Energy attributes and the physical component
-              they describe.";
+              they describe. The name is unique only within a device;
+              for identification across devices, use the 'uuid' leaf
+              of the referenced component.";
            reference
              "RFC 8348: A YANG Data Model for Hardware Management";
          }
@@ -1095,6 +1306,26 @@ Table of Contents
                   instance in the monitoring tree.";
              }
            }
+
+           container power-cap {
+             description
+               "Container for the Power Cap of this Energy Object.";
+             leaf limit {
+               type uint64;
+               units "milliwatts";
+               description
+                 "The administratively requested upper limit on the
+                  Power that this Energy Object may receive. The device
+                  enforces it by adjusting the operation of the Energy
+                  Object, for example by lowering its clock frequency.
+                  Absence of a configured value means that no cap is
+                  requested. If the requested limit is outside the
+                  range that the Energy Object supports, the device
+                  enforces the closest supported value, which is
+                  reported in the power-cap container in
+                  /energy-objects.";
+             }
+           }
          }
        }
      }
@@ -1158,7 +1389,7 @@ Table of Contents
        description
          "Initial revision.";
        reference
-         "RFC XXX: Power and Energy YANG Module";
+         "RFC XXXX: Power and Energy YANG Module";
      }
 
      identity certification-type {
@@ -1229,17 +1460,75 @@ Table of Contents
    and Energy aggregation.  Operators must use the data-source-accuracy
    identities (e.g., accuracy-measured-bronze vs. accuracy-estimated) to
    weight data reliability carefully before aggregating Power
-   (instantaneous-power) and Energy (total-energy-consumed and/or total-
-   energy-delivered) values to avoid skewing Device Level Energy
-   Efficiency (DLEE) metrics.
+   (instantaneous-power-received and instantaneous-power-provided) and
+   Energy (total-energy-received and total-energy-provided) values to
+   avoid skewing Device Level Energy Efficiency (DLEE) metrics.
 
-   Operators might not always be interested in getting the individual
-   Component accuracy.  What counts is the device level or domain level,
-   identity accuracy-like-parent is introduced to meet their demands.
-   From an implementation point of view, to facilitate data collection
-   and aggregation on runtime and avoid post-aggregation data confidence
-   interval issues, operators and implementers should use as much as
-   possible this accuracy-like-parent identity.
+   The device reports the Power and Energy that each Energy Object
+   receives and provides, not a single consumption value.  The
+   consumption of an Energy Object is its net value, received minus
+   provided, which a management system or a controller computes when
+   needed.  For a power supply, this net value is its loss (see
+   Appendix A).
+
+   For implementers familiar with [RFC7460], the following table maps
+   its Power and Energy objects to this module.  The values in [RFC7460]
+   are scaled by a unit multiplier, while this module uses fixed units;
+   the Energy objects of [RFC7460] cover a configured interval, while
+   the Energy counters of this module are cumulative; and the
+   discontinuity time of [RFC7460] is a sysUpTime value, while this
+   module reports a date and time.
+
+    +===========================+====================================+
+    | RFC 7460 object           | This module                        |
+    +===========================+====================================+
+    | eoPower                   | instantaneous-power-received minus |
+    |                           | instantaneous-power-provided       |
+    +---------------------------+------------------------------------+
+    | eoEnergyConsumed          | total-energy-received              |
+    +---------------------------+------------------------------------+
+    | eoEnergyProvided          | total-energy-provided              |
+    +---------------------------+------------------------------------+
+    | eoEnergyDiscontinuityTime | discontinuity-time                 |
+    +---------------------------+------------------------------------+
+
+          Table 1: Mapping of RFC 7460 Power and Energy Objects
+
+   The Energy counters are of type counter64 [RFC9911].  With a unit of
+   one milliwatt-hour, a counter64 wraps around only after about 18
+   billion MWh, which does not happen in practice.  The risk is rather a
+   reset that goes unnoticed: an Energy counter can restart at times
+   other than the re-initialization of the management system, for
+   example when a power supply is hot-swapped, when a line card is
+   reinserted, or when the Energy measurement is reset.  A client that
+   computes the Energy over a period from two readings of a counter
+   therefore needs to check the discontinuity-time leaf: if it has
+   changed between the two readings, the difference between them is not
+   valid.  If the device does not report discontinuity-time, a decrease
+   between two consecutive readings reveals most resets and locates them
+   between the times at which the two readings were measured; with YANG-
+   Push [RFC8641], these times are given by the observation timestamp
+   defined in [I-D.ietf-netconf-notif-envelope].  A reset after which
+   the counter exceeds its previous value before the next reading still
+   goes unnoticed.
+
+   Operators might not always be interested in the accuracy of
+   individual Components; what matters is the accuracy at the device or
+   domain level.  The accuracy-like-parent identity is introduced for
+   this purpose.  The parent Energy Object is determined by the
+   containment tree [RFC6933], which ietf-hardware [RFC8348] represents
+   with the parent leaf: starting from the Component of an Energy Object
+   and following the parent leaf up the containment tree towards the
+   root, the first Component that has an Energy Object provides the
+   parent Energy Object.  The Energy Object at the top of the
+   containment tree has no parent, so its accuracy should be reported
+   explicitly.  A module that reuses the power-values or energy-values
+   groupings outside a device, such as a controller-side module, can
+   refine the default of data-source-accuracy, for example to accuracy-
+   unknown.  From an implementation point of view, to facilitate data
+   collection and aggregation at runtime and to avoid post-aggregation
+   data confidence interval issues, operators and implementers should
+   use the accuracy-like-parent identity as much as possible.
 
    YANG Push support eliminates device-side bucket storage by streaming
    Energy telemetry directly to controller-side via subscriptions.
@@ -1253,19 +1542,20 @@ Table of Contents
    The GREEN YANG module relies on the ietf-hardware module [RFC8348]
    for hardware component identification.  Among the three identifiers
    that ietf-hardware provides for each component: 'name', 'physical-
-   index', and 'uuid', only uuid is intended to be unique beyond a
+   index', and 'uuid', only 'uuid' is intended to be unique beyond a
    single device.  The 'name' leaf, while serving as the list key within
    a device, is meaningful only in the context of that specific device.
    The 'physical-index' leaf, where present, provides a mapping to the
    legacy Entity MIB [RFC6933], but its availability depends on whether
    the entity-mib feature is supported.
 
-   For these reasons, the 'source-component-id' leaf in this module is
-   bound to the 'uuid' leaf of the corresponding ietf-hardware
-   component, as defined in [RFC9562].  This choice ensures that Energy
-   Objects can be unambiguously referenced and correlated across
-   devices, management systems, and administrative domains without
-   relying on device-local naming conventions.
+   The 'source-component-id' leaf in this module is bound to the 'name'
+   leaf of the corresponding ietf-hardware component, since 'name' is
+   the list key and always present, whereas 'uuid' is optional in
+   [RFC8348].  To correlate Energy Objects across devices, management
+   systems, and administrative domains without relying on device-local
+   naming conventions, a client uses the 'uuid' leaf [RFC9562] of the
+   referenced component.
 
 7.2.  Measurement Accuracy and Data Source Classification
 
@@ -1288,8 +1578,9 @@ Table of Contents
    *  Estimated Data: Values derived through indirect methods:
 
       -  Static estimates: From manufacturer datasheets, nameplate
-         ratings (critical for UC 1: Incremental Deployment with legacy
-         devices)
+         ratings (critical for legacy devices, as described in the
+         "Incremental Application of the GREEN Framework" use case in
+         [I-D.ietf-green-use-cases])
 
          o  Identity: accuracy-static
 
@@ -1299,8 +1590,9 @@ Table of Contents
          o  Identity: accuracy-historic
 
       -  Learned estimates: Generated by machine learning models
-         predicting consumption from workload patterns (UC 15: AI
-         Training)
+         predicting consumption from workload patterns (see the "Energy-
+         Efficient Management of Distributed AI Training Workloads" use
+         case in [I-D.ietf-green-use-cases])
 
          o  Identity: accuracy-learned
 
@@ -1349,10 +1641,13 @@ Table of Contents
 
    *  Double-accounting prevention: Understand when PDU-level
       measurements (+/-2%) should override device estimates (+/-30%) to
-      avoid counting the same Energy twice (UC 13)
+      avoid counting the same Energy twice (see the "Double Accounting"
+      use case in [I-D.ietf-green-use-cases])
 
    *  Cross-domain correlation: Map accuracy expectations when
-      integrating with external systems like 3GPP energy KPIs (UC 6)
+      integrating with external systems like 3GPP energy KPIs (see the
+      "Consideration of other domains for obtention of end-to-end
+      metrics" use case in [I-D.ietf-green-use-cases])
 
    The accuracy hierarchy uses YANG identities for extensibility,
    allowing vendors to define manufacturer-specific accuracy classes
@@ -1360,7 +1655,7 @@ Table of Contents
 
 7.3.  Industry-Standard Certifications
 
-   Energy efficiency certifications issued by recognized testing
+   Energy Efficiency certifications issued by recognized testing
    organizations provide standardized benchmarks for the expected
    performance of equipment and Components.  These certifications are
    typically based on controlled laboratory measurements and formal
@@ -1373,7 +1668,7 @@ Table of Contents
    *  80 PLUS (Power Supply Units): Bronze/Silver/Gold/Platinum/Titanium
       tiers based on efficiency at 20%/50%/100% load
 
-   *  Energy Star: Government-backed program certifying energy-efficient
+   *  ENERGY STAR: Government-backed program certifying energy-efficient
       products
 
    *  EPEAT: Electronic Product Environmental Assessment Tool ratings
@@ -1416,17 +1711,29 @@ Table of Contents
 
    Example: A power supply might have:
 
-   *  Certification: c80-PLUS-Platinum (>=92% efficient at 50% load,
-      independently verified)
+   *  Certification: c80-plus (80 PLUS certified; at the Platinum level,
+      >=92% efficient at 50% load, independently verified.  The identity
+      does not convey the level.)
 
    *  Measurement Accuracy: accuracy-measured-silver (+/-10% sensor
       precision on real-time Power readings)
 
-   The certification tells operators the Energy Object, for example, a
-   PSU, is designed to be efficient; the measurement accuracy tells them
-   how precisely they can monitor its actual performance.
+   The certification tells operators that the Energy Object (for
+   example, a power supply unit) is designed to be efficient; the
+   measurement accuracy tells them how precisely they can monitor its
+   actual performance.
 
-8.  Security Considerations
+8.  Implementation Status
+
+   Note to the RFC Editor: please remove this section and the reference
+   to [RFC7942] before publication.
+
+   Arrcus implemented the Power-related YANG leaves of draft-ietf-green-
+   power-and-energy-yang-05 in its ArcOS software, exported with YANG-
+   Push over UDP-based Transport for Configured Subscriptions
+   [I-D.ietf-netconf-udp-notif].
+
+9.  Security Considerations
 
    This section is modeled after the template described in Section 3.7.1
    of [RFC9907].
@@ -1443,10 +1750,11 @@ Table of Contents
    RESTCONF users to a preconfigured subset of all available NETCONF or
    RESTCONF protocol operations and content.
 
-   There is one writable data node defined in this YANG module that may
-   be considered sensitive or vulnerable in some network environments.
-   Write operations (e.g., edit-config) to this data node without proper
-   protection can have a negative effect on network operations:
+   There are two writable data nodes defined in this YANG module that
+   may be considered sensitive or vulnerable in some network
+   environments.  Write operations (e.g., edit-config) to these data
+   nodes without proper protection can have a negative effect on network
+   operations:
 
    *  /energy-control/energy-objects/energy-object/power-state/admin:
       Unauthorized write access to this leaf allows an attacker to
@@ -1457,6 +1765,13 @@ Table of Contents
       hardware, or mask an ongoing attack by cycling Power States to
       disrupt monitoring.  Access to this data node SHOULD be limited to
       authorized administrators via NACM.
+
+   *  /energy-control/energy-objects/energy-object/power-cap/limit:
+      Unauthorized write access to this leaf allows an attacker to set a
+      very low Power Cap on an Energy Object, degrading or disrupting
+      its operation (resulting in denial of service), or to remove a cap
+      that protects the power budget of a site.  Access to this data
+      node SHOULD be limited to authorized administrators via NACM.
 
    Some of the readable data nodes in this YANG module may be considered
    sensitive or vulnerable in some network environments.  It is thus
@@ -1486,11 +1801,11 @@ Table of Contents
    This document does not define any RPC operations or YANG
    notifications.
 
-9.  IANA Considerations
+10.  IANA Considerations
 
    This document requests IANA to perform the following actions.
 
-9.1.  YANG Module Name and URI Registry
+10.1.  YANG Module Name and URI Registry
 
    IANA is requested to register the following URIs in the "IETF XML
    Registry" [RFC3688].
@@ -1506,7 +1821,7 @@ Table of Contents
     | XML        | N/A; the requested URI is an XML namespace.       |
     +------------+---------------------------------------------------+
 
-            Table 1: IETF URI Registry: ietf-power-and-energy
+            Table 2: IETF URI Registry: ietf-power-and-energy
 
     +============+===================================================+
     | Field      | Value                                             |
@@ -1519,7 +1834,7 @@ Table of Contents
     | XML        | N/A; the requested URI is an XML namespace.       |
     +------------+---------------------------------------------------+
 
-            Table 2: IETF URI Registry: iana-power-and-energy
+            Table 3: IETF URI Registry: iana-power-and-energy
 
    IANA is also requested to register the following YANG modules in the
    "YANG Module Names" registry [RFC6020] [RFC9890] within the "YANG
@@ -1537,10 +1852,10 @@ Table of Contents
     +------------+---------------------------------------------------+
     | Prefix     | eo                                                |
     +------------+---------------------------------------------------+
-    | Reference  | RFC XXX                                           |
+    | Reference  | RFC XXXX                                          |
     +------------+---------------------------------------------------+
 
-      Table 3: IETF YANG Module Name Registry: ietf-power-and-energy
+      Table 4: IETF YANG Module Name Registry: ietf-power-and-energy
 
     +============+===================================================+
     | Field      | Value                                             |
@@ -1554,15 +1869,38 @@ Table of Contents
     +------------+---------------------------------------------------+
     | Prefix     | ianaeo                                            |
     +------------+---------------------------------------------------+
-    | Reference  | RFC XXX                                           |
+    | Reference  | RFC XXXX                                          |
     +------------+---------------------------------------------------+
 
-      Table 4: IETF YANG Module Name Registry: iana-power-and-energy
+      Table 5: IETF YANG Module Name Registry: iana-power-and-energy
 
-   Note to IANA: RFC XXX must be replaced by the newly assigned RFC
-   number.
+10.2.  Accelerator Hardware Class
 
-9.2.  Power and Energy Certification Types Registry
+   IANA is requested to add the following enumeration to the
+   IANAPhysicalClass textual convention in the IANA-maintained IANA-
+   ENTITY-MIB module [RFC6933]:
+
+      accelerator(TBD1)   -- e.g., GPU, TPU, NPU, or FPGA card
+
+   As the iana-hardware YANG module reflects IANA-ENTITY-MIB [RFC8348],
+   IANA is also requested to add the following identity to the iana-
+   hardware YANG module, with a new revision statement:
+
+      identity accelerator {
+        base hardware-class;
+        description
+          "This identity is applicable if the hardware class is some
+           sort of hardware accelerator, such as a Graphics Processing
+           Unit (GPU), a Tensor Processing Unit (TPU), a Neural
+           Processing Unit (NPU), or an FPGA-based accelerator card.";
+        reference
+          "RFC XXXX: Power and Energy YANG Module";
+      }
+
+   Note to IANA: the value 16, the next unassigned IANAPhysicalClass
+   value, is suggested for TBD1.
+
+10.3.  Power and Energy Certification Types Registry
 
    IANA is requested to create a new registry named "Power and Energy
    Certification Types" within the "Power and Energy" registry group.
@@ -1572,7 +1910,7 @@ Table of Contents
    The registry assigns string identity names for power and energy
    efficiency certification types, for use as identityref values in
    "ietf-power-and-energy" YANG module.  The registered value is the
-   unqualified identity name (e.g., energy-star, c80-plus, etc).  No
+   unqualified identity name (e.g., energy-star or c80-plus).  No
    numeric code points are assigned by this registry.  Registry Template
    is as follows.
 
@@ -1581,39 +1919,36 @@ Table of Contents
     +========================+=======================================+
     | Registry Name          | Power and Energy Certification Types  |
     +------------------------+---------------------------------------+
-    | Reference              | RFC XXX                               |
+    | Reference              | RFC XXXX                              |
     +------------------------+---------------------------------------+
     | Registration Procedure | Expert Review [RFC8126]               |
     +------------------------+---------------------------------------+
     | Available Values       | Unqualified identity names as strings |
     +------------------------+---------------------------------------+
 
-       Table 5: IETF Power and Energy Certification Types Registry
+       Table 6: IETF Power and Energy Certification Types Registry
 
    +=================+====================================+===========+
    | Identity Name   | Description                        | Reference |
    +=================+====================================+===========+
-   | c80-plus        | 80 PLUS Power Supply Certification | RFC XXX   |
+   | c80-plus        | 80 PLUS Power Supply Certification | RFC XXXX  |
    +-----------------+------------------------------------+-----------+
-   | energy-star     | ENERGY STAR certification          | RFC XXX   |
+   | energy-star     | ENERGY STAR certification          | RFC XXXX  |
    +-----------------+------------------------------------+-----------+
-   | epeat           | Electronic Product Environmental   | RFC XXX   |
+   | epeat           | Electronic Product Environmental   | RFC XXXX  |
    |                 | Assessment Tool ratings            |           |
    +-----------------+------------------------------------+-----------+
-   | eu-energy-label | EU Energy Label: European          | RFC XXX   |
+   | eu-energy-label | EU Energy Label: European          | RFC XXXX  |
    |                 | efficiency ratings                 |           |
    +-----------------+------------------------------------+-----------+
-   | cn-energy-label | CN Energy Label: China efficiency  | RFC XXX   |
+   | cn-energy-label | CN Energy Label: China efficiency  | RFC XXXX  |
    |                 | ratings                            |           |
    +-----------------+------------------------------------+-----------+
-   | cqc             | China Quality Certification for    | RFC XXX   |
+   | cqc             | China Quality Certification for    | RFC XXXX  |
    |                 | energy efficiency                  |           |
    +-----------------+------------------------------------+-----------+
 
-                       Table 6: Initial Registries
-
-   Note to IANA: RFC XXX must be replaced by the newly assigned RFC
-   number.
+                       Table 7: Initial Registries
 
    New entries to "Power and Energy Certification Types" registry
    require Expert Review [RFC8126].  The Designated Expert(s) should
@@ -1659,9 +1994,9 @@ Table of Contents
    energy YANG module.  They MUST instead be added to the "Power and
    Energy Certification Types" registry.  When this registry is updated,
    the iana-power-and-energy YANG module MUST be updated as defined in
-   RFC XXX.
+   RFC XXXX.
 
-10.  Acknowledgments
+11.  Acknowledgments
 
    This work has benefited from the regular discussions on the GREEN
    Design Meetings.  The authors wish to thank the WG chairs, Rob Wilton
@@ -1671,9 +2006,9 @@ Table of Contents
    and Amanda Baber for their helpful comments and reviews of this
    document.
 
-11.  References
+12.  References
 
-11.1.  Normative References
+12.1.  Normative References
 
    [I-D.ietf-green-terminology]
               Chen, G., Boucadair, M., Wu, Q., Contreras, L. M., and M.
@@ -1701,10 +2036,10 @@ Table of Contents
    [RFC6241]  "Network Configuration Protocol (NETCONF)", June 2011,
               <https://datatracker.ietf.org/doc/html/rfc6241>.
 
-   [RFC7460]  Chandramouli, M., Claise, B., Schoening, B., Quittek, J.,
-              and T. Dietz, "Monitoring and Control MIB for Power and
-              Energy", RFC 7460, DOI 10.17487/RFC7460, March 2015,
-              <https://www.rfc-editor.org/rfc/rfc7460>.
+   [RFC6933]  Bierman, A., Romascanu, D., Quittek, J., and M.
+              Chandramouli, "Entity MIB (Version 4)", RFC 6933,
+              DOI 10.17487/RFC6933, May 2013,
+              <https://www.rfc-editor.org/rfc/rfc6933>.
 
    [RFC7950]  "The YANG 1.1 Data Modeling Language", August 2016,
               <https://datatracker.ietf.org/doc/html/rfc7950>.
@@ -1746,15 +2081,27 @@ Table of Contents
    [RFC9890]  "An Update to YANG Module Names Registration", October
               2025, <https://datatracker.ietf.org/doc/html/rfc9890>.
 
-11.2.  Informative References
+   [RFC9911]  Schönwälder, J., Ed., "Common YANG Data Types", RFC 9911,
+              DOI 10.17487/RFC9911, December 2025,
+              <https://www.rfc-editor.org/rfc/rfc9911>.
+
+12.2.  Informative References
+
+   [I-D.claise-green-capability-discovery]
+              Claise, B., Warnke, N., Rahman, R., Chen, G., and G.
+              Woodward, "A YANG Data Model for Power State Capability
+              Discovery", Work in Progress, Internet-Draft, draft-
+              claise-green-capability-discovery-05, 26 November 2026,
+              <https://datatracker.ietf.org/doc/html/draft-claise-green-
+              capability-discovery-05>.
 
    [I-D.ietf-green-framework]
               Claise, B., Contreras, L. M., Lindblad, J., Palmero, M.
               P., Stephan, E., and Q. Wu, "Framework for Energy
               Efficiency Management", Work in Progress, Internet-Draft,
-              draft-ietf-green-framework-02, 5 July 2026,
+              draft-ietf-green-framework-03, 2 November 2026,
               <https://datatracker.ietf.org/doc/html/draft-ietf-green-
-              framework-02>.
+              framework-03>.
 
    [I-D.ietf-green-use-cases]
               Stephan, E., Palmero, M. P., Claise, B., Wu, Q.,
@@ -1764,19 +2111,245 @@ Table of Contents
               2026, <https://datatracker.ietf.org/doc/html/draft-ietf-
               green-use-cases-02>.
 
-   [RFC6933]  Bierman, A., Romascanu, D., Quittek, J., and M.
-              Chandramouli, "Entity MIB (Version 4)", RFC 6933,
-              DOI 10.17487/RFC6933, May 2013,
-              <https://www.rfc-editor.org/rfc/rfc6933>.
+   [I-D.ietf-netconf-notif-envelope]
+              Feng, A. H., Francois, P., Graf, T., and B. Claise,
+              "Extensible YANG Model for YANG-Push Notifications", Work
+              in Progress, Internet-Draft, draft-ietf-netconf-notif-
+              envelope-07, 31 October 2026,
+              <https://datatracker.ietf.org/doc/html/draft-ietf-netconf-
+              notif-envelope-07>.
+
+   [I-D.ietf-netconf-udp-notif]
+              Feng, A. H., Francois, P., Zhou, T., Graf, T., and P.
+              Lucente, "UDP-based Transport for Configured
+              Subscriptions", Work in Progress, Internet-Draft, draft-
+              ietf-netconf-udp-notif-27, 17 November 2026,
+              <https://datatracker.ietf.org/doc/html/draft-ietf-netconf-
+              udp-notif-27>.
+
+   [RFC7460]  Chandramouli, M., Claise, B., Schoening, B., Quittek, J.,
+              and T. Dietz, "Monitoring and Control MIB for Power and
+              Energy", RFC 7460, DOI 10.17487/RFC7460, March 2015,
+              <https://www.rfc-editor.org/rfc/rfc7460>.
+
+   [RFC7577]  Quittek, J., Winter, R., and T. Dietz, "Definition of
+              Managed Objects for Battery Monitoring", RFC 7577,
+              DOI 10.17487/RFC7577, July 2015,
+              <https://www.rfc-editor.org/rfc/rfc7577>.
+
+   [RFC7942]  Sheffer, Y. and A. Farrel, "Improving Awareness of Running
+              Code: The Implementation Status Section", BCP 205,
+              RFC 7942, DOI 10.17487/RFC7942, July 2016,
+              <https://www.rfc-editor.org/rfc/rfc7942>.
+
+   [RFC7951]  Lhotka, L., "JSON Encoding of Data Modeled with YANG",
+              RFC 7951, DOI 10.17487/RFC7951, August 2016,
+              <https://www.rfc-editor.org/rfc/rfc7951>.
 
    [RFC8342]  Bjorklund, M., Schoenwaelder, J., Shafer, P., Watsen, K.,
               and R. Wilton, "Network Management Datastore Architecture
               (NMDA)", RFC 8342, DOI 10.17487/RFC8342, March 2018,
               <https://www.rfc-editor.org/rfc/rfc8342>.
 
+   [RFC8641]  Clemm, A. and E. Voit, "Subscription to YANG Notifications
+              for Datastore Updates", RFC 8641, DOI 10.17487/RFC8641,
+              September 2019, <https://www.rfc-editor.org/rfc/rfc8641>.
+
    [RFC9907]  "Guidelines for Authors and Reviewers of Documents
               Containing YANG Data Models", March 2026,
               <https://datatracker.ietf.org/doc/html/rfc9907>.
+
+Appendix A.  Example: Modeling a 750 W Power Supply
+
+   This appendix shows how a 750 W power supply is modeled.  The power
+   supply, psu-1, is fed by outlet 7 of a PDU and powers the chassis of
+   the device.  Both are Components in the ietf-hardware module
+   [RFC8348], and psu-1 is contained in the chassis.  The values are
+   illustrative: the power supply receives 400 W from the PDU and
+   provides 376 W to the chassis, an efficiency of 94% at about half its
+   Nameplate Power, and the Energy counters cover the 30 days at that
+   load since their last discontinuity, reported in discontinuity-time.
+
+   The following instance data is encoded in JSON [RFC7951].  Power is
+   in milliwatts and Energy in milliwatt-hours, and the uint64 values
+   are encoded as JSON strings.
+
+   {
+     "ietf-power-and-energy:energy-objects": {
+       "energy-object": [
+         {
+           "id": "psu-1",
+           "source-component-id": "psu-1",
+           "power": {
+             "instantaneous-power-received": "400000",
+             "instantaneous-power-provided": "376000",
+             "nameplate-power": 750,
+             "data-source-accuracy": "accuracy-measured-gold",
+             "power-factor": 98
+           },
+           "energy": {
+             "total-energy-received": "288000000",
+             "total-energy-provided": "270720000",
+             "discontinuity-time": "2026-10-01T00:00:00Z"
+           },
+           "certifications": [ "iana-power-and-energy:c80-plus" ],
+           "relationship": [
+             { "type": "powered-by",
+               "peer": [ { "id": "pdu-a-outlet-7",
+                           "details": "PDU A, outlet 7" } ] },
+             { "type": "powering",
+               "peer": [ { "id": "chassis" } ] }
+           ]
+         },
+         {
+           "id": "chassis",
+           "source-component-id": "chassis",
+           "power": {
+             "instantaneous-power-received": "376000"
+           },
+           "energy": {
+             "total-energy-received": "270720000",
+             "discontinuity-time": "2026-10-01T00:00:00Z"
+           },
+           "relationship": [
+             { "type": "powered-by",
+               "peer": [ { "id": "psu-1" } ] }
+           ]
+         }
+       ]
+     }
+   }
+
+   From these values, a management system derives:
+
+   *  the loss of the power supply: 400 W - 376 W = 24 W;
+
+   *  its efficiency: 376 W / 400 W = 94%, which the Energy counters
+      confirm over the period (270,720 Wh / 288,000 Wh);
+
+   *  the Power drawn from the PDU, by summing the net Power of the
+      Energy Objects: 24 W for the power supply plus 376 W for the
+      chassis, that is 400 W, without counting twice the Power passed
+      from the power supply to the chassis.
+
+   The Power Factor and the efficiency are distinct metrics.  The Power
+   Factor is the ratio of real power to apparent power at an Alternating
+   Current (AC) Power Inlet, and is considered to be 100% for Direct
+   Current (DC).  The efficiency of an Energy Object that provides
+   Power, such as a power supply, is the ratio of the Power it provides
+   to the Power it receives.  A high Power Factor does not imply a high
+   efficiency: in this example, the Power Factor is 98% and the
+   efficiency is 94%.
+
+   A battery is modeled in the same way: it reports received Power and
+   Energy while charging, and provided Power and Energy while
+   discharging.
+
+Appendix B.  Changes
+
+   Note to the RFC Editor: please remove this appendix before
+   publication.
+
+B.1.  Changes from 03 to 04
+
+   *  Removed the unit-multiplier leaves: each leaf now has a fixed
+      unit; instantaneous-power is in milliwatts, int64, and optional.
+
+   *  Renamed energy-entry to energy-object, object-id to id, and power-
+      state-admin and power-state-oper to admin and oper.
+
+   *  Based the admin and oper leaves on the power-state identity, so
+      that both can take the Power State values.
+
+   *  /energy-control mirrors /energy-objects, and its id references the
+      Energy Object with require-instance false.
+
+   *  Relationship to the Hardware YANG Data Model: explained the three
+      ietf-hardware identifiers; added the Hardware Component
+      Identification section.
+
+   *  The absolute thresholds of the accuracy identities (suffixes -1,
+      -10, -100, -1000) are expressed in milliwatts instead of the unit-
+      multiplier scale.
+
+   *  IANA Considerations: addressed the IANA early review: registration
+      in the IETF XML Registry and the YANG Module Names registry, and
+      the template and initial entries of the Power and Energy
+      Certification Types registry.
+
+   *  Took the Energy Object term from draft-ietf-green-terminology, and
+      referenced the latest versions of draft-ietf-green-terminology and
+      draft-ietf-green-framework.
+
+   *  Editorial changes.
+
+B.2.  Changes from 04 to 05
+
+   *  Reported Power and Energy per direction, as unsigned values:
+      instantaneous-power is replaced by instantaneous-power-received
+      and instantaneous-power-provided; total-energy-consumed and total-
+      energy-delivered are renamed total-energy-received and total-
+      energy-provided.
+
+   *  Added the Power Cap: definition, requested limit in /energy-
+      control, and enforced limit in /energy-objects.
+
+   *  Moved certifications to the energy-object level.
+
+   *  Fixed the Energy units (milliwatt-hours).
+
+   *  Added the power-values, energy-values, relationships, and
+      certifications groupings.
+
+   *  Defined the parent of accuracy-like-parent.
+
+   *  The absolute thresholds of the accuracy identities are expressed
+      in the unit of the qualified value: milliwatts for Power, and
+      milliwatt-hours for Energy.
+
+   *  Operational Considerations: consumption as the net Power, and the
+      mapping of the RFC 7460 objects.
+
+   *  Added the reporting rule for measurable values, and text on Power
+      over Ethernet and batteries.
+
+   *  Added Appendix A, an example of a 750 W power supply.
+
+   *  IANA Considerations: registered the ietf-power-and-energy module,
+      requested an "accelerator" hardware class, renamed eu-energy-level
+      and cn-energy-level to eu-energy-label and cn-energy-label, and
+      fixed the registry table (c80-plus, cqc).
+
+   *  Capitalized the terms defined in draft-ietf-green-terminology.
+
+   *  Updated references, and editorial changes.
+
+B.3.  Changes from 05 to 06
+
+   *  Added Power Factor to the Terminology.
+
+   *  Appendix A: distinguished the Power Factor from the efficiency.
+
+   *  Relationship to the Hardware YANG Data Model and Operational
+      Considerations: source-component-id is bound to the 'name' leaf of
+      the hardware component; the device SHOULD also report the 'uuid'
+      leaf.
+
+   *  Energy counters: yang:counter64 instead of uint64, and a
+      discontinuity-time leaf, which the device SHOULD report, mapped
+      from eoEnergyDiscontinuityTime of RFC 7460 and shown in
+      Appendix A.
+
+   *  Operational Considerations: counter wrap and reset, and how a
+      reset is located with the YANG-Push observation timestamp when
+      discontinuity-time is not reported.
+
+   *  Added the Implementation Status section.
+
+B.4.  Changes from 06 to 07
+
+   *  Power and Energy Data Model: pointer to the Power State Capability
+      Discovery draft for the range of Power Cap limits.
 
 Authors' Addresses
 
