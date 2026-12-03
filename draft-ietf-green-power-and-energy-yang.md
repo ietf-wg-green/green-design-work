@@ -415,7 +415,9 @@ revision date of both YANG modules with the date of publication of
 this document. Please remove this note before publication.
 
 This YANG Module is used to monitor and control Power and Energy usage
-of network devices and the Components on these devices.
+of network devices and the Components on these devices. It imports the
+ietf-yang-semver module of {{!I-D.ietf-netmod-yang-semver}}, to carry
+the version of each module revision.
 
 ~~~~ yang
 {::include yang/ietf-power-and-energy.yang}
@@ -1069,3 +1071,5 @@ publication.
 
 - nameplate-power is in milliwatts (uint64), like the other Power
   leaves; module revision updated.
+- Added a YANG semantic version (0.1.0) to the ietf-power-and-energy
+  module, per {{!I-D.ietf-netmod-yang-semver}}.

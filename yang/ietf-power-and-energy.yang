@@ -16,6 +16,12 @@ module ietf-power-and-energy {
       "RFC 9911: Common YANG Data Types";
   }
 
+  import ietf-yang-semver {
+    prefix ysv;
+    reference
+      "I-D.ietf-netmod-yang-semver: YANG Semantic Versioning";
+  }
+
   import iana-power-and-energy {
     prefix ianaeo;
     reference
@@ -71,7 +77,10 @@ module ietf-power-and-energy {
      (https://www.rfc-editor.org/info/rfcXXXX); see the RFC itself
      for full legal notices.";
 
+  // RFC Ed.: update the ysv:version to "1.0.0" at publication
+  // and remove this note.
   revision 2026-12-03 {
+    ysv:version "0.1.0";
     description
       "Initial revision";
     reference
