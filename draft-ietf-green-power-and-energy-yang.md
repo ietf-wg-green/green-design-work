@@ -674,7 +674,7 @@ Note to the RFC Editor: please remove this section and the reference
 to {{?RFC7942}} before publication.
 
 Arrcus implemented the Power-related YANG leaves of
-draft-ietf-green-power-and-energy-yang-05 in its ArcOS software,
+draft-ietf-green-power-and-energy-yang-06 in its ArcOS software,
 exported with YANG-Push over UDP-based Transport for Configured
 Subscriptions {{?I-D.ietf-netconf-udp-notif}}.
 
