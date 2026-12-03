@@ -1651,7 +1651,13 @@ power-factor type; and the groupings for the Power values, the
 Energy values, the certifications, and the relationships of an
 Energy Object. They are used by the ietf-power-and-energy YANG
 module and intended for reuse by other modules.<a href="#section-6.1-1" class="pilcrow">¶</a></p>
-<div class="breakable lang-yang sourcecode" id="section-6.1-2">
+<p id="section-6.1-2">The identities used as values by the ietf-power-and-energy YANG
+module are defined in the ietf-power-and-energy-types YANG module.
+A server that implements ietf-power-and-energy therefore also
+implements ietf-power-and-energy-types, since the valid values of an
+identityref are restricted to the identities defined in the modules
+that the server implements (Section 9.10.2 of <span>[<a href="#RFC7950" class="cite xref">RFC7950</a>]</span>).<a href="#section-6.1-2" class="pilcrow">¶</a></p>
+<div class="breakable lang-yang sourcecode" id="section-6.1-3">
 <pre>&lt;CODE BEGINS&gt; file "ietf-power-and-energy-types@2026-12-03.yang"
 
 module ietf-power-and-energy-types {
@@ -2424,7 +2430,7 @@ module ietf-power-and-energy-types {
   }
 }
 
-&lt;CODE ENDS&gt;</pre><a href="#section-6.1-2" class="pilcrow">¶</a>
+&lt;CODE ENDS&gt;</pre><a href="#section-6.1-3" class="pilcrow">¶</a>
 </div>
 </section>
 </div>
