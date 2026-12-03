@@ -178,9 +178,9 @@ This document defines the following term, which is also capitalized:
 Power Cap:
 : An upper limit on the Power that an Energy Object receives, set by
   an administrator or a controller and enforced by the device, for
-  example by reducing the clock frequency of a Component. Unlike the
-  Nameplate Power, which is a fixed design value, a Power Cap can
-  change during operation.
+  example by reducing the clock frequency of a Component; also known
+  as a power limit. Unlike the Nameplate Power, which is a fixed
+  design value, a Power Cap can change during operation.
 
 This document uses the terms Power and Energy in accordance with
 {{!I-D.ietf-green-terminology}}. Power refers to the instantaneous
@@ -1065,3 +1065,7 @@ publication.
   is located with the YANG-Push observation timestamp when
   discontinuity-time is not reported.
 - Added the Implementation Status section.
+
+## Changes from 06 to 07
+
+- Terminology: Power Cap is also known as a power limit.
