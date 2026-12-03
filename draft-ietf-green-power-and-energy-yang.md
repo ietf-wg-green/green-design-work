@@ -437,6 +437,13 @@ Energy values, the certifications, and the relationships of an
 Energy Object. They are used by the ietf-power-and-energy YANG
 module and intended for reuse by other modules.
 
+The identities used as values by the ietf-power-and-energy YANG
+module are defined in the ietf-power-and-energy-types YANG module.
+A server that implements ietf-power-and-energy therefore also
+implements ietf-power-and-energy-types, since the valid values of an
+identityref are restricted to the identities defined in the modules
+that the server implements (Section 9.10.2 of {{RFC7950}}).
+
 ~~~~ yang
 {::include yang/ietf-power-and-energy-types.yang}
 ~~~~
