@@ -71,7 +71,7 @@ module ietf-power-and-energy {
      (https://www.rfc-editor.org/info/rfcXXXX); see the RFC itself
      for full legal notices.";
 
-  revision 2026-11-01 {
+  revision 2026-12-03 {
     description
       "Initial revision";
     reference
@@ -488,8 +488,8 @@ module ietf-power-and-energy {
       }
       
       leaf nameplate-power {
-        type uint32;
-        units "watts";
+        type uint64;
+        units "milliwatts";
         description
           "The Nameplate Power of the Energy Object: the maximum
            continuous Power the Energy Object is designed to consume
