@@ -256,9 +256,12 @@ in a cluster. The requested limit is
 configured in the power-cap container in /energy-control. The device
 enforces the requested limit, or the closest value that the Energy
 Object supports, and reports the limit in effect in the power-cap
-container of the Power attributes in /energy-objects. Discovering the
-range of limits that an Energy Object supports is out of scope of this
-document.
+container of the Power attributes in /energy-objects. The enforced
+limit can also result from a cap set outside this module, for example
+by firmware; it is then reported in the operational state even if no
+cap is requested, and it can be lower than the requested limit.
+Discovering the range of limits that an Energy Object supports is out
+of scope of this document.
 
 The existence of a Power Cap and its effect are reported separately. The
 power-cap container in /energy-objects is present only while a cap is
@@ -1153,3 +1156,6 @@ publication.
 - Module prefixes pe, pe-types, and iana-pe, following the module
   names, instead of eo and ianaeo; iana-power-and-energy revision
   updated.
+- Power Cap: a cap set outside this module, for example by firmware,
+  is reported in /energy-objects; when several caps apply, the
+  enforced limit is the lowest of them.
