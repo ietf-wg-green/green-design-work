@@ -257,9 +257,10 @@ in a cluster. The requested limit is
 configured in the power-cap container in /energy-control. The device
 enforces the requested limit, or the closest value that the Energy
 Object supports, and reports the limit in effect in the power-cap
-container of the Power attributes in /energy-objects. Discovering the
-range of limits that an Energy Object supports is out of scope of this
-document.
+container of the Power attributes in /energy-objects. The range of
+limits that a Component accepts can be discovered before a limit is
+requested, with "A YANG Data Model for Power State Capability
+Discovery" {{?I-D.claise-green-capability-discovery}}.
 
 The existence of a Power Cap and its effect are reported separately. The
 power-cap container in /energy-objects is present only while a cap is
@@ -1065,3 +1066,8 @@ publication.
   is located with the YANG-Push observation timestamp when
   discontinuity-time is not reported.
 - Added the Implementation Status section.
+
+## Changes from 06 to 07
+
+- Power and Energy Data Model: pointer to the Power State Capability
+  Discovery draft for the range of Power Cap limits.
