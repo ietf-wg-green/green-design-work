@@ -1618,7 +1618,9 @@ this document with the RFC number assigned to this document, and the
 revision date of both YANG modules with the date of publication of
 this document. Please remove this note before publication.<a href="#section-6-1" class="pilcrow">¶</a></p>
 <p id="section-6-2">This YANG Module is used to monitor and control Power and Energy usage
-of network devices and the Components on these devices.<a href="#section-6-2" class="pilcrow">¶</a></p>
+of network devices and the Components on these devices. It imports the
+ietf-yang-semver module of <span>[<a href="#I-D.ietf-netmod-yang-semver" class="cite xref">I-D.ietf-netmod-yang-semver</a>]</span>, to carry
+the version of each module revision.<a href="#section-6-2" class="pilcrow">¶</a></p>
 <div class="breakable lang-yang sourcecode" id="section-6-3">
 <pre>&lt;CODE BEGINS&gt; file "ietf-power-and-energy@2026-12-03.yang"
 
@@ -1638,6 +1640,12 @@ module ietf-power-and-energy {
     prefix yang;
     reference
       "RFC 9911: Common YANG Data Types";
+  }
+
+  import ietf-yang-semver {
+    prefix ysv;
+    reference
+      "I-D.ietf-netmod-yang-semver: YANG Semantic Versioning";
   }
 
   import iana-power-and-energy {
@@ -1695,7 +1703,10 @@ module ietf-power-and-energy {
      (https://www.rfc-editor.org/info/rfcXXXX); see the RFC itself
      for full legal notices.";
 
+  // RFC Ed.: update the ysv:version to "1.0.0" at publication
+  // and remove this note.
   revision 2026-12-03 {
+    ysv:version "0.1.0";
     description
       "Initial revision";
     reference
@@ -3412,6 +3423,10 @@ document.<a href="#section-11-1" class="pilcrow">¶</a></p>
         <dd>
 <span class="refAuthor">Chen, G.</span>, <span class="refAuthor">Boucadair, M.</span>, <span class="refAuthor">Wu, Q.</span>, <span class="refAuthor">Contreras, L. M.</span>, and <span class="refAuthor">M. P. Palmero</span>, <span class="refTitle">"Terminology for Energy Efficiency Network Management"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-ietf-green-terminology-03</span>, <time datetime="2026-10-30" class="refDate">30 October 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-ietf-green-terminology-03">https://datatracker.ietf.org/doc/html/draft-ietf-green-terminology-03</a>&gt;</span>. </dd>
 <dd class="break"></dd>
+<dt id="I-D.ietf-netmod-yang-semver">[I-D.ietf-netmod-yang-semver]</dt>
+        <dd>
+<span class="refAuthor">Clarke, J.</span>, <span class="refAuthor">Wilton, R.</span>, <span class="refAuthor">Rahman, R.</span>, <span class="refAuthor">Lengyel, B.</span>, <span class="refAuthor">Sterne, J.</span>, and <span class="refAuthor">B. Claise</span>, <span class="refTitle">"YANG Semantic Versioning"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-ietf-netmod-yang-semver-29</span>, <time datetime="2026-10-06" class="refDate">6 October 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-ietf-netmod-yang-semver-29">https://datatracker.ietf.org/doc/html/draft-ietf-netmod-yang-semver-29</a>&gt;</span>. </dd>
+<dd class="break"></dd>
 <dt id="RFC2119">[RFC2119]</dt>
         <dd>
 <span class="refAuthor">Bradner, S.</span>, <span class="refTitle">"Key words for use in RFCs to Indicate Requirement Levels"</span>, <span class="seriesInfo">BCP 14</span>, <span class="seriesInfo">RFC 2119</span>, <span class="seriesInfo">DOI 10.17487/RFC2119</span>, <time datetime="1997-03" class="refDate">March 1997</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc2119">https://www.rfc-editor.org/rfc/rfc2119</a>&gt;</span>. </dd>
@@ -3796,6 +3811,10 @@ discontinuity-time is not reported.<a href="#appendix-B.3-1.5.1" class="pilcrow"
 <li class="normal" id="appendix-B.4-1.1">
             <p id="appendix-B.4-1.1.1">nameplate-power is in milliwatts (uint64), like the other Power
 leaves; module revision updated.<a href="#appendix-B.4-1.1.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="appendix-B.4-1.2">
+            <p id="appendix-B.4-1.2.1">Added a YANG semantic version (0.1.0) to the ietf-power-and-energy
+module, per <span>[<a href="#I-D.ietf-netmod-yang-semver" class="cite xref">I-D.ietf-netmod-yang-semver</a>]</span>.<a href="#appendix-B.4-1.2.1" class="pilcrow">¶</a></p>
 </li>
         </ul>
 </section>

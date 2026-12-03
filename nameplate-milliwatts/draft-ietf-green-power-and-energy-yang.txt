@@ -433,7 +433,9 @@ Table of Contents
    this document.  Please remove this note before publication.
 
    This YANG Module is used to monitor and control Power and Energy
-   usage of network devices and the Components on these devices.
+   usage of network devices and the Components on these devices.  It
+   imports the ietf-yang-semver module of [I-D.ietf-netmod-yang-semver],
+   to carry the version of each module revision.
 
    <CODE BEGINS> file "ietf-power-and-energy@2026-12-03.yang"
    module ietf-power-and-energy {
@@ -452,6 +454,12 @@ Table of Contents
        prefix yang;
        reference
          "RFC 9911: Common YANG Data Types";
+     }
+
+     import ietf-yang-semver {
+       prefix ysv;
+       reference
+         "I-D.ietf-netmod-yang-semver: YANG Semantic Versioning";
      }
 
      import iana-power-and-energy {
@@ -509,7 +517,10 @@ Table of Contents
         (https://www.rfc-editor.org/info/rfcXXXX); see the RFC itself
         for full legal notices.";
 
+     // RFC Ed.: update the ysv:version to "1.0.0" at publication
+     // and remove this note.
      revision 2026-12-03 {
+       ysv:version "0.1.0";
        description
          "Initial revision";
        reference
@@ -2015,6 +2026,14 @@ Table of Contents
               <https://datatracker.ietf.org/doc/html/draft-ietf-green-
               terminology-03>.
 
+   [I-D.ietf-netmod-yang-semver]
+              Clarke, J., Wilton, R., Rahman, R., Lengyel, B., Sterne,
+              J., and B. Claise, "YANG Semantic Versioning", Work in
+              Progress, Internet-Draft, draft-ietf-netmod-yang-semver-
+              29, 6 October 2026,
+              <https://datatracker.ietf.org/doc/html/draft-ietf-netmod-
+              yang-semver-29>.
+
    [RFC2119]  Bradner, S., "Key words for use in RFCs to Indicate
               Requirement Levels", BCP 14, RFC 2119,
               DOI 10.17487/RFC2119, March 1997,
@@ -2339,6 +2358,9 @@ B.4.  Changes from 06 to 07
 
    *  nameplate-power is in milliwatts (uint64), like the other Power
       leaves; module revision updated.
+
+   *  Added a YANG semantic version (0.1.0) to the ietf-power-and-energy
+      module, per [I-D.ietf-netmod-yang-semver].
 
 Authors' Addresses
 
