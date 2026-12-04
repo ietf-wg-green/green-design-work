@@ -580,9 +580,13 @@ module ietf-power-and-energy-types {
              receives, currently enforced: the Energy Object does
              not draw more Power than this limit, whether or not the
              cap is constraining it at this time (see 'limiting').
-             It differs from the requested limit when the requested
-             limit is outside the range that the Energy Object
-             supports.";
+             A cap set by other means than the requested limit, for
+             example by firmware or by another management tool, is
+             reported even if no cap is requested. When several caps
+             apply, this leaf reports the lowest of them, that is,
+             the limit in effect. A requested limit outside the
+             range that the Energy Object supports is enforced as
+             the closest supported value.";
         }
         leaf limiting {
           type boolean;
