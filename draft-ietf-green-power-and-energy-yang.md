@@ -259,9 +259,10 @@ Object supports, and reports the limit in effect in the power-cap
 container of the Power attributes in /energy-objects. The enforced
 limit can also result from a cap set outside this module, for example
 by firmware; it is then reported in the operational state even if no
-cap is requested, and it can be lower than the requested limit.
-Discovering the range of limits that an Energy Object supports is out
-of scope of this document.
+cap is requested, and it can be lower than the requested limit. The
+range of limits that a Component accepts can be discovered before a
+limit is requested, with "A YANG Data Model for Power State Capability
+Discovery" {{?I-D.claise-green-capability-discovery}}.
 
 The existence of a Power Cap and its effect are reported separately. The
 power-cap container in /energy-objects is present only while a cap is
@@ -719,7 +720,7 @@ Note to the RFC Editor: please remove this section and the reference
 to {{?RFC7942}} before publication.
 
 Arrcus implemented the Power-related YANG leaves of
-draft-ietf-green-power-and-energy-yang-05 in its ArcOS software,
+draft-ietf-green-power-and-energy-yang-06 in its ArcOS software,
 exported with YANG-Push over UDP-based Transport for Configured
 Subscriptions {{?I-D.ietf-netconf-udp-notif}}.
 
@@ -1147,6 +1148,8 @@ publication.
   leaves; module revision updated.
 - Added a YANG semantic version (0.1.0) to the ietf-power-and-energy
   module, per {{!I-D.ietf-netmod-yang-semver}}.
+- Power and Energy Data Model: pointer to the Power State Capability
+  Discovery draft for the range of Power Cap limits.
 - Moved the identities, the power-factor type, and the groupings to
   a new module, ietf-power-and-energy-types, for reuse without the
   device data model; ietf-power-and-energy keeps the data nodes.
