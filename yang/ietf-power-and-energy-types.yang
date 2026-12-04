@@ -1,10 +1,10 @@
 module ietf-power-and-energy-types {
   yang-version 1.1;
-  
+
   namespace
     "urn:ietf:params:xml:ns:yang:ietf-power-and-energy-types";
   prefix pe-types;
-  
+
   import ietf-yang-types {
     prefix yang;
     reference
@@ -25,7 +25,7 @@ module ietf-power-and-energy-types {
 
   organization
     "IETF GREEN Working Group";
-  
+
   contact
     "WG Web:  <https://datatracker.ietf.org/wg/green/>
      WG List: <mailto:green@ietf.org>
@@ -38,9 +38,9 @@ module ietf-power-and-energy-types {
               <mailto:marisol.ietf@gmail.com>
      Author:  Jan Lindblad
               <mailto:jan.lindblad@for.eco>";
-     
-     
-  
+
+
+
   description
     "This YANG module defines the identities, types, and
      groupings for Power and Energy monitoring and control of
@@ -65,13 +65,13 @@ module ietf-power-and-energy-types {
      Nameplate Power, and Power Inlet) are defined in
      I-D.ietf-green-terminology, except Power Cap, which is
      defined in RFC XXXX.
-     
+
      The key words 'MUST', 'MUST NOT', 'REQUIRED', 'SHALL', 'SHALL
      NOT', 'SHOULD', 'SHOULD NOT', 'RECOMMENDED', 'NOT RECOMMENDED',
      'MAY', and 'OPTIONAL' in this document are to be interpreted as
      described in BCP 14 (RFC 2119) (RFC 8174) when, and only when,
      they appear in all capitals, as shown here.
-     
+
      Copyright (c) 2026 IETF Trust and the persons identified as
      authors of the code.  All rights reserved.
 
@@ -95,7 +95,7 @@ module ietf-power-and-energy-types {
     reference
       "RFC XXXX: Power and Energy YANG Module";
   }
-  
+
   identity data-source-accuracy {
     description
       "Base identity for all possible data accuracy types.
@@ -137,7 +137,7 @@ module ietf-power-and-energy-types {
           red:     +/- 2%
 
        In addition, the accuracy-measured-ones identity indicates
-       a Power or Energy measurement with all digits valid, except 
+       a Power or Energy measurement with all digits valid, except
        trailing zeros.
 
        Since percent-wise accuracy works poorly for very small
@@ -160,15 +160,15 @@ module ietf-power-and-energy-types {
        +/-5% or +/-10 absolute units, whichever is larger.
 
        For example, a power sensor reading might report a value
-       of 16250 milliwatts, under accuracy-measured-gold-10. This 
-       indicates that the actual Power value is between 15437.5 and 
-       17062.5 milliwatts, since 5% of 16250 milliwatts is 812.5 
-       milliwatts, which is greater than the absolute threshold of 
+       of 16250 milliwatts, under accuracy-measured-gold-10. This
+       indicates that the actual Power value is between 15437.5 and
+       17062.5 milliwatts, since 5% of 16250 milliwatts is 812.5
+       milliwatts, which is greater than the absolute threshold of
        10 milliwatts.
 
        At another time, the same sensor might report a value
-       of 150 milliwatts, under accuracy-measured-gold-10. This 
-       indicates that the actual Power value is between 140 and 160 
+       of 150 milliwatts, under accuracy-measured-gold-10. This
+       indicates that the actual Power value is between 140 and 160
        milliwatts, since 5% of 150 milliwatts is only 7.5 milliwatts,
        which is less than the absolute threshold of 10 milliwatts.";
   }
@@ -246,63 +246,63 @@ module ietf-power-and-energy-types {
       "The Power or Energy data is a direct, real-time measurement
        from a sensor with precision and accuracy such that
        |actual-sensor| <= sensor * 30% OR |actual-sensor| <= 1";
-  }  
+  }
   identity accuracy-measured-bronze-10 {
     base accuracy-measured-bronze;
     description
       "The Power or Energy data is a direct, real-time measurement
        from a sensor with precision and accuracy such that
        |actual-sensor| <= sensor * 30% OR |actual-sensor| <= 10";
-  }  
+  }
   identity accuracy-measured-bronze-100 {
     base accuracy-measured-bronze;
     description
       "The Power or Energy data is a direct, real-time measurement
        from a sensor with precision and accuracy such that
        |actual-sensor| <= sensor * 30% OR |actual-sensor| <= 100";
-  }  
+  }
   identity accuracy-measured-bronze-1000 {
     base accuracy-measured-bronze;
     description
       "The Power or Energy data is a direct, real-time measurement
        from a sensor with precision and accuracy such that
        |actual-sensor| <= sensor * 30% OR |actual-sensor| <= 1000";
-  }  
+  }
   identity accuracy-measured-silver {
     base accuracy-measured;
     description
       "The Power or Energy data is a direct, real-time measurement
        from a sensor with precision and accuracy such that
        |actual-sensor| <= sensor * 10% OR |actual-sensor| <= 0.5";
-  }  
+  }
   identity accuracy-measured-silver-1 {
     base accuracy-measured-silver;
     description
       "The Power or Energy data is a direct, real-time measurement
        from a sensor with precision and accuracy such that
        |actual-sensor| <= sensor * 10% OR |actual-sensor| <= 1";
-  }  
+  }
   identity accuracy-measured-silver-10 {
     base accuracy-measured-silver;
     description
       "The Power or Energy data is a direct, real-time measurement
        from a sensor with precision and accuracy such that
        |actual-sensor| <= sensor * 10% OR |actual-sensor| <= 10";
-  }  
+  }
   identity accuracy-measured-silver-100 {
     base accuracy-measured-silver;
     description
       "The Power or Energy data is a direct, real-time measurement
        from a sensor with precision and accuracy such that
        |actual-sensor| <= sensor * 10% OR |actual-sensor| <= 100  ";
-  }  
+  }
   identity accuracy-measured-silver-1000 {
     base accuracy-measured-silver;
     description
       "The Power or Energy data is a direct, real-time measurement
        from a sensor with precision and accuracy such that
        |actual-sensor| <= sensor * 10% OR |actual-sensor| <= 1000";
-  }  
+  }
   identity accuracy-measured-gold {
     base accuracy-measured;
     description
@@ -316,28 +316,28 @@ module ietf-power-and-energy-types {
       "The Power or Energy data is a direct, real-time measurement
        from a sensor with precision and accuracy such that
        |actual-sensor| <= sensor * 5% OR |actual-sensor| <= 1";
-  }  
+  }
   identity accuracy-measured-gold-10 {
     base accuracy-measured-gold;
     description
       "The Power or Energy data is a direct, real-time measurement
        from a sensor with precision and accuracy such that
        |actual-sensor| <= sensor * 5% OR |actual-sensor| <= 10";
-  }  
+  }
   identity accuracy-measured-gold-100 {
     base accuracy-measured-gold;
     description
       "The Power or Energy data is a direct, real-time measurement
        from a sensor with precision and accuracy such that
        |actual-sensor| <= sensor * 5% OR |actual-sensor| <= 100";
-  }  
+  }
   identity accuracy-measured-gold-1000 {
     base accuracy-measured-gold;
     description
       "The Power or Energy data is a direct, real-time measurement
        from a sensor with precision and accuracy such that
        |actual-sensor| <= sensor * 5% OR |actual-sensor| <= 1000";
-  }  
+  }
   identity accuracy-measured-red {
     base accuracy-measured;
     description
@@ -351,28 +351,28 @@ module ietf-power-and-energy-types {
       "The Power or Energy data is a direct, real-time measurement
        from a sensor with precision and accuracy such that
        |actual-sensor| <= sensor * 2% OR |actual-sensor| <= 1";
-  }  
+  }
   identity accuracy-measured-red-10 {
     base accuracy-measured-red;
     description
       "The Power or Energy data is a direct, real-time measurement
        from a sensor with precision and accuracy such that
        |actual-sensor| <= sensor * 2% OR |actual-sensor| <= 10";
-  }  
+  }
   identity accuracy-measured-red-100 {
     base accuracy-measured-red;
     description
       "The Power or Energy data is a direct, real-time measurement
        from a sensor with precision and accuracy such that
        |actual-sensor| <= sensor * 2% OR |actual-sensor| <= 100";
-  }  
+  }
   identity accuracy-measured-red-1000 {
     base accuracy-measured-red;
     description
       "The Power or Energy data is a direct, real-time measurement
        from a sensor with precision and accuracy such that
        |actual-sensor| <= sensor * 2% OR |actual-sensor| <= 1000";
-  }  
+  }
   identity accuracy-measured-ones {
     base accuracy-measured;
     description
@@ -381,7 +381,7 @@ module ietf-power-and-energy-types {
        For example, a sensor reading of 12300 represents a sensor
        value between 12250 and 12350.";
   }
-  
+
   typedef power-factor {
     type uint8 {
       range "0 .. 100";
@@ -453,21 +453,21 @@ module ietf-power-and-energy-types {
   identity enabled-by {
     base energy-relationship-type;
     description
-      "Energy Object A is enabled by Energy Object B. B must be 
+      "Energy Object A is enabled by Energy Object B. B must be
        operational for A to function correctly";
   }
   identity enabling {
     base energy-relationship-type;
     description
-      "Energy Object A is enabling Energy Object B. A must be 
+      "Energy Object A is enabling Energy Object B. A must be
        operational for B to function correctly.
        The inverse relationship is 'enabled-by'.";
   }
 
   grouping power-values {
     description
-      "A set of Power measurement values that are associated with an 
-       Energy Object. 
+      "A set of Power measurement values that are associated with an
+       Energy Object.
        This grouping is defined so that other modules, for example
        a controller-side module collecting and aggregating Power
        data from devices, can reuse the same leaf definitions
@@ -475,11 +475,10 @@ module ietf-power-and-energy-types {
     container power {
       description
         "Container for Power measurement attributes.";
-      
+
       leaf instantaneous-power-received {
         type uint64;
         units "milliwatts";
-        mandatory false;
         description
           "The Power that the Energy Object receives right now,
            summed over all its Power Inlets. It includes the Power
@@ -492,7 +491,6 @@ module ietf-power-and-energy-types {
       leaf instantaneous-power-provided {
         type uint64;
         units "milliwatts";
-        mandatory false;
         description
           "The Power that the Energy Object provides right now to
            other Energy Objects, summed over all its Power Outlets,
@@ -504,7 +502,7 @@ module ietf-power-and-energy-types {
            leaf; otherwise, if the device can measure this value,
            it MUST report it.";
       }
-      
+
       leaf nameplate-power {
         type uint64;
         units "milliwatts";
@@ -522,7 +520,7 @@ module ietf-power-and-energy-types {
           "I-D.ietf-green-terminology: Terminology for Energy
            Efficiency Network Management";
       }
-      
+
       leaf data-source-accuracy {
         type identityref {
           base data-source-accuracy;
@@ -545,7 +543,7 @@ module ietf-power-and-energy-types {
            to assess the reliability and accuracy of the Power
            data.";
       }
-      
+
       leaf power-factor {
         type power-factor;
         description
@@ -558,11 +556,11 @@ module ietf-power-and-energy-types {
       leaf measurement-local {
         type boolean;
         description
-          "Indicates whether the Power measurement is local (true) 
-           or remote (false). A local measurement is taken 
-           directly at the Energy Object, while a remote 
-           measurement is collected from an external source. 
-           This information can be useful for troubleshooting and 
+          "Indicates whether the Power measurement is local (true)
+           or remote (false). A local measurement is taken
+           directly at the Energy Object, while a remote
+           measurement is collected from an external source.
+           This information can be useful for troubleshooting and
            understanding the data source.";
       }
       container power-cap {
@@ -601,11 +599,11 @@ module ietf-power-and-energy-types {
       }
     }
   }
-  
+
   grouping energy-values {
     description
-      "A set of Energy measurement values that are associated with an 
-       Energy Object. 
+      "A set of Energy measurement values that are associated with an
+       Energy Object.
        This grouping is defined so that other modules, for example
        a controller-side module collecting and aggregating Energy
        data from devices, can reuse the same leaf definitions
@@ -613,7 +611,7 @@ module ietf-power-and-energy-types {
     container energy {
       description
         "Container for Energy measurement attributes.";
-      
+
       leaf total-energy-received {
         type yang:counter64;
         units "milliwatt-hours";
@@ -687,11 +685,11 @@ module ietf-power-and-energy-types {
       leaf measurement-local {
         type boolean;
         description
-          "Indicates whether the Energy measurement is local 
-           (true) or remote (false). A local measurement is taken 
-           directly at the Energy Object, while a remote 
-           measurement is collected from an external source. 
-           This information can be useful for troubleshooting and 
+          "Indicates whether the Energy measurement is local
+           (true) or remote (false). A local measurement is taken
+           directly at the Energy Object, while a remote
+           measurement is collected from an external source.
+           This information can be useful for troubleshooting and
            understanding the data source.";
       }
     }
@@ -715,40 +713,40 @@ module ietf-power-and-energy-types {
 
   grouping relationships {
     description
-      "A set of relationships between an Energy Object and its peer 
+      "A set of relationships between an Energy Object and its peer
        Energy Objects.
        A device uses this grouping to report relationships such as
-       powering, powered-by, metering, metered-by, aggregating, 
-       aggregated-by, enabling and enabled-by.  A controller uses 
-       this grouping to represent the relationships collected from 
-       devices. 
+       powering, powered-by, metering, metered-by, aggregating,
+       aggregated-by, enabling and enabled-by.  A controller uses
+       this grouping to represent the relationships collected from
+       devices.
        This grouping is defined so that other modules, for example
        a controller-side module collecting relationships from
        devices, can reuse the same relationship structure instead
        of redefining it.";
     list relationship {
       key "type";
-      description 
+      description
         "Relationships for this Energy Object.";
-              
+
       leaf type {
         type identityref {
-          base energy-relationship-type; 
+          base energy-relationship-type;
           // powered-by, powering, metered-by, metering, etc.
         }
         description
-          "The type of relationship this Energy Object has with 
+          "The type of relationship this Energy Object has with
            peer objects.";
       }
-      
+
       list peer {
         key "id";
-        description 
+        description
           "Multiple peers for this relationship type.";
-        
+
         leaf id {
           type string;
-          description 
+          description
             "The identifier of the peer Energy Object that this
              Energy Object is powering/powered-by/metering/
              metered-by, etc., preferably its Universally Unique
@@ -760,7 +758,7 @@ module ietf-power-and-energy-types {
         }
         leaf details {
           type string;
-          description 
+          description
             "Additional details about the relationship.";
         }
       }

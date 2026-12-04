@@ -33,7 +33,7 @@ module iana-power-and-energy {
      'MAY', and 'OPTIONAL' in this document are to be interpreted as
      described in BCP 14 (RFC 2119) (RFC 8174) when, and only when,
      they appear in all capitals, as shown here.
-     
+
      Copyright (c) 2026 IETF Trust and the persons identified as
      authors of the code.  All rights reserved.
 
@@ -83,7 +83,7 @@ module iana-power-and-energy {
   identity epeat {
     base certification-type;
     description
-      "Electronic Product Environmental Assessment Tool ratings 
+      "Electronic Product Environmental Assessment Tool ratings
        (Bronze/Silver/Gold).";
     reference
       "https://www.epeat.net/";
