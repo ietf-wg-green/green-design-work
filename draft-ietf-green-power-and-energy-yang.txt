@@ -81,6 +81,7 @@ Table of Contents
      B.1.  Changes from 03 to 04
      B.2.  Changes from 04 to 05
      B.3.  Changes from 05 to 06
+     B.4.  Changes from 06 to 07
    Authors' Addresses
 
 1.  Introduction
@@ -194,10 +195,9 @@ Table of Contents
 3.  Power and Energy Data Model
 
    The Power and Energy Data Model reports the Power and Energy of each
-   Energy Object, in fixed units per leaf (milliwatts for instantaneous
-   Power and the Power Cap, watts for the Nameplate Power, and
-   milliwatt-hours for Energy), together with the measurement accuracy,
-   etc.
+   Energy Object, in fixed units per leaf (milliwatts for Power,
+   including the Nameplate Power and the Power Cap, and milliwatt-hours
+   for Energy), together with the measurement accuracy, etc.
 
    Power and Energy are reported per direction, as unsigned values.
    Received is the Power or Energy flowing into the Energy Object
@@ -318,7 +318,7 @@ Table of Contents
      |     +--ro power
      |     |  +--ro instantaneous-power-received?   uint64
      |     |  +--ro instantaneous-power-provided?   uint64
-     |     |  +--ro nameplate-power?                uint32
+     |     |  +--ro nameplate-power?                uint64
      |     |  +--ro data-source-accuracy?           identityref
      |     |  +--ro power-factor?                   power-factor
      |     |  +--ro measurement-local?              boolean
@@ -433,9 +433,11 @@ Table of Contents
    this document.  Please remove this note before publication.
 
    This YANG Module is used to monitor and control Power and Energy
-   usage of network devices and the Components on these devices.
+   usage of network devices and the Components on these devices.  It
+   imports the ietf-yang-semver module of [I-D.ietf-netmod-yang-semver],
+   to carry the version of each module revision.
 
-   <CODE BEGINS> file "ietf-power-and-energy@2026-11-01.yang"
+   <CODE BEGINS> file "ietf-power-and-energy@2026-12-03.yang"
    module ietf-power-and-energy {
      yang-version 1.1;
 
@@ -452,6 +454,12 @@ Table of Contents
        prefix yang;
        reference
          "RFC 9911: Common YANG Data Types";
+     }
+
+     import ietf-yang-semver {
+       prefix ysv;
+       reference
+         "I-D.ietf-netmod-yang-semver: YANG Semantic Versioning";
      }
 
      import iana-power-and-energy {
@@ -509,7 +517,10 @@ Table of Contents
         (https://www.rfc-editor.org/info/rfcXXXX); see the RFC itself
         for full legal notices.";
 
-     revision 2026-11-01 {
+     // RFC Ed.: update the ysv:version to "1.0.0" at publication
+     // and remove this note.
+     revision 2026-12-03 {
+       ysv:version "0.1.0";
        description
          "Initial revision";
        reference
@@ -926,8 +937,8 @@ Table of Contents
          }
 
          leaf nameplate-power {
-           type uint32;
-           units "watts";
+           type uint64;
+           units "milliwatts";
            description
              "The Nameplate Power of the Energy Object: the maximum
               continuous Power the Energy Object is designed to consume
@@ -2015,6 +2026,14 @@ Table of Contents
               <https://datatracker.ietf.org/doc/html/draft-ietf-green-
               terminology-03>.
 
+   [I-D.ietf-netmod-yang-semver]
+              Clarke, J., Wilton, R., Rahman, R., Lengyel, B., Sterne,
+              J., and B. Claise, "YANG Semantic Versioning", Work in
+              Progress, Internet-Draft, draft-ietf-netmod-yang-semver-
+              29, 6 October 2026,
+              <https://datatracker.ietf.org/doc/html/draft-ietf-netmod-
+              yang-semver-29>.
+
    [RFC2119]  Bradner, S., "Key words for use in RFCs to Indicate
               Requirement Levels", BCP 14, RFC 2119,
               DOI 10.17487/RFC2119, March 1997,
@@ -2172,7 +2191,7 @@ Appendix A.  Example: Modeling a 750 W Power Supply
            "power": {
              "instantaneous-power-received": "400000",
              "instantaneous-power-provided": "376000",
-             "nameplate-power": 750,
+             "nameplate-power": "750000",
              "data-source-accuracy": "accuracy-measured-gold",
              "power-factor": 98
            },
@@ -2334,6 +2353,14 @@ B.3.  Changes from 05 to 06
       discontinuity-time is not reported.
 
    *  Added the Implementation Status section.
+
+B.4.  Changes from 06 to 07
+
+   *  nameplate-power is in milliwatts (uint64), like the other Power
+      leaves; module revision updated.
+
+   *  Added a YANG semantic version (0.1.0) to the ietf-power-and-energy
+      module, per [I-D.ietf-netmod-yang-semver].
 
 Authors' Addresses
 
