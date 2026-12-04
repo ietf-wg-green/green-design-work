@@ -5,12 +5,12 @@
 GREEN                                                          B. Claise
 Internet-Draft                                   Everything OPS & Arrcus
 Intended status: Standards Track                                 G. Chen
-Expires: 6 June 2027                                              Huawei
+Expires: 7 June 2027                                              Huawei
                                                               M. Palmero
                                                               Individual
                                                              J. Lindblad
                                                              All For Eco
-                                                         3 December 2026
+                                                         4 December 2026
 
 
                       Power and Energy YANG Module
@@ -37,7 +37,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 6 June 2027.
+   This Internet-Draft will expire on 7 June 2027.
 
 Copyright Notice
 
@@ -245,9 +245,10 @@ Table of Contents
    attributes in /energy-objects.  The enforced limit can also result
    from a cap set outside this module, for example by firmware; it is
    then reported in the operational state even if no cap is requested,
-   and it can be lower than the requested limit.  Discovering the range
-   of limits that an Energy Object supports is out of scope of this
-   document.
+   and it can be lower than the requested limit.  The range of limits
+   that a Component accepts can be discovered before a limit is
+   requested, with "A YANG Data Model for Power State Capability
+   Discovery" [I-D.claise-green-capability-discovery].
 
    The existence of a Power Cap and its effect are reported separately.
    The power-cap container in /energy-objects is present only while a
@@ -1887,7 +1888,7 @@ Table of Contents
    to [RFC7942] before publication.
 
    Arrcus implemented the Power-related YANG leaves of draft-ietf-green-
-   power-and-energy-yang-05 in its ArcOS software, exported with YANG-
+   power-and-energy-yang-06 in its ArcOS software, exported with YANG-
    Push over UDP-based Transport for Configured Subscriptions
    [I-D.ietf-netconf-udp-notif].
 
@@ -2296,6 +2297,14 @@ Table of Contents
 
 12.2.  Informative References
 
+   [I-D.claise-green-capability-discovery]
+              Claise, B., Warnke, N., Rahman, R., Chen, G., and G.
+              Woodward, "A YANG Data Model for Power State Capability
+              Discovery", Work in Progress, Internet-Draft, draft-
+              claise-green-capability-discovery-05, 26 November 2026,
+              <https://datatracker.ietf.org/doc/html/draft-claise-green-
+              capability-discovery-05>.
+
    [I-D.ietf-green-framework]
               Claise, B., Contreras, L. M., Lindblad, J., Palmero, M.
               P., Stephan, E., and Q. Wu, "Framework for Energy
@@ -2555,6 +2564,9 @@ B.4.  Changes from 06 to 07
 
    *  Added a YANG semantic version (0.1.0) to the ietf-power-and-energy
       module, per [I-D.ietf-netmod-yang-semver].
+
+   *  Power and Energy Data Model: pointer to the Power State Capability
+      Discovery draft for the range of Power Cap limits.
 
    *  Moved the identities, the power-factor type, and the groupings to
       a new module, ietf-power-and-energy-types, for reuse without the
