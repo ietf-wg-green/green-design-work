@@ -239,8 +239,10 @@ Table of Contents
    container in /energy-control.  The device enforces the requested
    limit, or the closest value that the Energy Object supports, and
    reports the limit in effect in the power-cap container of the Power
-   attributes in /energy-objects.  Discovering the range of limits that
-   an Energy Object supports is out of scope of this document.
+   attributes in /energy-objects.  The range of limits that a Component
+   accepts can be discovered before a limit is requested, with "A YANG
+   Data Model for Power State Capability Discovery"
+   [I-D.claise-green-capability-discovery].
 
    The existence of a Power Cap and its effect are reported separately.
    The power-cap container in /energy-objects is present only while a
@@ -2103,6 +2105,14 @@ Table of Contents
 
 12.2.  Informative References
 
+   [I-D.claise-green-capability-discovery]
+              Claise, B., Warnke, N., Rahman, R., Chen, G., and G.
+              Woodward, "A YANG Data Model for Power State Capability
+              Discovery", Work in Progress, Internet-Draft, draft-
+              claise-green-capability-discovery-05, 26 November 2026,
+              <https://datatracker.ietf.org/doc/html/draft-claise-green-
+              capability-discovery-05>.
+
    [I-D.ietf-green-framework]
               Claise, B., Contreras, L. M., Lindblad, J., Palmero, M.
               P., Stephan, E., and Q. Wu, "Framework for Energy
@@ -2361,6 +2371,9 @@ B.4.  Changes from 06 to 07
 
    *  Added a YANG semantic version (0.1.0) to the ietf-power-and-energy
       module, per [I-D.ietf-netmod-yang-semver].
+
+   *  Power and Energy Data Model: pointer to the Power State Capability
+      Discovery draft for the range of Power Cap limits.
 
 Authors' Addresses
 

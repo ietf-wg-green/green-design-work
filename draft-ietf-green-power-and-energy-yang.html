@@ -1426,9 +1426,10 @@ in a cluster. The requested limit is
 configured in the power-cap container in /energy-control. The device
 enforces the requested limit, or the closest value that the Energy
 Object supports, and reports the limit in effect in the power-cap
-container of the Power attributes in /energy-objects. Discovering the
-range of limits that an Energy Object supports is out of scope of this
-document.<a href="#section-3-5" class="pilcrow">¶</a></p>
+container of the Power attributes in /energy-objects. The range of
+limits that a Component accepts can be discovered before a limit is
+requested, with "A YANG Data Model for Power State Capability
+Discovery" <span>[<a href="#I-D.claise-green-capability-discovery" class="cite xref">I-D.claise-green-capability-discovery</a>]</span>.<a href="#section-3-5" class="pilcrow">¶</a></p>
 <p id="section-3-6">The existence of a Power Cap and its effect are reported separately. The
 power-cap container in /energy-objects is present only while a cap is
 enforced, and the Energy Object then does not draw more Power than the
@@ -3508,6 +3509,10 @@ document.<a href="#section-11-1" class="pilcrow">¶</a></p>
 <a href="#section-12.2" class="section-number selfRef">12.2. </a><a href="#name-informative-references" class="section-name selfRef">Informative References</a>
         </h3>
 <dl class="references">
+<dt id="I-D.claise-green-capability-discovery">[I-D.claise-green-capability-discovery]</dt>
+        <dd>
+<span class="refAuthor">Claise, B.</span>, <span class="refAuthor">Warnke, N.</span>, <span class="refAuthor">Rahman, R.</span>, <span class="refAuthor">Chen, G.</span>, and <span class="refAuthor">G. Woodward</span>, <span class="refTitle">"A YANG Data Model for Power State Capability Discovery"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-claise-green-capability-discovery-05</span>, <time datetime="2026-11-26" class="refDate">26 November 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-claise-green-capability-discovery-05">https://datatracker.ietf.org/doc/html/draft-claise-green-capability-discovery-05</a>&gt;</span>. </dd>
+<dd class="break"></dd>
 <dt id="I-D.ietf-green-framework">[I-D.ietf-green-framework]</dt>
         <dd>
 <span class="refAuthor">Claise, B.</span>, <span class="refAuthor">Contreras, L. M.</span>, <span class="refAuthor">Lindblad, J.</span>, <span class="refAuthor">Palmero, M. P.</span>, <span class="refAuthor">Stephan, E.</span>, and <span class="refAuthor">Q. Wu</span>, <span class="refTitle">"Framework for Energy Efficiency Management"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-ietf-green-framework-03</span>, <time datetime="2026-11-02" class="refDate">2 November 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-ietf-green-framework-03">https://datatracker.ietf.org/doc/html/draft-ietf-green-framework-03</a>&gt;</span>. </dd>
@@ -3815,6 +3820,10 @@ leaves; module revision updated.<a href="#appendix-B.4-1.1.1" class="pilcrow">¶
           <li class="normal" id="appendix-B.4-1.2">
             <p id="appendix-B.4-1.2.1">Added a YANG semantic version (0.1.0) to the ietf-power-and-energy
 module, per <span>[<a href="#I-D.ietf-netmod-yang-semver" class="cite xref">I-D.ietf-netmod-yang-semver</a>]</span>.<a href="#appendix-B.4-1.2.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="appendix-B.4-1.3">
+            <p id="appendix-B.4-1.3.1">Power and Energy Data Model: pointer to the Power State Capability
+Discovery draft for the range of Power Cap limits.<a href="#appendix-B.4-1.3.1" class="pilcrow">¶</a></p>
 </li>
         </ul>
 </section>
