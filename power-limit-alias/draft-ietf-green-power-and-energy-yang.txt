@@ -61,7 +61,10 @@ Table of Contents
    3.  Power and Energy Data Model
    4.  Relationship to the Hardware YANG Data Model
    5.  Relationship to the EMAN Work
-   6.  Power and Energy YANG Module
+   6.  Power and Energy YANG Modules
+     6.1.  The ietf-power-and-energy-types YANG Module
+     6.2.  The ietf-power-and-energy YANG Module
+     6.3.  The iana-power-and-energy YANG Module
    7.  Operational Considerations
      7.1.  Hardware Component Identification
      7.2.  Measurement Accuracy and Data Source Classification
@@ -317,6 +320,14 @@ Table of Contents
    it, but this module does not provide a mechanism to configure such
    relationships on the device itself.
 
+   A separate YANG module, ietf-power-and-energy-types, defines the
+   identities for the accuracy of the Power and Energy data sources, the
+   Power States, and the relationships between Energy Objects; the
+   power-factor type; and the groupings for the Power values, the Energy
+   values, the certifications, and the relationships of an Energy
+   Object.  Other modules, for example a controller-side module, can
+   then reuse them without depending on the device data model.
+
    module: ietf-power-and-energy
      +--ro energy-objects
      |  +--ro energy-object* [id]
@@ -432,30 +443,42 @@ Table of Contents
    received and the Power provided, as unsigned values, in the same way
    as the Energy counters.
 
-6.  Power and Energy YANG Module
+6.  Power and Energy YANG Modules
 
    Note to the RFC Editor: Please replace all occurrences of "XXXX" in
    this document with the RFC number assigned to this document, and the
-   revision date of both YANG modules with the date of publication of
+   revision date of the YANG modules with the date of publication of
    this document.  Please remove this note before publication.
 
-   This YANG Module is used to monitor and control Power and Energy
-   usage of network devices and the Components on these devices.  It
-   imports the ietf-yang-semver module of [I-D.ietf-netmod-yang-semver],
-   to carry the version of each module revision.
+   The ietf-power-and-energy-types and ietf-power-and-energy YANG
+   modules import the ietf-yang-semver module of
+   [I-D.ietf-netmod-yang-semver], to carry the version of each module
+   revision.
 
-   <CODE BEGINS> file "ietf-power-and-energy@2026-12-03.yang"
-   module ietf-power-and-energy {
+6.1.  The ietf-power-and-energy-types YANG Module
+
+   The ietf-power-and-energy-types YANG module defines the identities
+   for the accuracy of the Power and Energy data sources, the Power
+   States, and the relationships between Energy Objects; the power-
+   factor type; and the groupings for the Power values, the Energy
+   values, the certifications, and the relationships of an Energy
+   Object.  They are used by the ietf-power-and-energy YANG module and
+   intended for reuse by other modules.
+
+   The identities used as values by the ietf-power-and-energy YANG
+   module are defined in the ietf-power-and-energy-types YANG module.  A
+   server that implements ietf-power-and-energy therefore also
+   implements ietf-power-and-energy-types, since the valid values of an
+   identityref are restricted to the identities defined in the modules
+   that the server implements (Section 9.10.2 of [RFC7950]).
+
+   <CODE BEGINS> file "ietf-power-and-energy-types@2026-12-03.yang"
+   module ietf-power-and-energy-types {
      yang-version 1.1;
 
-     namespace "urn:ietf:params:xml:ns:yang:ietf-power-and-energy";
-     prefix eo;
-
-     import ietf-hardware {
-       prefix hw;
-       reference
-         "RFC 8348: A YANG Data Model for Hardware Management";
-     }
+     namespace
+       "urn:ietf:params:xml:ns:yang:ietf-power-and-energy-types";
+     prefix pe-types;
 
      import ietf-yang-types {
        prefix yang;
@@ -470,7 +493,7 @@ Table of Contents
      }
 
      import iana-power-and-energy {
-       prefix ianaeo;
+       prefix iana-pe;
        reference
          "RFC XXXX: Power and Energy YANG Module";
      }
@@ -494,9 +517,23 @@ Table of Contents
 
 
      description
-       "This YANG module defines a data model for Power and Energy
-        monitoring and control of devices within or connected to
-        communication networks.
+       "This YANG module defines the identities, types, and
+        groupings for Power and Energy monitoring and control of
+        devices within or connected to communication networks:
+
+        - identities for the accuracy of the Power and Energy data
+          sources (data-source-accuracy), the Power States
+          (power-state), and the relationships between Energy
+          Objects (energy-relationship-type);
+        - the power-factor type;
+        - groupings for the Power values, the Energy values, the
+          certifications, and the relationships of an Energy
+          Object.
+
+        It defines no data nodes. The groupings are intended to be
+        reused by other modules, for example ietf-power-and-energy
+        on devices or a controller-side module collecting Power and
+        Energy data from devices.
 
         The capitalized terms used in this module (for example,
         Power, Energy, Energy Object, Component, Power State,
@@ -965,20 +1002,18 @@ Table of Contents
            type identityref {
              base data-source-accuracy;
            }
-           default accuracy-like-parent;
            description
              "The accuracy of the Power data source. Indicates
               whether the data source is a direct measurement, an
               estimate, or unavailable and also the accuracy level of
-              the data source. By default, the accuracy is inherited
-              from the parent Energy Object (see accuracy-like-parent),
-              facilitating hierarchical accuracy definitions without
-              the need to specify accuracy at every level. An Energy
-              Object without a parent Energy Object, such as the one
-              at the top of the containment tree, SHOULD report this
-              leaf explicitly. A module that reuses this grouping
-              outside a device can refine the default, for example to
-              accuracy-unknown. It applies to both the received and the
+              the data source. This grouping defines no default value;
+              the module that uses it can set one with a 'refine'
+              statement, for example accuracy-like-parent on a device,
+              or accuracy-unknown in a controller-side module. When the
+              default is accuracy-like-parent, an Energy Object without
+              a parent Energy Object, such as the one at the top of the
+              containment tree, SHOULD report this leaf explicitly. It
+              applies to both the received and the
               provided Power; when their accuracy differs, it reports
               the accuracy of the less accurate of the two. This
               metadata is crucial for network management applications
@@ -1106,20 +1141,18 @@ Table of Contents
            type identityref {
              base data-source-accuracy;
            }
-           default accuracy-like-parent;
            description
              "The accuracy of the Energy data source. Indicates
               whether the data source is a direct measurement, an
               estimate, or unavailable and also the accuracy level of
-              the data source. By default, the accuracy is inherited
-              from the parent Energy Object (see accuracy-like-parent),
-              facilitating hierarchical accuracy definitions without
-              the need to specify accuracy at every level. An Energy
-              Object without a parent Energy Object, such as the one
-              at the top of the containment tree, SHOULD report this
-              leaf explicitly. A module that reuses this grouping
-              outside a device can refine the default, for example to
-              accuracy-unknown. It applies to both the received and the
+              the data source. This grouping defines no default value;
+              the module that uses it can set one with a 'refine'
+              statement, for example accuracy-like-parent on a device,
+              or accuracy-unknown in a controller-side module. When the
+              default is accuracy-like-parent, an Energy Object without
+              a parent Energy Object, such as the one at the top of the
+              containment tree, SHOULD report this leaf explicitly. It
+              applies to both the received and the
               provided Energy; when their accuracy differs, it reports
               the accuracy of the less accurate of the two. This
               metadata is crucial for network management applications
@@ -1146,7 +1179,7 @@ Table of Contents
           of the Power and Energy values.";
        leaf-list certifications {
          type identityref {
-           base ianaeo:certification-type;
+           base iana-pe:certification-type;
          }
          description
            "List of certifications applicable to this Energy Object.
@@ -1208,6 +1241,100 @@ Table of Contents
          }
        }
      }
+   }
+   <CODE ENDS>
+
+6.2.  The ietf-power-and-energy YANG Module
+
+   The ietf-power-and-energy YANG module is used to monitor and control
+   Power and Energy usage of network devices and the Components on these
+   devices.
+
+   <CODE BEGINS> file "ietf-power-and-energy@2026-12-03.yang"
+   module ietf-power-and-energy {
+     yang-version 1.1;
+
+     namespace "urn:ietf:params:xml:ns:yang:ietf-power-and-energy";
+     prefix pe;
+
+     import ietf-hardware {
+       prefix hw;
+       reference
+         "RFC 8348: A YANG Data Model for Hardware Management";
+     }
+
+     import ietf-yang-semver {
+       prefix ysv;
+       reference
+         "I-D.ietf-netmod-yang-semver: YANG Semantic Versioning";
+     }
+
+     import ietf-power-and-energy-types {
+       prefix pe-types;
+       reference
+         "RFC XXXX: Power and Energy YANG Module";
+     }
+
+     organization
+       "IETF GREEN Working Group";
+
+     contact
+       "WG Web:  <https://datatracker.ietf.org/wg/green/>
+        WG List: <mailto:green@ietf.org>
+
+        Author:  Benoit Claise
+                 <mailto:benoit@everything-ops.net>
+        Author:  Gen Chen
+                 <mailto:chengen@huawei.com>
+        Author:  Marisol Palmero
+                 <mailto:marisol.ietf@gmail.com>
+        Author:  Jan Lindblad
+                 <mailto:jan.lindblad@for.eco>";
+
+
+
+     description
+       "This YANG module defines a data model for Power and Energy
+        monitoring and control of devices within or connected to
+        communication networks. The identities, types, and groupings
+        that it uses are defined in the ietf-power-and-energy-types YANG
+        module.
+
+        The capitalized terms used in this module (for example,
+        Power, Energy, Energy Object, Component, Power State,
+        Nameplate Power, and Power Inlet) are defined in
+        I-D.ietf-green-terminology, except Power Cap, which is
+        defined in RFC XXXX.
+
+        The key words 'MUST', 'MUST NOT', 'REQUIRED', 'SHALL', 'SHALL
+        NOT', 'SHOULD', 'SHOULD NOT', 'RECOMMENDED', 'NOT RECOMMENDED',
+        'MAY', and 'OPTIONAL' in this document are to be interpreted as
+        described in BCP 14 (RFC 2119) (RFC 8174) when, and only when,
+        they appear in all capitals, as shown here.
+
+        Copyright (c) 2026 IETF Trust and the persons identified as
+        authors of the code.  All rights reserved.
+
+        Redistribution and use in source and binary forms, with or
+        without modification, is permitted pursuant to, and subject to
+        the license terms contained in, the Revised BSD License set
+        forth in Section 4.c of the IETF Trust's Legal Provisions
+        Relating to IETF Documents
+        (https://trustee.ietf.org/license-info).
+
+        This version of this YANG module is part of RFC XXXX
+        (https://www.rfc-editor.org/info/rfcXXXX); see the RFC itself
+        for full legal notices.";
+
+     // RFC Ed.: update the ysv:version to "1.0.0" at publication
+     // and remove this note.
+     revision 2026-12-03 {
+       ysv:version "0.1.0";
+       description
+         "Initial revision";
+       reference
+         "RFC XXXX: Power and Energy YANG Module";
+     }
 
      container energy-objects {
        config false;
@@ -1243,16 +1370,24 @@ Table of Contents
              "RFC 8348: A YANG Data Model for Hardware Management";
          }
 
-         uses power-values;
-         uses energy-values;
-         uses certifications;
+         uses pe-types:power-values {
+           refine "power/data-source-accuracy" {
+             default "pe-types:accuracy-like-parent";
+           }
+         }
+         uses pe-types:energy-values {
+           refine "energy/data-source-accuracy" {
+             default "pe-types:accuracy-like-parent";
+           }
+         }
+         uses pe-types:certifications;
 
          container power-state {
            description
              "Container for Power State monitoring.";
            leaf oper {
              type identityref {
-               base power-state;
+               base pe-types:power-state;
              }
              description
                "The current operational Power State of this Component,
@@ -1261,7 +1396,7 @@ Table of Contents
            }
          }
 
-         uses relationships;
+         uses pe-types:relationships;
        }
      }
 
@@ -1297,7 +1432,7 @@ Table of Contents
 
              leaf admin {
                type identityref {
-                 base power-state;
+                 base pe-types:power-state;
                }
                description
                  "The administratively requested Power State for this
@@ -1347,14 +1482,16 @@ Table of Contents
    }
    <CODE ENDS>
 
+6.3.  The iana-power-and-energy YANG Module
+
    The IANA-maintained identities for certification types are defined in
    the following module.
 
-   <CODE BEGINS> file "iana-power-and-energy@2026-11-01.yang"
+   <CODE BEGINS> file "iana-power-and-energy@2026-12-03.yang"
    module iana-power-and-energy {
      yang-version 1.1;
      namespace "urn:ietf:params:xml:ns:yang:iana-power-and-energy";
-     prefix ianaeo;
+     prefix iana-pe;
 
      organization "IANA";
      contact
@@ -1400,7 +1537,7 @@ Table of Contents
      reference
        "https://www.iana.org/assignments/yang-parameters";
 
-     revision 2026-11-01 {
+     revision 2026-12-03 {
        description
          "Initial revision.";
        reference
@@ -1537,13 +1674,16 @@ Table of Contents
    root, the first Component that has an Energy Object provides the
    parent Energy Object.  The Energy Object at the top of the
    containment tree has no parent, so its accuracy should be reported
-   explicitly.  A module that reuses the power-values or energy-values
-   groupings outside a device, such as a controller-side module, can
-   refine the default of data-source-accuracy, for example to accuracy-
-   unknown.  From an implementation point of view, to facilitate data
-   collection and aggregation at runtime and to avoid post-aggregation
-   data confidence interval issues, operators and implementers should
-   use the accuracy-like-parent identity as much as possible.
+   explicitly.  The power-values and energy-values groupings of the
+   ietf-power-and-energy-types YANG module define no default for data-
+   source-accuracy: the ietf-power-and-energy module sets accuracy-like-
+   parent with a 'refine' statement, and a module that reuses these
+   groupings outside a device, such as a controller-side module, can set
+   another default, for example accuracy-unknown.  From an
+   implementation point of view, to facilitate data collection and
+   aggregation at runtime and to avoid post-aggregation data confidence
+   interval issues, operators and implementers should use the accuracy-
+   like-parent identity as much as possible.
 
    YANG Push support eliminates device-side bucket storage by streaming
    Energy telemetry directly to controller-side via subscriptions.
@@ -1813,6 +1953,19 @@ Table of Contents
       power infrastructure whose disruption has a broad impact) or in
       correlating Energy Objects across administrative domains.
 
+   The ietf-power-and-energy-types YANG module defines a set of
+   identities, types, and groupings.  These nodes are intended to be
+   reused by other YANG modules.  The module by itself does not expose
+   any data nodes that are writable, data nodes that contain read-only
+   state, or RPCs.  As such, there are no additional security issues
+   related to the YANG module that need to be considered.
+
+   Modules that use the groupings that are defined in this document
+   should identify the corresponding security considerations.  For
+   example, reusing the power-values and energy-values groupings exposes
+   the Power and Energy telemetry described above, and reusing the
+   relationships grouping exposes the power topology.
+
    This document does not define any RPC operations or YANG
    notifications.
 
@@ -1851,6 +2004,19 @@ Table of Contents
 
             Table 3: IETF URI Registry: iana-power-and-energy
 
+   +==========+=======================================================+
+   |Field     |Value                                                  |
+   +==========+=======================================================+
+   |URI       |urn:ietf:params:xml:ns:yang:ietf-power-and-energy-types|
+   +----------+-------------------------------------------------------+
+   |Registrant|The IESG                                               |
+   |Contact   |                                                       |
+   +----------+-------------------------------------------------------+
+   |XML       |N/A; the requested URI is an XML namespace.            |
+   +----------+-------------------------------------------------------+
+
+         Table 4: IETF URI Registry: ietf-power-and-energy-types
+
    IANA is also requested to register the following YANG modules in the
    "YANG Module Names" registry [RFC6020] [RFC9890] within the "YANG
    Parameters" registry group.
@@ -1865,12 +2031,12 @@ Table of Contents
     +------------+---------------------------------------------------+
     | Namespace  | urn:ietf:params:xml:ns:yang:ietf-power-and-energy |
     +------------+---------------------------------------------------+
-    | Prefix     | eo                                                |
+    | Prefix     | pe                                                |
     +------------+---------------------------------------------------+
     | Reference  | RFC XXXX                                          |
     +------------+---------------------------------------------------+
 
-      Table 4: IETF YANG Module Name Registry: ietf-power-and-energy
+      Table 5: IETF YANG Module Name Registry: ietf-power-and-energy
 
     +============+===================================================+
     | Field      | Value                                             |
@@ -1882,12 +2048,29 @@ Table of Contents
     +------------+---------------------------------------------------+
     | Namespace  | urn:ietf:params:xml:ns:yang:iana-power-and-energy |
     +------------+---------------------------------------------------+
-    | Prefix     | ianaeo                                            |
+    | Prefix     | iana-pe                                           |
     +------------+---------------------------------------------------+
     | Reference  | RFC XXXX                                          |
     +------------+---------------------------------------------------+
 
-      Table 5: IETF YANG Module Name Registry: iana-power-and-energy
+      Table 6: IETF YANG Module Name Registry: iana-power-and-energy
+
+   +==========+=======================================================+
+   |Field     |Value                                                  |
+   +==========+=======================================================+
+   |Name      |ietf-power-and-energy-types                            |
+   +----------+-------------------------------------------------------+
+   |Maintained|N                                                      |
+   |by IANA?  |                                                       |
+   +----------+-------------------------------------------------------+
+   |Namespace |urn:ietf:params:xml:ns:yang:ietf-power-and-energy-types|
+   +----------+-------------------------------------------------------+
+   |Prefix    |pe-types                                               |
+   +----------+-------------------------------------------------------+
+   |Reference |RFC XXXX                                               |
+   +----------+-------------------------------------------------------+
+
+   Table 7: IETF YANG Module Name Registry: ietf-power-and-energy-types
 
 10.2.  Accelerator Hardware Class
 
@@ -1941,7 +2124,7 @@ Table of Contents
     | Available Values       | Unqualified identity names as strings |
     +------------------------+---------------------------------------+
 
-       Table 6: IETF Power and Energy Certification Types Registry
+       Table 8: IETF Power and Energy Certification Types Registry
 
    +=================+====================================+===========+
    | Identity Name   | Description                        | Reference |
@@ -1963,7 +2146,7 @@ Table of Contents
    |                 | energy efficiency                  |           |
    +-----------------+------------------------------------+-----------+
 
-                       Table 7: Initial Registries
+                       Table 9: Initial Registries
 
    New entries to "Power and Energy Certification Types" registry
    require Expert Review [RFC8126].  The Designated Expert(s) should
@@ -2207,7 +2390,8 @@ Appendix A.  Example: Modeling a 750 W Power Supply
              "instantaneous-power-received": "400000",
              "instantaneous-power-provided": "376000",
              "nameplate-power": "750000",
-             "data-source-accuracy": "accuracy-measured-gold",
+             "data-source-accuracy":
+               "ietf-power-and-energy-types:accuracy-measured-gold",
              "power-factor": 98
            },
            "energy": {
@@ -2217,10 +2401,10 @@ Appendix A.  Example: Modeling a 750 W Power Supply
            },
            "certifications": [ "iana-power-and-energy:c80-plus" ],
            "relationship": [
-             { "type": "powered-by",
+             { "type": "ietf-power-and-energy-types:powered-by",
                "peer": [ { "id": "pdu-a-outlet-7",
                            "details": "PDU A, outlet 7" } ] },
-             { "type": "powering",
+             { "type": "ietf-power-and-energy-types:powering",
                "peer": [ { "id": "chassis" } ] }
            ]
          },
@@ -2235,7 +2419,7 @@ Appendix A.  Example: Modeling a 750 W Power Supply
              "discontinuity-time": "2026-10-01T00:00:00Z"
            },
            "relationship": [
-             { "type": "powered-by",
+             { "type": "ietf-power-and-energy-types:powered-by",
                "peer": [ { "id": "psu-1" } ] }
            ]
          }
@@ -2379,6 +2563,18 @@ B.4.  Changes from 06 to 07
 
    *  Power and Energy Data Model: pointer to the Power State Capability
       Discovery draft for the range of Power Cap limits.
+
+   *  Moved the identities, the power-factor type, and the groupings to
+      a new module, ietf-power-and-energy-types, for reuse without the
+      device data model; ietf-power-and-energy keeps the data nodes.
+
+   *  data-source-accuracy: no default in the groupings; the ietf-power-
+      and-energy module sets accuracy-like-parent with a 'refine'
+      statement.
+
+   *  Module prefixes pe, pe-types, and iana-pe, following the module
+      names, instead of eo and ianaeo; iana-power-and-energy revision
+      updated.
 
    *  Terminology: Power Cap is also known as a power limit, and can
       also be set by the device itself, for example by its firmware.
