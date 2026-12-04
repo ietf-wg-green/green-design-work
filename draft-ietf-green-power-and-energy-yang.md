@@ -176,11 +176,15 @@ specification.
 This document defines the following term, which is also capitalized:
 
 Power Cap:
-: An upper limit on the Power that an Energy Object receives, set by
-  an administrator or a controller and enforced by the device, for
-  example by reducing the clock frequency of a Component. Unlike the
-  Nameplate Power, which is a fixed design value, a Power Cap can
-  change during operation.
+: An upper limit on the Power that an Energy Object receives,
+  enforced locally by the device, for example by reducing the clock
+  frequency of a Component; also known as a power limit. It is set by
+  an administrator or a controller, or by the device itself, for
+  example by its firmware. A controller that manages a power budget
+  shared by several Energy Objects, on one or several devices, does so
+  by setting their individual Power Caps; the budget itself is not
+  modeled in this document. Unlike the Nameplate Power, which is a
+  fixed design value, a Power Cap can change during operation.
 
 This document uses the terms Power and Energy in accordance with
 {{!I-D.ietf-green-terminology}}. Power refers to the instantaneous
@@ -1170,3 +1174,5 @@ publication.
 - Module prefixes pe, pe-types, and iana-pe, following the module
   names, instead of eo and ianaeo; iana-power-and-energy revision
   updated.
+- Terminology: Power Cap is also known as a power limit, and can also
+  be set by the device itself, for example by its firmware.
