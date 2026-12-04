@@ -1441,9 +1441,12 @@ in a cluster. The requested limit is
 configured in the power-cap container in /energy-control. The device
 enforces the requested limit, or the closest value that the Energy
 Object supports, and reports the limit in effect in the power-cap
-container of the Power attributes in /energy-objects. The range of
-limits that a Component accepts can be discovered before a limit is
-requested, with "A YANG Data Model for Power State Capability
+container of the Power attributes in /energy-objects. The enforced
+limit can also result from a cap set outside this module, for example
+by firmware; it is then reported in the operational state even if no
+cap is requested, and it can be lower than the requested limit. The
+range of limits that a Component accepts can be discovered before a
+limit is requested, with "A YANG Data Model for Power State Capability
 Discovery" <span>[<a href="#I-D.claise-green-capability-discovery" class="cite xref">I-D.claise-green-capability-discovery</a>]</span>.<a href="#section-3-5" class="pilcrow">¶</a></p>
 <p id="section-3-6">The existence of a Power Cap and its effect are reported separately. The
 power-cap container in /energy-objects is present only while a cap is
@@ -2249,9 +2252,13 @@ module ietf-power-and-energy-types {
              receives, currently enforced: the Energy Object does
              not draw more Power than this limit, whether or not the
              cap is constraining it at this time (see 'limiting').
-             It differs from the requested limit when the requested
-             limit is outside the range that the Energy Object
-             supports.";
+             A cap set by other means than the requested limit, for
+             example by firmware or by another management tool, is
+             reported even if no cap is requested. When several caps
+             apply, this leaf reports the lowest of them, that is,
+             the limit in effect. A requested limit outside the
+             range that the Energy Object supports is enforced as
+             the closest supported value.";
         }
         leaf limiting {
           type boolean;
@@ -2668,9 +2675,11 @@ module ietf-power-and-energy {
                enforces it by adjusting the operation of the Energy
                Object, for example by lowering its clock frequency.
                Absence of a configured value means that no cap is
-               requested. If the requested limit is outside the
-               range that the Energy Object supports, the device
-               enforces the closest supported value, which is
+               requested through this module; a cap set outside this
+               module, for example by firmware, can still be
+               enforced. If the requested limit is outside the range
+               that the Energy Object supports, the device enforces
+               the closest supported value. The limit in effect is
                reported in the power-cap container in
                /energy-objects.";
           }
@@ -4097,8 +4106,13 @@ updated.<a href="#appendix-B.4-1.6.1" class="pilcrow">¶</a></p>
 be set by the device itself, for example by its firmware.<a href="#appendix-B.4-1.7.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="appendix-B.4-1.8">
-            <p id="appendix-B.4-1.8.1">Security Considerations: timing of Power State requests
-(overlapping transitions, excessive switching).<a href="#appendix-B.4-1.8.1" class="pilcrow">¶</a></p>
+            <p id="appendix-B.4-1.8.1">Power Cap: a cap set outside this module, for example by firmware,
+is reported in /energy-objects; when several caps apply, the
+enforced limit is the lowest of them.<a href="#appendix-B.4-1.8.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="appendix-B.4-1.9">
+            <p id="appendix-B.4-1.9.1">Security Considerations: timing of Power State requests
+(overlapping transitions, excessive switching).<a href="#appendix-B.4-1.9.1" class="pilcrow">¶</a></p>
 </li>
         </ul>
 </section>
