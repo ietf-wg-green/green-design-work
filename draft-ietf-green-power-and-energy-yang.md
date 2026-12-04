@@ -1176,3 +1176,5 @@ publication.
   updated.
 - Terminology: Power Cap is also known as a power limit, and can also
   be set by the device itself, for example by its firmware.
+- Security Considerations: timing of Power State requests
+  (overlapping transitions, excessive switching).
