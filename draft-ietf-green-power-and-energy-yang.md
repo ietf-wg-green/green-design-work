@@ -721,6 +721,19 @@ draft-ietf-green-power-and-energy-yang-06 in its ArcOS software,
 exported with YANG-Push over UDP-based Transport for Configured
 Subscriptions {{?I-D.ietf-netconf-udp-notif}}.
 
+# Open Issues {#open-issues}
+
+This section is to be removed before publication.
+
+- This document defines the term Power Cap, also known as a power
+  limit, because {{!I-D.ietf-green-terminology}} does not define it. The
+  term is not specific to this YANG module: {{?I-D.ietf-green-framework}}
+  and {{?I-D.claise-green-capability-discovery}} already use it, with a
+  reference to this document. As suggested at IETF 127, the term
+  could instead be defined in {{!I-D.ietf-green-terminology}} and reused
+  here, like the other GREEN terms. Whether to move it is open. To be
+  discussed with the Working Group.
+
 # Security Considerations
 
 This section is modeled after the template described in Section 3.7.1
@@ -1156,3 +1169,4 @@ publication.
 - Module prefixes pe, pe-types, and iana-pe, following the module
   names, instead of eo and ianaeo; iana-power-and-energy revision
   updated.
+- Added an Open Issues section.
