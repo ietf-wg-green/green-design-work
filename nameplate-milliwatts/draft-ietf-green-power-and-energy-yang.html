@@ -24,17 +24,17 @@ networks.
 <!-- Generator version information:
   xml2rfc 3.35.0
     Python 3.14.10
-    ConfigArgParse 1.10.1
+    ConfigArgParse 1.10.2
     google-i18n-address 3.1.1
     intervaltree 3.2.1
     Jinja2 3.1.6
-    lxml 6.1.1
+    lxml 6.2.1
     natsort 8.4.0
-    platformdirs 4.14.7
+    platformdirs 4.14.9
     pycountry 24.6.1
-    PyYAML 6.0.3
-    requests 2.33.1
-    wcwidth 0.9.4
+    PyYAML 6.0.4
+    requests 2.34.2
+    wcwidth 0.9.6
 -->
 <link href="draft-ietf-green-power-and-energy-yang.xml" rel="alternate" type="application/rfc+xml">
 <link href="#copyright" rel="license">
@@ -1054,7 +1054,7 @@ svg {
 </tr></thead>
 <tfoot><tr>
 <td class="left">Claise, et al.</td>
-<td class="center">Expires 6 June 2027</td>
+<td class="center">Expires 7 June 2027</td>
 <td class="right">[Page]</td>
 </tr></tfoot>
 </table>
@@ -1067,12 +1067,12 @@ svg {
 <dd class="internet-draft">draft-ietf-green-power-and-energy-yang-latest</dd>
 <dt class="label-published">Published:</dt>
 <dd class="published">
-<time datetime="2026-12-03" class="published">3 December 2026</time>
+<time datetime="2026-12-04" class="published">4 December 2026</time>
     </dd>
 <dt class="label-intended-status">Intended Status:</dt>
 <dd class="intended-status">Standards Track</dd>
 <dt class="label-expires">Expires:</dt>
-<dd class="expires"><time datetime="2027-06-06">6 June 2027</time></dd>
+<dd class="expires"><time datetime="2027-06-07">7 June 2027</time></dd>
 <dt class="label-authors">Authors:</dt>
 <dd class="authors">
 <div class="author">
@@ -1120,7 +1120,7 @@ networks.<a href="#section-abstract-1" class="pilcrow">¶</a></p>
         time. It is inappropriate to use Internet-Drafts as reference
         material or to cite them other than as "work in progress."<a href="#section-boilerplate.1-3" class="pilcrow">¶</a></p>
 <p id="section-boilerplate.1-4">
-        This Internet-Draft will expire on 6 June 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
+        This Internet-Draft will expire on 7 June 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="copyright">
@@ -1170,7 +1170,18 @@ networks.<a href="#section-abstract-1" class="pilcrow">¶</a></p>
             <p id="section-toc.1-1.5.1"><a href="#section-5" class="auto internal xref">5</a>.  <a href="#name-relationship-to-the-eman-wo" class="internal xref">Relationship to the EMAN Work</a></p>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.6">
-            <p id="section-toc.1-1.6.1"><a href="#section-6" class="auto internal xref">6</a>.  <a href="#name-power-and-energy-yang-modul" class="internal xref">Power and Energy YANG Module</a></p>
+            <p id="section-toc.1-1.6.1"><a href="#section-6" class="auto internal xref">6</a>.  <a href="#name-power-and-energy-yang-modul" class="internal xref">Power and Energy YANG Modules</a></p>
+<ul class="compact toc ulBare ulEmpty">
+<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.6.2.1">
+                <p id="section-toc.1-1.6.2.1.1"><a href="#section-6.1" class="auto internal xref">6.1</a>.  <a href="#name-the-ietf-power-and-energy-t" class="internal xref">The ietf-power-and-energy-types YANG Module</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.6.2.2">
+                <p id="section-toc.1-1.6.2.2.1"><a href="#section-6.2" class="auto internal xref">6.2</a>.  <a href="#name-the-ietf-power-and-energy-y" class="internal xref">The ietf-power-and-energy YANG Module</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.6.2.3">
+                <p id="section-toc.1-1.6.2.3.1"><a href="#section-6.3" class="auto internal xref">6.3</a>.  <a href="#name-the-iana-power-and-energy-y" class="internal xref">The iana-power-and-energy YANG Module</a></p>
+</li>
+            </ul>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.7">
             <p id="section-toc.1-1.7.1"><a href="#section-7" class="auto internal xref">7</a>.  <a href="#name-operational-considerations" class="internal xref">Operational Considerations</a></p>
@@ -1489,7 +1500,14 @@ broader network topology, as discussed in
 inter-device relationship (e.g., using the peer's network-level UUID)
 when it has been made aware of it, but this module does not provide a
 mechanism to configure such relationships on the device itself.<a href="#section-3-13" class="pilcrow">¶</a></p>
-<div class="lang-yangtree sourcecode" id="section-3-14">
+<p id="section-3-14">A separate YANG module, ietf-power-and-energy-types, defines the
+identities for the accuracy of the Power and Energy data sources,
+the Power States, and the relationships between Energy Objects; the
+power-factor type; and the groupings for the Power values, the
+Energy values, the certifications, and the relationships of an
+Energy Object. Other modules, for example a controller-side module,
+can then reuse them without depending on the device data model.<a href="#section-3-14" class="pilcrow">¶</a></p>
+<div class="lang-yangtree sourcecode" id="section-3-15">
 <pre>
 module: ietf-power-and-energy
   +--ro energy-objects
@@ -1531,7 +1549,7 @@ module: ietf-power-and-energy
            |             /power-state/oper
            +--rw power-cap
               +--rw limit?   uint64
-</pre><a href="#section-3-14" class="pilcrow">¶</a>
+</pre><a href="#section-3-15" class="pilcrow">¶</a>
 </div>
 </section>
 </div>
@@ -1608,33 +1626,46 @@ the Power received and the Power provided, as unsigned values, in the
 same way as the Energy counters.<a href="#section-5-4" class="pilcrow">¶</a></p>
 </section>
 </div>
-<div id="power-and-energy-yang-module">
+<div id="power-and-energy-yang-modules">
 <section id="section-6">
       <h2 id="name-power-and-energy-yang-modul">
-<a href="#section-6" class="section-number selfRef">6. </a><a href="#name-power-and-energy-yang-modul" class="section-name selfRef">Power and Energy YANG Module</a>
+<a href="#section-6" class="section-number selfRef">6. </a><a href="#name-power-and-energy-yang-modul" class="section-name selfRef">Power and Energy YANG Modules</a>
       </h2>
 <p id="section-6-1">Note to the RFC Editor: Please replace all occurrences of "XXXX" in
 this document with the RFC number assigned to this document, and the
-revision date of both YANG modules with the date of publication of
+revision date of the YANG modules with the date of publication of
 this document. Please remove this note before publication.<a href="#section-6-1" class="pilcrow">¶</a></p>
-<p id="section-6-2">This YANG Module is used to monitor and control Power and Energy usage
-of network devices and the Components on these devices. It imports the
-ietf-yang-semver module of <span>[<a href="#I-D.ietf-netmod-yang-semver" class="cite xref">I-D.ietf-netmod-yang-semver</a>]</span>, to carry
-the version of each module revision.<a href="#section-6-2" class="pilcrow">¶</a></p>
-<div class="breakable lang-yang sourcecode" id="section-6-3">
-<pre>&lt;CODE BEGINS&gt; file "ietf-power-and-energy@2026-12-03.yang"
+<p id="section-6-2">The ietf-power-and-energy-types and ietf-power-and-energy YANG modules
+import the ietf-yang-semver module of
+<span>[<a href="#I-D.ietf-netmod-yang-semver" class="cite xref">I-D.ietf-netmod-yang-semver</a>]</span>, to carry the version of each module
+revision.<a href="#section-6-2" class="pilcrow">¶</a></p>
+<div id="types-module">
+<section id="section-6.1">
+        <h3 id="name-the-ietf-power-and-energy-t">
+<a href="#section-6.1" class="section-number selfRef">6.1. </a><a href="#name-the-ietf-power-and-energy-t" class="section-name selfRef">The ietf-power-and-energy-types YANG Module</a>
+        </h3>
+<p id="section-6.1-1">The ietf-power-and-energy-types YANG module defines the identities
+for the accuracy of the Power and Energy data sources, the Power
+States, and the relationships between Energy Objects; the
+power-factor type; and the groupings for the Power values, the
+Energy values, the certifications, and the relationships of an
+Energy Object. They are used by the ietf-power-and-energy YANG
+module and intended for reuse by other modules.<a href="#section-6.1-1" class="pilcrow">¶</a></p>
+<p id="section-6.1-2">The identities used as values by the ietf-power-and-energy YANG
+module are defined in the ietf-power-and-energy-types YANG module.
+A server that implements ietf-power-and-energy therefore also
+implements ietf-power-and-energy-types, since the valid values of an
+identityref are restricted to the identities defined in the modules
+that the server implements (Section 9.10.2 of <span>[<a href="#RFC7950" class="cite xref">RFC7950</a>]</span>).<a href="#section-6.1-2" class="pilcrow">¶</a></p>
+<div class="breakable lang-yang sourcecode" id="section-6.1-3">
+<pre>&lt;CODE BEGINS&gt; file "ietf-power-and-energy-types@2026-12-03.yang"
 
-module ietf-power-and-energy {
+module ietf-power-and-energy-types {
   yang-version 1.1;
 
-  namespace "urn:ietf:params:xml:ns:yang:ietf-power-and-energy";
-  prefix eo;
-
-  import ietf-hardware {
-    prefix hw;
-    reference
-      "RFC 8348: A YANG Data Model for Hardware Management";
-  }
+  namespace
+    "urn:ietf:params:xml:ns:yang:ietf-power-and-energy-types";
+  prefix pe-types;
 
   import ietf-yang-types {
     prefix yang;
@@ -1649,7 +1680,7 @@ module ietf-power-and-energy {
   }
 
   import iana-power-and-energy {
-    prefix ianaeo;
+    prefix iana-pe;
     reference
       "RFC XXXX: Power and Energy YANG Module";
   }
@@ -1673,9 +1704,23 @@ module ietf-power-and-energy {
 
 
   description
-    "This YANG module defines a data model for Power and Energy
-     monitoring and control of devices within or connected to
-     communication networks.
+    "This YANG module defines the identities, types, and
+     groupings for Power and Energy monitoring and control of
+     devices within or connected to communication networks:
+
+     - identities for the accuracy of the Power and Energy data
+       sources (data-source-accuracy), the Power States
+       (power-state), and the relationships between Energy
+       Objects (energy-relationship-type);
+     - the power-factor type;
+     - groupings for the Power values, the Energy values, the
+       certifications, and the relationships of an Energy
+       Object.
+
+     It defines no data nodes. The groupings are intended to be
+     reused by other modules, for example ietf-power-and-energy
+     on devices or a controller-side module collecting Power and
+     Energy data from devices.
 
      The capitalized terms used in this module (for example,
      Power, Energy, Energy Object, Component, Power State,
@@ -2144,20 +2189,18 @@ module ietf-power-and-energy {
         type identityref {
           base data-source-accuracy;
         }
-        default accuracy-like-parent;
         description
           "The accuracy of the Power data source. Indicates
            whether the data source is a direct measurement, an
            estimate, or unavailable and also the accuracy level of
-           the data source. By default, the accuracy is inherited
-           from the parent Energy Object (see accuracy-like-parent),
-           facilitating hierarchical accuracy definitions without
-           the need to specify accuracy at every level. An Energy
-           Object without a parent Energy Object, such as the one
-           at the top of the containment tree, SHOULD report this
-           leaf explicitly. A module that reuses this grouping
-           outside a device can refine the default, for example to
-           accuracy-unknown. It applies to both the received and the
+           the data source. This grouping defines no default value;
+           the module that uses it can set one with a 'refine'
+           statement, for example accuracy-like-parent on a device,
+           or accuracy-unknown in a controller-side module. When the
+           default is accuracy-like-parent, an Energy Object without
+           a parent Energy Object, such as the one at the top of the
+           containment tree, SHOULD report this leaf explicitly. It
+           applies to both the received and the
            provided Power; when their accuracy differs, it reports
            the accuracy of the less accurate of the two. This
            metadata is crucial for network management applications
@@ -2285,20 +2328,18 @@ module ietf-power-and-energy {
         type identityref {
           base data-source-accuracy;
         }
-        default accuracy-like-parent;
         description
           "The accuracy of the Energy data source. Indicates
            whether the data source is a direct measurement, an
            estimate, or unavailable and also the accuracy level of
-           the data source. By default, the accuracy is inherited
-           from the parent Energy Object (see accuracy-like-parent),
-           facilitating hierarchical accuracy definitions without
-           the need to specify accuracy at every level. An Energy
-           Object without a parent Energy Object, such as the one
-           at the top of the containment tree, SHOULD report this
-           leaf explicitly. A module that reuses this grouping
-           outside a device can refine the default, for example to
-           accuracy-unknown. It applies to both the received and the
+           the data source. This grouping defines no default value;
+           the module that uses it can set one with a 'refine'
+           statement, for example accuracy-like-parent on a device,
+           or accuracy-unknown in a controller-side module. When the
+           default is accuracy-like-parent, an Energy Object without
+           a parent Energy Object, such as the one at the top of the
+           containment tree, SHOULD report this leaf explicitly. It
+           applies to both the received and the
            provided Energy; when their accuracy differs, it reports
            the accuracy of the less accurate of the two. This
            metadata is crucial for network management applications
@@ -2325,7 +2366,7 @@ module ietf-power-and-energy {
        of the Power and Energy values.";
     leaf-list certifications {
       type identityref {
-        base ianaeo:certification-type;
+        base iana-pe:certification-type;
       }
       description
         "List of certifications applicable to this Energy Object.
@@ -2387,6 +2428,107 @@ module ietf-power-and-energy {
       }
     }
   }
+}
+
+&lt;CODE ENDS&gt;</pre><a href="#section-6.1-3" class="pilcrow">¶</a>
+</div>
+</section>
+</div>
+<div id="main-module">
+<section id="section-6.2">
+        <h3 id="name-the-ietf-power-and-energy-y">
+<a href="#section-6.2" class="section-number selfRef">6.2. </a><a href="#name-the-ietf-power-and-energy-y" class="section-name selfRef">The ietf-power-and-energy YANG Module</a>
+        </h3>
+<p id="section-6.2-1">The ietf-power-and-energy YANG module is used to monitor and control
+Power and Energy usage of network devices and the Components on these
+devices.<a href="#section-6.2-1" class="pilcrow">¶</a></p>
+<div class="breakable lang-yang sourcecode" id="section-6.2-2">
+<pre>&lt;CODE BEGINS&gt; file "ietf-power-and-energy@2026-12-03.yang"
+
+module ietf-power-and-energy {
+  yang-version 1.1;
+
+  namespace "urn:ietf:params:xml:ns:yang:ietf-power-and-energy";
+  prefix pe;
+
+  import ietf-hardware {
+    prefix hw;
+    reference
+      "RFC 8348: A YANG Data Model for Hardware Management";
+  }
+
+  import ietf-yang-semver {
+    prefix ysv;
+    reference
+      "I-D.ietf-netmod-yang-semver: YANG Semantic Versioning";
+  }
+
+  import ietf-power-and-energy-types {
+    prefix pe-types;
+    reference
+      "RFC XXXX: Power and Energy YANG Module";
+  }
+
+  organization
+    "IETF GREEN Working Group";
+
+  contact
+    "WG Web:  &lt;https://datatracker.ietf.org/wg/green/&gt;
+     WG List: &lt;mailto:green@ietf.org&gt;
+
+     Author:  Benoit Claise
+              &lt;mailto:benoit@everything-ops.net&gt;
+     Author:  Gen Chen
+              &lt;mailto:chengen@huawei.com&gt;
+     Author:  Marisol Palmero
+              &lt;mailto:marisol.ietf@gmail.com&gt;
+     Author:  Jan Lindblad
+              &lt;mailto:jan.lindblad@for.eco&gt;";
+
+
+
+  description
+    "This YANG module defines a data model for Power and Energy
+     monitoring and control of devices within or connected to
+     communication networks. The identities, types, and groupings
+     that it uses are defined in the ietf-power-and-energy-types YANG
+     module.
+
+     The capitalized terms used in this module (for example,
+     Power, Energy, Energy Object, Component, Power State,
+     Nameplate Power, and Power Inlet) are defined in
+     I-D.ietf-green-terminology, except Power Cap, which is
+     defined in RFC XXXX.
+
+     The key words 'MUST', 'MUST NOT', 'REQUIRED', 'SHALL', 'SHALL
+     NOT', 'SHOULD', 'SHOULD NOT', 'RECOMMENDED', 'NOT RECOMMENDED',
+     'MAY', and 'OPTIONAL' in this document are to be interpreted as
+     described in BCP 14 (RFC 2119) (RFC 8174) when, and only when,
+     they appear in all capitals, as shown here.
+
+     Copyright (c) 2026 IETF Trust and the persons identified as
+     authors of the code.  All rights reserved.
+
+     Redistribution and use in source and binary forms, with or
+     without modification, is permitted pursuant to, and subject to
+     the license terms contained in, the Revised BSD License set
+     forth in Section 4.c of the IETF Trust's Legal Provisions
+     Relating to IETF Documents
+     (https://trustee.ietf.org/license-info).
+
+     This version of this YANG module is part of RFC XXXX
+     (https://www.rfc-editor.org/info/rfcXXXX); see the RFC itself
+     for full legal notices.";
+
+  // RFC Ed.: update the ysv:version to "1.0.0" at publication
+  // and remove this note.
+  revision 2026-12-03 {
+    ysv:version "0.1.0";
+    description
+      "Initial revision";
+    reference
+      "RFC XXXX: Power and Energy YANG Module";
+  }
 
   container energy-objects {
     config false;
@@ -2422,16 +2564,24 @@ module ietf-power-and-energy {
           "RFC 8348: A YANG Data Model for Hardware Management";
       }
 
-      uses power-values;
-      uses energy-values;
-      uses certifications;
+      uses pe-types:power-values {
+        refine "power/data-source-accuracy" {
+          default "pe-types:accuracy-like-parent";
+        }
+      }
+      uses pe-types:energy-values {
+        refine "energy/data-source-accuracy" {
+          default "pe-types:accuracy-like-parent";
+        }
+      }
+      uses pe-types:certifications;
 
       container power-state {
         description
           "Container for Power State monitoring.";
         leaf oper {
           type identityref {
-            base power-state;
+            base pe-types:power-state;
           }
           description
             "The current operational Power State of this Component,
@@ -2440,7 +2590,7 @@ module ietf-power-and-energy {
         }
       }
 
-      uses relationships;
+      uses pe-types:relationships;
     }
   }
 
@@ -2476,7 +2626,7 @@ module ietf-power-and-energy {
 
           leaf admin {
             type identityref {
-              base power-state;
+              base pe-types:power-state;
             }
             description
               "The administratively requested Power State for this
@@ -2527,17 +2677,24 @@ module ietf-power-and-energy {
 
 
 
-&lt;CODE ENDS&gt;</pre><a href="#section-6-3" class="pilcrow">¶</a>
+&lt;CODE ENDS&gt;</pre><a href="#section-6.2-2" class="pilcrow">¶</a>
 </div>
-<p id="section-6-4">The IANA-maintained identities for certification types are defined in
-the following module.<a href="#section-6-4" class="pilcrow">¶</a></p>
-<div class="breakable lang-yang sourcecode" id="section-6-5">
-<pre>&lt;CODE BEGINS&gt; file "iana-power-and-energy@2026-11-01.yang"
+</section>
+</div>
+<div id="iana-module">
+<section id="section-6.3">
+        <h3 id="name-the-iana-power-and-energy-y">
+<a href="#section-6.3" class="section-number selfRef">6.3. </a><a href="#name-the-iana-power-and-energy-y" class="section-name selfRef">The iana-power-and-energy YANG Module</a>
+        </h3>
+<p id="section-6.3-1">The IANA-maintained identities for certification types are defined in
+the following module.<a href="#section-6.3-1" class="pilcrow">¶</a></p>
+<div class="breakable lang-yang sourcecode" id="section-6.3-2">
+<pre>&lt;CODE BEGINS&gt; file "iana-power-and-energy@2026-12-03.yang"
 
 module iana-power-and-energy {
   yang-version 1.1;
   namespace "urn:ietf:params:xml:ns:yang:iana-power-and-energy";
-  prefix ianaeo;
+  prefix iana-pe;
 
   organization "IANA";
   contact
@@ -2583,7 +2740,7 @@ module iana-power-and-energy {
   reference
     "https://www.iana.org/assignments/yang-parameters";
 
-  revision 2026-11-01 {
+  revision 2026-12-03 {
     description
       "Initial revision.";
     reference
@@ -2651,7 +2808,9 @@ module iana-power-and-energy {
 
 }
 
-&lt;CODE ENDS&gt;</pre><a href="#section-6-5" class="pilcrow">¶</a>
+&lt;CODE ENDS&gt;</pre><a href="#section-6.3-2" class="pilcrow">¶</a>
+</div>
+</section>
 </div>
 </section>
 </div>
@@ -2735,10 +2894,13 @@ parent leaf: starting from the Component of an Energy Object and
 following the parent leaf up the containment tree towards the root,
 the first Component that has an Energy Object provides the parent
 Energy Object. The Energy Object at the top of the containment tree
-has no parent, so its accuracy should be reported explicitly. A module
-that reuses the power-values or energy-values groupings outside a
-device, such as a controller-side module, can refine the default of
-data-source-accuracy, for example to accuracy-unknown. From an
+has no parent, so its accuracy should be reported explicitly. The
+power-values and energy-values groupings of the ietf-power-and-energy-types
+YANG module define no default for data-source-accuracy: the
+ietf-power-and-energy module sets accuracy-like-parent with a
+'refine' statement, and a module that reuses these groupings outside a
+device, such as a controller-side module, can set another default,
+for example accuracy-unknown. From an
 implementation point of view, to facilitate data collection and
 aggregation at runtime and to avoid post-aggregation data confidence
 interval issues, operators and implementers should use the
@@ -3072,8 +3234,19 @@ power infrastructure whose disruption has a broad impact) or in
 correlating Energy Objects across administrative domains.<a href="#section-9-7.2.1" class="pilcrow">¶</a></p>
 </li>
       </ul>
-<p id="section-9-8">This document does not define any RPC operations or YANG
-notifications.<a href="#section-9-8" class="pilcrow">¶</a></p>
+<p id="section-9-8">The ietf-power-and-energy-types YANG module defines a set of
+identities, types, and groupings. These nodes are intended to be
+reused by other YANG modules. The module by itself does not expose
+any data nodes that are writable, data nodes that contain read-only
+state, or RPCs. As such, there are no additional security issues
+related to the YANG module that need to be considered.<a href="#section-9-8" class="pilcrow">¶</a></p>
+<p id="section-9-9">Modules that use the groupings that are defined in this document
+should identify the corresponding security considerations. For
+example, reusing the power-values and energy-values groupings exposes
+the Power and Energy telemetry described above, and reusing the
+relationships grouping exposes the power topology.<a href="#section-9-9" class="pilcrow">¶</a></p>
+<p id="section-9-10">This document does not define any RPC operations or YANG
+notifications.<a href="#section-9-10" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="iana-considerations">
@@ -3141,12 +3314,38 @@ Registry" <span>[<a href="#RFC3688" class="cite xref">RFC3688</a>]</span>.<a hre
             </tr>
           </tbody>
         </table>
-<p id="section-10.1-4">IANA is also requested to register the following YANG modules in the
-"YANG Module Names" registry <span>[<a href="#RFC6020" class="cite xref">RFC6020</a>]</span> <span>[<a href="#RFC9890" class="cite xref">RFC9890</a>]</span> within the "YANG
-Parameters" registry group.<a href="#section-10.1-4" class="pilcrow">¶</a></p>
-<span id="name-ietf-yang-module-name-regis"></span><table class="center" id="table-4">
+<span id="name-ietf-uri-registry-ietf-power"></span><table class="center" id="table-4">
           <caption>
 <a href="#table-4" class="selfRef">Table 4</a>:
+<a href="#name-ietf-uri-registry-ietf-power" class="selfRef">IETF URI Registry: ietf-power-and-energy-types</a>
+          </caption>
+<thead>
+            <tr>
+              <th class="text-left" rowspan="1" colspan="1">Field</th>
+              <th class="text-left" rowspan="1" colspan="1">Value</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="text-left" rowspan="1" colspan="1">URI</td>
+              <td class="text-left" rowspan="1" colspan="1">urn:ietf:params:xml:ns:yang:ietf-power-and-energy-types</td>
+            </tr>
+            <tr>
+              <td class="text-left" rowspan="1" colspan="1">Registrant Contact</td>
+              <td class="text-left" rowspan="1" colspan="1">The IESG</td>
+            </tr>
+            <tr>
+              <td class="text-left" rowspan="1" colspan="1">XML</td>
+              <td class="text-left" rowspan="1" colspan="1">N/A; the requested URI is an XML namespace.</td>
+            </tr>
+          </tbody>
+        </table>
+<p id="section-10.1-5">IANA is also requested to register the following YANG modules in the
+"YANG Module Names" registry <span>[<a href="#RFC6020" class="cite xref">RFC6020</a>]</span> <span>[<a href="#RFC9890" class="cite xref">RFC9890</a>]</span> within the "YANG
+Parameters" registry group.<a href="#section-10.1-5" class="pilcrow">¶</a></p>
+<span id="name-ietf-yang-module-name-regis"></span><table class="center" id="table-5">
+          <caption>
+<a href="#table-5" class="selfRef">Table 5</a>:
 <a href="#name-ietf-yang-module-name-regis" class="selfRef">IETF YANG Module Name Registry: ietf-power-and-energy</a>
           </caption>
 <thead>
@@ -3170,7 +3369,7 @@ Parameters" registry group.<a href="#section-10.1-4" class="pilcrow">¶</a></p>
             </tr>
             <tr>
               <td class="text-left" rowspan="1" colspan="1">Prefix</td>
-              <td class="text-left" rowspan="1" colspan="1">eo</td>
+              <td class="text-left" rowspan="1" colspan="1">pe</td>
             </tr>
             <tr>
               <td class="text-left" rowspan="1" colspan="1">Reference</td>
@@ -3178,9 +3377,9 @@ Parameters" registry group.<a href="#section-10.1-4" class="pilcrow">¶</a></p>
             </tr>
           </tbody>
         </table>
-<span id="name-ietf-yang-module-name-regist"></span><table class="center" id="table-5">
+<span id="name-ietf-yang-module-name-regist"></span><table class="center" id="table-6">
           <caption>
-<a href="#table-5" class="selfRef">Table 5</a>:
+<a href="#table-6" class="selfRef">Table 6</a>:
 <a href="#name-ietf-yang-module-name-regist" class="selfRef">IETF YANG Module Name Registry: iana-power-and-energy</a>
           </caption>
 <thead>
@@ -3204,7 +3403,41 @@ Parameters" registry group.<a href="#section-10.1-4" class="pilcrow">¶</a></p>
             </tr>
             <tr>
               <td class="text-left" rowspan="1" colspan="1">Prefix</td>
-              <td class="text-left" rowspan="1" colspan="1">ianaeo</td>
+              <td class="text-left" rowspan="1" colspan="1">iana-pe</td>
+            </tr>
+            <tr>
+              <td class="text-left" rowspan="1" colspan="1">Reference</td>
+              <td class="text-left" rowspan="1" colspan="1">RFC XXXX</td>
+            </tr>
+          </tbody>
+        </table>
+<span id="name-ietf-yang-module-name-registr"></span><table class="center" id="table-7">
+          <caption>
+<a href="#table-7" class="selfRef">Table 7</a>:
+<a href="#name-ietf-yang-module-name-registr" class="selfRef">IETF YANG Module Name Registry: ietf-power-and-energy-types</a>
+          </caption>
+<thead>
+            <tr>
+              <th class="text-left" rowspan="1" colspan="1">Field</th>
+              <th class="text-left" rowspan="1" colspan="1">Value</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="text-left" rowspan="1" colspan="1">Name</td>
+              <td class="text-left" rowspan="1" colspan="1">ietf-power-and-energy-types</td>
+            </tr>
+            <tr>
+              <td class="text-left" rowspan="1" colspan="1">Maintained by IANA?</td>
+              <td class="text-left" rowspan="1" colspan="1">N</td>
+            </tr>
+            <tr>
+              <td class="text-left" rowspan="1" colspan="1">Namespace</td>
+              <td class="text-left" rowspan="1" colspan="1">urn:ietf:params:xml:ns:yang:ietf-power-and-energy-types</td>
+            </tr>
+            <tr>
+              <td class="text-left" rowspan="1" colspan="1">Prefix</td>
+              <td class="text-left" rowspan="1" colspan="1">pe-types</td>
             </tr>
             <tr>
               <td class="text-left" rowspan="1" colspan="1">Reference</td>
@@ -3264,9 +3497,9 @@ efficiency certification types, for use as identityref values in
 unqualified identity name (e.g., energy-star or c80-plus). No
 numeric code points are assigned by this registry. Registry Template is
 as follows.<a href="#section-10.3-2" class="pilcrow">¶</a></p>
-<span id="name-ietf-power-and-energy-certi"></span><table class="center" id="table-6">
+<span id="name-ietf-power-and-energy-certi"></span><table class="center" id="table-8">
           <caption>
-<a href="#table-6" class="selfRef">Table 6</a>:
+<a href="#table-8" class="selfRef">Table 8</a>:
 <a href="#name-ietf-power-and-energy-certi" class="selfRef">IETF Power and Energy Certification Types Registry</a>
           </caption>
 <thead>
@@ -3295,9 +3528,9 @@ as follows.<a href="#section-10.3-2" class="pilcrow">¶</a></p>
             </tr>
           </tbody>
         </table>
-<span id="name-initial-registries"></span><table class="center" id="table-7">
+<span id="name-initial-registries"></span><table class="center" id="table-9">
           <caption>
-<a href="#table-7" class="selfRef">Table 7</a>:
+<a href="#table-9" class="selfRef">Table 9</a>:
 <a href="#name-initial-registries" class="selfRef">Initial Registries</a>
           </caption>
 <thead>
@@ -3585,7 +3818,8 @@ encoded as JSON strings.<a href="#appendix-A-2" class="pilcrow">¶</a></p>
           "instantaneous-power-received": "400000",
           "instantaneous-power-provided": "376000",
           "nameplate-power": "750000",
-          "data-source-accuracy": "accuracy-measured-gold",
+          "data-source-accuracy":
+            "ietf-power-and-energy-types:accuracy-measured-gold",
           "power-factor": 98
         },
         "energy": {
@@ -3595,10 +3829,10 @@ encoded as JSON strings.<a href="#appendix-A-2" class="pilcrow">¶</a></p>
         },
         "certifications": [ "iana-power-and-energy:c80-plus" ],
         "relationship": [
-          { "type": "powered-by",
+          { "type": "ietf-power-and-energy-types:powered-by",
             "peer": [ { "id": "pdu-a-outlet-7",
                         "details": "PDU A, outlet 7" } ] },
-          { "type": "powering",
+          { "type": "ietf-power-and-energy-types:powering",
             "peer": [ { "id": "chassis" } ] }
         ]
       },
@@ -3613,7 +3847,7 @@ encoded as JSON strings.<a href="#appendix-A-2" class="pilcrow">¶</a></p>
           "discontinuity-time": "2026-10-01T00:00:00Z"
         },
         "relationship": [
-          { "type": "powered-by",
+          { "type": "ietf-power-and-energy-types:powered-by",
             "peer": [ { "id": "psu-1" } ] }
         ]
       }
@@ -3815,6 +4049,21 @@ leaves; module revision updated.<a href="#appendix-B.4-1.1.1" class="pilcrow">¶
           <li class="normal" id="appendix-B.4-1.2">
             <p id="appendix-B.4-1.2.1">Added a YANG semantic version (0.1.0) to the ietf-power-and-energy
 module, per <span>[<a href="#I-D.ietf-netmod-yang-semver" class="cite xref">I-D.ietf-netmod-yang-semver</a>]</span>.<a href="#appendix-B.4-1.2.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="appendix-B.4-1.3">
+            <p id="appendix-B.4-1.3.1">Moved the identities, the power-factor type, and the groupings to
+a new module, ietf-power-and-energy-types, for reuse without the
+device data model; ietf-power-and-energy keeps the data nodes.<a href="#appendix-B.4-1.3.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="appendix-B.4-1.4">
+            <p id="appendix-B.4-1.4.1">data-source-accuracy: no default in the groupings; the
+ietf-power-and-energy module sets accuracy-like-parent with a
+'refine' statement.<a href="#appendix-B.4-1.4.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="appendix-B.4-1.5">
+            <p id="appendix-B.4-1.5.1">Module prefixes pe, pe-types, and iana-pe, following the module
+names, instead of eo and ianaeo; iana-power-and-energy revision
+updated.<a href="#appendix-B.4-1.5.1" class="pilcrow">¶</a></p>
 </li>
         </ul>
 </section>
