@@ -205,9 +205,11 @@ module ietf-power-and-energy {
                enforces it by adjusting the operation of the Energy
                Object, for example by lowering its clock frequency.
                Absence of a configured value means that no cap is
-               requested. If the requested limit is outside the
-               range that the Energy Object supports, the device
-               enforces the closest supported value, which is
+               requested through this module; a cap set outside this
+               module, for example by firmware, can still be
+               enforced. If the requested limit is outside the range
+               that the Energy Object supports, the device enforces
+               the closest supported value. The limit in effect is
                reported in the power-cap container in
                /energy-objects.";
           }

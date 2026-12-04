@@ -176,11 +176,15 @@ specification.
 This document defines the following term, which is also capitalized:
 
 Power Cap:
-: An upper limit on the Power that an Energy Object receives, set by
-  an administrator or a controller and enforced by the device, for
-  example by reducing the clock frequency of a Component. Unlike the
-  Nameplate Power, which is a fixed design value, a Power Cap can
-  change during operation.
+: An upper limit on the Power that an Energy Object receives,
+  enforced locally by the device, for example by reducing the clock
+  frequency of a Component; also known as a power limit. It is set by
+  an administrator or a controller, or by the device itself, for
+  example by its firmware. A controller that manages a power budget
+  shared by several Energy Objects, on one or several devices, does so
+  by setting their individual Power Caps; the budget itself is not
+  modeled in this document. Unlike the Nameplate Power, which is a
+  fixed design value, a Power Cap can change during operation.
 
 This document uses the terms Power and Energy in accordance with
 {{!I-D.ietf-green-terminology}}. Power refers to the instantaneous
@@ -256,9 +260,12 @@ in a cluster. The requested limit is
 configured in the power-cap container in /energy-control. The device
 enforces the requested limit, or the closest value that the Energy
 Object supports, and reports the limit in effect in the power-cap
-container of the Power attributes in /energy-objects. The range of
-limits that a Component accepts can be discovered before a limit is
-requested, with "A YANG Data Model for Power State Capability
+container of the Power attributes in /energy-objects. The enforced
+limit can also result from a cap set outside this module, for example
+by firmware; it is then reported in the operational state even if no
+cap is requested, and it can be lower than the requested limit. The
+range of limits that a Component accepts can be discovered before a
+limit is requested, with "A YANG Data Model for Power State Capability
 Discovery" {{?I-D.claise-green-capability-discovery}}.
 
 The existence of a Power Cap and its effect are reported separately. The
@@ -1156,6 +1163,11 @@ publication.
 - Module prefixes pe, pe-types, and iana-pe, following the module
   names, instead of eo and ianaeo; iana-power-and-energy revision
   updated.
+- Terminology: Power Cap is also known as a power limit, and can also
+  be set by the device itself, for example by its firmware.
+- Power Cap: a cap set outside this module, for example by firmware,
+  is reported in /energy-objects; when several caps apply, the
+  enforced limit is the lowest of them.
 - Removed the oper leaf from /energy-control. It was added in
   draft-bcmj-green-power-and-energy-yang-06 to link an entry in
   /energy-control to the corresponding Energy Object in
