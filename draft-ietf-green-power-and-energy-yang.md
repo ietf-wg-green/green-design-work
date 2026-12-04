@@ -212,10 +212,9 @@ requirements, please refer to the "GREEN reference model" in
 # Power and Energy Data Model
 
 The Power and Energy Data Model reports the Power and Energy of each
-Energy Object, in fixed units per leaf (milliwatts for instantaneous
-Power and the Power Cap, watts for the Nameplate Power, and
-milliwatt-hours for Energy), together with the measurement accuracy,
-etc.
+Energy Object, in fixed units per leaf (milliwatts for Power,
+including the Nameplate Power and the Power Cap, and milliwatt-hours
+for Energy), together with the measurement accuracy, etc.
 
 Power and Energy are reported per direction, as unsigned values.
 Received is the Power or Energy flowing into the Energy Object through
@@ -417,12 +416,14 @@ revision date of both YANG modules with the date of publication of
 this document. Please remove this note before publication.
 
 This YANG Module is used to monitor and control Power and Energy usage
-of network devices and the Components on these devices.
+of network devices and the Components on these devices. It imports the
+ietf-yang-semver module of {{!I-D.ietf-netmod-yang-semver}}, to carry
+the version of each module revision.
 
 ~~~~ yang
 {::include yang/ietf-power-and-energy.yang}
 ~~~~
-{: sourcecode-markers="true" sourcecode-name="ietf-power-and-energy@2026-11-01.yang"}
+{: sourcecode-markers="true" sourcecode-name="ietf-power-and-energy@2026-12-03.yang"}
 
 The IANA-maintained identities for certification types are defined in
 the following module.
@@ -675,7 +676,7 @@ Note to the RFC Editor: please remove this section and the reference
 to {{?RFC7942}} before publication.
 
 Arrcus implemented the Power-related YANG leaves of
-draft-ietf-green-power-and-energy-yang-05 in its ArcOS software,
+draft-ietf-green-power-and-energy-yang-06 in its ArcOS software,
 exported with YANG-Push over UDP-based Transport for Configured
 Subscriptions {{?I-D.ietf-netconf-udp-notif}}.
 
@@ -931,7 +932,7 @@ encoded as JSON strings.
         "power": {
           "instantaneous-power-received": "400000",
           "instantaneous-power-provided": "376000",
-          "nameplate-power": 750,
+          "nameplate-power": "750000",
           "data-source-accuracy": "accuracy-measured-gold",
           "power-factor": 98
         },
@@ -1069,5 +1070,9 @@ publication.
 
 ## Changes from 06 to 07
 
+- nameplate-power is in milliwatts (uint64), like the other Power
+  leaves; module revision updated.
+- Added a YANG semantic version (0.1.0) to the ietf-power-and-energy
+  module, per {{!I-D.ietf-netmod-yang-semver}}.
 - Power and Energy Data Model: pointer to the Power State Capability
   Discovery draft for the range of Power Cap limits.
