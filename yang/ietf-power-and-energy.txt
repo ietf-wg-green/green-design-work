@@ -6,7 +6,7 @@ module: ietf-power-and-energy
   |     +--ro power
   |     |  +--ro instantaneous-power-received?   uint64
   |     |  +--ro instantaneous-power-provided?   uint64
-  |     |  +--ro nameplate-power?                uint32
+  |     |  +--ro nameplate-power?                uint64
   |     |  +--ro data-source-accuracy?           identityref
   |     |  +--ro power-factor?                   power-factor
   |     |  +--ro measurement-local?              boolean
