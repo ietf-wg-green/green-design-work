@@ -5,12 +5,12 @@
 GREEN                                                          B. Claise
 Internet-Draft                                   Everything OPS & Arrcus
 Intended status: Standards Track                                 G. Chen
-Expires: 27 May 2027                                              Huawei
+Expires: 7 June 2027                                              Huawei
                                                               M. Palmero
                                                               Individual
                                                              J. Lindblad
                                                              All For Eco
-                                                        23 November 2026
+                                                         4 December 2026
 
 
                       Power and Energy YANG Module
@@ -37,7 +37,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 27 May 2027.
+   This Internet-Draft will expire on 7 June 2027.
 
 Copyright Notice
 
@@ -1726,7 +1726,7 @@ Table of Contents
    to [RFC7942] before publication.
 
    Arrcus implemented the Power-related YANG leaves of draft-ietf-green-
-   power-and-energy-yang-05 in its ArcOS software, exported with YANG-
+   power-and-energy-yang-06 in its ArcOS software, exported with YANG-
    Push over UDP-based Transport for Configured Subscriptions
    [I-D.ietf-netconf-udp-notif].
 
