@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-12-03T22:32:33.966573+00:00",
+  "timestamp": "2026-12-06T04:33:24.997708+00:00",
   "repo": "ietf-wg-green/green-design-work",
   "labels": [
     {
@@ -983,6 +983,22 @@
       "createdAt": "2026-11-14T15:20:36Z",
       "updatedAt": "2026-11-15T13:13:32Z",
       "closedAt": "2026-11-15T13:13:32Z",
+      "comments": []
+    },
+    {
+      "number": 105,
+      "id": "I_kwDOP9HHVc8AAAABlO-Lxg",
+      "title": "GREEN YANG module: Dec64 type in Watts",
+      "url": "https://github.com/ietf-wg-green/green-design-work/issues/105",
+      "state": "OPEN",
+      "author": "bclaise",
+      "authorAssociation": "COLLABORATOR",
+      "assignees": [],
+      "labels": [],
+      "body": "@janlindblad\n\nFollowing up on my email below, I would like to settle the units before posting draft-ietf-green-power-and-energy-yang-07, and the same decision applies to draft-claise-green-capability-discovery.\n\nTo make it concrete, is this what you have in mind? A typedef in ietf-power-and-energy-types, used by all Power leaves (instantaneous Power received and provided, nameplate-power, and the requested and enforced Power Cap):\n\n  typedef power-watts {\n    type decimal64 {\n      fraction-digits 3;\n      range \"0 .. max\";\n    }\n    units \"watts\";\n    description\n      \"A Power value in watts, with a resolution of one\n       milliwatt.\";\n  }\n\n  leaf instantaneous-power-received {\n    type power-watts;\n    ...\n  }\n\nThe -07 working copy has all Power leaves, including nameplate-power and the Power Cap, as uint64 in milliwatts, and the Energy counters as counter64 in milliwatt-hours, with a discontinuity-time leaf. A decimal64 with 3 fraction digits in watts would give the same 1 mW resolution and more readable values (750.0 instead of 750000), but we see two costs:\n\n1. Energy counters. There is no standard decimal64 counter type: RFC 9911 defines counters on uint32 and uint64 only, and none of the counter typedefs in the YANG Catalog is decimal64-based. Either the Energy counters stay counter64 in milliwatt-hours, and the model mixes watts for Power with milliwatt-hours for Energy, or they become decimal64 in watt-hours and lose the counter semantics and the discontinuity-time handling.\n\n2. Accuracy identities. The absolute thresholds of the accuracy identities (the -10, -100, and -1000 suffixes) are expressed in absolute units of the reported value, that is, milliwatts today. In watts, \u00b110 would mean \u00b110 W, so these thresholds would have to be redefined.\n\nSo what benefit do you expect beyond readability?\n\nRegards, Benoit ",
+      "createdAt": "2026-12-04T13:58:38Z",
+      "updatedAt": "2026-12-04T13:58:38Z",
+      "closedAt": null,
       "comments": []
     }
   ],
@@ -3946,24 +3962,26 @@
       "id": "PR_kwDOP9HHVc8AAAABT1f15A",
       "title": "Point to the capability discovery draft for the range of Power Cap limits",
       "url": "https://github.com/ietf-wg-green/green-design-work/pull/95",
-      "state": "OPEN",
+      "state": "MERGED",
       "author": "bclaise",
       "authorAssociation": "COLLABORATOR",
       "assignees": [],
       "labels": [],
       "body": "Section 3 (Power and Energy Data Model) said that discovering the range of limits an Energy Object supports is out of scope of this document. draft-claise-green-capability-discovery-05 now advertises, per hardware Component, the range of Power Cap limits it accepts (supported-power-cap, with min-limit and max-limit in milliwatts), so a client can read it before requesting a limit.\n\n* Section 3: the out-of-scope sentence is replaced by \"The range of limits that a Component accepts can be discovered before a limit is requested, with \"A YANG Data Model for Power State Capability Discovery\" [I-D.claise-green-capability-discovery].\" Informative reference.\n* Change log: new \"Changes from 06 to 07\" section with this change.\n\nNo change to the YANG module.",
       "createdAt": "2026-12-03T12:05:55Z",
-      "updatedAt": "2026-12-03T12:42:20Z",
+      "updatedAt": "2026-12-04T10:13:54Z",
       "baseRepository": "ietf-wg-green/green-design-work",
       "baseRefName": "main",
-      "baseRefOid": "c6e11f56021503e93cb364bbb430bdd788959be8",
+      "baseRefOid": "6549240d28a2f43552997338b5589a7c3b6ac615",
       "headRepository": "ietf-wg-green/green-design-work",
       "headRefName": "capability-discovery-pointer",
-      "headRefOid": "93469bff1dcda13d6bd7220b8143910014f27255",
-      "closedAt": null,
-      "mergedAt": null,
-      "mergedBy": null,
-      "mergeCommit": null,
+      "headRefOid": "a13c9442056729d1761133b4d090f0ee627f0cdd",
+      "closedAt": "2026-12-04T10:13:54Z",
+      "mergedAt": "2026-12-04T10:13:54Z",
+      "mergedBy": "bclaise",
+      "mergeCommit": {
+        "oid": "93e01ab7331a02f3e7e971262f40f21c90d95f63"
+      },
       "comments": [],
       "reviews": [
         {
@@ -3986,24 +4004,26 @@
       "id": "PR_kwDOP9HHVc8AAAABT1tkIQ",
       "title": "nameplate-power in milliwatts, like the other Power leaves",
       "url": "https://github.com/ietf-wg-green/green-design-work/pull/96",
-      "state": "OPEN",
+      "state": "MERGED",
       "author": "bclaise",
       "authorAssociation": "COLLABORATOR",
       "assignees": [],
       "labels": [],
       "body": "At IETF 127, Rob asked whether the Nameplate Power being in watts, while the rest is in milliwatts, was a deliberate decision. It was not: nameplate-power stayed in watts (uint32) when the unit-multiplier was removed, while instantaneous-power-received, instantaneous-power-provided, the Power Cap limits and the absolute accuracy thresholds are in milliwatts (uint64). Whole watts also cannot express fractional ratings, such as 1.5 W for a pluggable optic.\r\n\r\n* nameplate-power: type uint64, units \"milliwatts\". Description unchanged.\r\n* Module revision 2026-12-03, since the schema changes, and the module file name in the draft.\r\n* Tree diagram: nameplate-power uint64.\r\n* Power and Energy Data Model: \"milliwatts for Power, including the Nameplate Power and the Power Cap, and milliwatt-hours for Energy\".\r\n* Appendix A: \"nameplate-power\": \"750000\", a uint64 encoded as a JSON string (RFC 7951).\r\n* Change log: new \"Changes from 06 to 07\" section.\r\n\r\nJan suggested decimal64 in watts as an alternative. That would only remove the inconsistency if applied to all Power leaves, and the Energy counters must stay integers (yang:counter64), so this PR keeps the existing milliwatt convention.\r\n\r\n* Second commit: added a YANG semantic version (0.1.0) to the ietf-power-and-energy module, per I-D.ietf-netmod-yang-semver, as in draft-claise-green-capability-discovery-05.\r\n",
       "createdAt": "2026-12-03T12:20:03Z",
-      "updatedAt": "2026-12-03T12:48:29Z",
+      "updatedAt": "2026-12-04T10:10:10Z",
       "baseRepository": "ietf-wg-green/green-design-work",
       "baseRefName": "main",
       "baseRefOid": "c6e11f56021503e93cb364bbb430bdd788959be8",
       "headRepository": "ietf-wg-green/green-design-work",
       "headRefName": "nameplate-milliwatts",
       "headRefOid": "fa47d2ada10d4023ad630dc5fa879d113a0c3806",
-      "closedAt": null,
-      "mergedAt": null,
-      "mergedBy": null,
-      "mergeCommit": null,
+      "closedAt": "2026-12-04T10:10:10Z",
+      "mergedAt": "2026-12-04T10:10:10Z",
+      "mergedBy": "bclaise",
+      "mergeCommit": {
+        "oid": "6549240d28a2f43552997338b5589a7c3b6ac615"
+      },
       "comments": [],
       "reviews": [
         {
@@ -4026,50 +4046,68 @@
       "id": "PR_kwDOP9HHVc8AAAABT3rQjQ",
       "title": "Implementation Status: Arrcus implementation of -06",
       "url": "https://github.com/ietf-wg-green/green-design-work/pull/97",
-      "state": "OPEN",
+      "state": "MERGED",
       "author": "bclaise",
       "authorAssociation": "COLLABORATOR",
       "assignees": [],
       "labels": [],
       "body": "Arrcus ArcOS now implements the Power-related YANG leaves of draft-ietf-green-power-and-energy-yang-06.",
       "createdAt": "2026-12-03T14:26:05Z",
-      "updatedAt": "2026-12-03T14:26:05Z",
+      "updatedAt": "2026-12-04T10:07:28Z",
       "baseRepository": "ietf-wg-green/green-design-work",
       "baseRefName": "main",
       "baseRefOid": "c6e11f56021503e93cb364bbb430bdd788959be8",
       "headRepository": "ietf-wg-green/green-design-work",
       "headRefName": "impl-status-06",
       "headRefOid": "bf3497c0c1dbe4a00d8bac63634d54ecaf3a9a50",
-      "closedAt": null,
-      "mergedAt": null,
-      "mergedBy": null,
-      "mergeCommit": null,
+      "closedAt": "2026-12-04T10:07:27Z",
+      "mergedAt": "2026-12-04T10:07:27Z",
+      "mergedBy": "bclaise",
+      "mergeCommit": {
+        "oid": "b5542f12a6a1cd46660b03ec3ba80e76a96dc1f5"
+      },
       "comments": [],
-      "reviews": []
+      "reviews": [
+        {
+          "id": "PRR_kwDOP9HHVc8AAAABcHSHHw",
+          "commit": {
+            "abbreviatedOid": "bf3497c"
+          },
+          "author": "williamchern",
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "body": "Good news to be heard.",
+          "createdAt": "2026-12-04T01:30:21Z",
+          "updatedAt": "2026-12-04T01:30:21Z",
+          "comments": []
+        }
+      ]
     },
     {
       "number": 98,
       "id": "PR_kwDOP9HHVc8AAAABT33B6g",
       "title": "Move identities, types and groupings to a separate YANG module ietf-power-and-energy-types",
       "url": "https://github.com/ietf-wg-green/green-design-work/pull/98",
-      "state": "OPEN",
+      "state": "MERGED",
       "author": "bclaise",
       "authorAssociation": "COLLABORATOR",
       "assignees": [],
       "labels": [],
       "body": "As raised by Rob Wilton at IETF 127: move the groupings to a separate YANG module, so that other modules, such as a controller-side module, can reuse them without depending on the device data model.\r\n\r\n- New module ietf-power-and-energy-types the data-source-accuracy, power-state and energy-relationship-type identities, the power-factor typedef, and the power-values, energy-values, certifications and relationships groupings. No data nodes.\r\n- ietf-power-and-energy keeps /energy-objects and /energy-control and imports the types module.\r\n- data-source-accuracy: no default in the groupings; ietf-power-and-energy sets accuracy-like-parent with refine. The SHOULD to report the accuracy of the top Energy Object applies when that default is used.\r\n- Consistent module prefixes: pe, pe-types and iana-pe\r\n- Security Considerations update accordingly\r\n- Appendix A: examples update\r\n\r\nStacked on #96: merge #96 first",
       "createdAt": "2026-12-03T14:37:06Z",
-      "updatedAt": "2026-12-03T15:15:59Z",
+      "updatedAt": "2026-12-04T10:31:16Z",
       "baseRepository": "ietf-wg-green/green-design-work",
       "baseRefName": "nameplate-milliwatts",
       "baseRefOid": "fa47d2ada10d4023ad630dc5fa879d113a0c3806",
       "headRepository": "ietf-wg-green/green-design-work",
       "headRefName": "types-module",
       "headRefOid": "246ffb0b46b526fd2373cec43260b241418ba573",
-      "closedAt": null,
-      "mergedAt": null,
-      "mergedBy": null,
-      "mergeCommit": null,
+      "closedAt": "2026-12-04T10:31:16Z",
+      "mergedAt": "2026-12-04T10:31:15Z",
+      "mergedBy": "bclaise",
+      "mergeCommit": {
+        "oid": "47c8003584603c1d40a8b304bba9532dd94196dc"
+      },
       "comments": [
         {
           "author": "bclaise",
@@ -4077,55 +4115,274 @@
           "body": "@janlindblad, the controller draft's ietf-power-energy-base (peb) duplicates the identities, typedef and groupings. ",
           "createdAt": "2026-12-03T15:15:59Z",
           "updatedAt": "2026-12-03T15:15:59Z"
+        },
+        {
+          "author": "marisolpalmero",
+          "authorAssociation": "COLLABORATOR",
+          "body": "thanks for addressing it! Question for the group: Will you consider to include anything on the framework related to the new module? ",
+          "createdAt": "2026-12-04T09:12:12Z",
+          "updatedAt": "2026-12-04T09:12:46Z"
+        },
+        {
+          "author": "bclaise",
+          "authorAssociation": "COLLABORATOR",
+          "body": "> thanks for addressing it! Question for the group: Will you consider to include anything on the framework related to the new module?\r\n\r\nYes, we will have, as this new YANG module is useful for the device & controller YANG modules",
+          "createdAt": "2026-12-04T10:15:22Z",
+          "updatedAt": "2026-12-04T10:15:22Z"
+        },
+        {
+          "author": "marisolpalmero",
+          "authorAssociation": "COLLABORATOR",
+          "body": "@bclaise, I add an issue for the framework then, please go ahed with the merge!",
+          "createdAt": "2026-12-04T10:18:54Z",
+          "updatedAt": "2026-12-04T10:18:54Z"
+        },
+        {
+          "author": "marisolpalmero",
+          "authorAssociation": "COLLABORATOR",
+          "body": "https://github.com/ietf-wg-green/draft-ietf-green-framework/issues/97 created",
+          "createdAt": "2026-12-04T10:21:20Z",
+          "updatedAt": "2026-12-04T10:21:20Z"
         }
       ],
-      "reviews": []
+      "reviews": [
+        {
+          "id": "PRR_kwDOP9HHVc8AAAABcHbGzA",
+          "commit": {
+            "abbreviatedOid": "246ffb0"
+          },
+          "author": "williamchern",
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "body": "It is more clear in this way, thanks for the deep optimization.",
+          "createdAt": "2026-12-04T01:49:13Z",
+          "updatedAt": "2026-12-04T01:49:13Z",
+          "comments": []
+        }
+      ]
     },
     {
       "number": 99,
       "id": "PR_kwDOP9HHVc8AAAABT4o7wQ",
       "title": "Terminology: Power Cap is also known as a power limit",
       "url": "https://github.com/ietf-wg-green/green-design-work/pull/99",
-      "state": "OPEN",
+      "state": "MERGED",
       "author": "bclaise",
       "authorAssociation": "COLLABORATOR",
       "assignees": [],
       "labels": [],
       "body": "At IETF 127, Rob asked whether \"Power limit\" would be better than \"Power Cap\". The term stays Power Cap; the definition now mentions the alias used by some implementations and specifications.\n\n- Terminology: \"also known as a power limit\" in the Power Cap definition\n- Change log: new 06 to 07 section",
       "createdAt": "2026-12-03T15:21:57Z",
-      "updatedAt": "2026-12-03T17:56:39Z",
+      "updatedAt": "2026-12-04T13:12:16Z",
       "baseRepository": "ietf-wg-green/green-design-work",
       "baseRefName": "main",
-      "baseRefOid": "c6e11f56021503e93cb364bbb430bdd788959be8",
+      "baseRefOid": "aa0beea6aca65c508c41b6b07d5a66010e6f9f20",
       "headRepository": "ietf-wg-green/green-design-work",
       "headRefName": "power-limit-alias",
-      "headRefOid": "030983c037d7bae1c96e2d3cf650a7860fb6926d",
-      "closedAt": null,
-      "mergedAt": null,
-      "mergedBy": null,
-      "mergeCommit": null,
-      "comments": [],
-      "reviews": []
+      "headRefOid": "b079de7846f7ed9acda2172fa7b57e26d03963ce",
+      "closedAt": "2026-12-04T13:12:16Z",
+      "mergedAt": "2026-12-04T13:12:16Z",
+      "mergedBy": "bclaise",
+      "mergeCommit": {
+        "oid": "c2a6f900ebea37e5b0bdf673502e8134f87db852"
+      },
+      "comments": [
+        {
+          "author": "marisolpalmero",
+          "authorAssociation": "COLLABORATOR",
+          "body": "I guess is ok to approve this one, and once Terminology issues are incorporated, we could accomodate the text again",
+          "createdAt": "2026-12-04T12:48:26Z",
+          "updatedAt": "2026-12-04T12:48:26Z"
+        }
+      ],
+      "reviews": [
+        {
+          "id": "PRR_kwDOP9HHVc8AAAABcHcMtA",
+          "commit": {
+            "abbreviatedOid": "030983c"
+          },
+          "author": "williamchern",
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "body": "Good.",
+          "createdAt": "2026-12-04T01:51:25Z",
+          "updatedAt": "2026-12-04T01:51:25Z",
+          "comments": []
+        }
+      ]
     },
     {
       "number": 100,
       "id": "PR_kwDOP9HHVc8AAAABT7IoRA",
       "title": "Power Cap set outside this module: reported, lowest cap in effect",
       "url": "https://github.com/ietf-wg-green/green-design-work/pull/100",
-      "state": "OPEN",
+      "state": "MERGED",
       "author": "bclaise",
       "authorAssociation": "COLLABORATOR",
       "assignees": [],
       "labels": [],
       "body": "A cap can also be set by other means than the requested limit, for example by firmware or by another management tool.\n\n- Enforced limit (power-values grouping): a cap set by other means is reported even if no cap is requested; when several caps apply, the leaf reports the lowest of them, the limit in effect; a requested limit outside the supported range is enforced as the closest supported value.\n- Requested limit (/energy-control): absence of a configured value means that no cap is requested through this module; a cap set outside this module can still be enforced; the limit in effect is reported in /energy-objects.\n- Power and Energy Data Model: sentence on caps set outside this module, reported in the operational state.\n- Change log: 06 to 07 bullet.\n\nThe Terminology definition is widened in PR #99.",
       "createdAt": "2026-12-03T17:57:21Z",
-      "updatedAt": "2026-12-03T17:57:21Z",
+      "updatedAt": "2026-12-04T16:30:10Z",
       "baseRepository": "ietf-wg-green/green-design-work",
-      "baseRefName": "types-module",
-      "baseRefOid": "246ffb0b46b526fd2373cec43260b241418ba573",
+      "baseRefName": "main",
+      "baseRefOid": "c2a6f900ebea37e5b0bdf673502e8134f87db852",
       "headRepository": "ietf-wg-green/green-design-work",
       "headRefName": "external-power-cap",
-      "headRefOid": "9ebddeebf95c5e03f282aacf125b42560b0fd62b",
+      "headRefOid": "62f6f663df0a010786a31a17ac7d9a9ef0e0d36a",
+      "closedAt": "2026-12-04T16:30:10Z",
+      "mergedAt": "2026-12-04T16:30:10Z",
+      "mergedBy": "bclaise",
+      "mergeCommit": {
+        "oid": "401c272591e2a6504b9ebc27e6bdf0a5c2cd25e9"
+      },
+      "comments": [
+        {
+          "author": "bclaise",
+          "authorAssociation": "COLLABORATOR",
+          "body": "was closed when its base branch types-module was deleted after #101 was merged",
+          "createdAt": "2026-12-04T10:52:07Z",
+          "updatedAt": "2026-12-04T10:52:07Z"
+        }
+      ],
+      "reviews": [
+        {
+          "id": "PRR_kwDOP9HHVc8AAAABcHfvOw",
+          "commit": {
+            "abbreviatedOid": "9ebddee"
+          },
+          "author": "williamchern",
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "body": "Good to me.",
+          "createdAt": "2026-12-04T01:58:08Z",
+          "updatedAt": "2026-12-04T01:58:08Z",
+          "comments": []
+        }
+      ]
+    },
+    {
+      "number": 101,
+      "id": "PR_kwDOP9HHVc8AAAABUHVdSg",
+      "title": "Move identities, types and groupings to a separate YANG module ietf-power-and-energy-types",
+      "url": "https://github.com/ietf-wg-green/green-design-work/pull/101",
+      "state": "MERGED",
+      "author": "bclaise",
+      "authorAssociation": "COLLABORATOR",
+      "assignees": [],
+      "labels": [],
+      "body": "PR #98 was merged into the nameplate-milliwatts branch instead of main, because its base was not retargeted after #96 was merged. This PR brings the same change to main: the ietf-power-and-energy-types module, as reviewed in #98, with main merged in (change log bullets combined). No other change.",
+      "createdAt": "2026-12-04T10:34:45Z",
+      "updatedAt": "2026-12-04T10:53:53Z",
+      "baseRepository": "ietf-wg-green/green-design-work",
+      "baseRefName": "main",
+      "baseRefOid": "93e01ab7331a02f3e7e971262f40f21c90d95f63",
+      "headRepository": "ietf-wg-green/green-design-work",
+      "headRefName": "types-module",
+      "headRefOid": "b0691c8c0dcd6b34bfac674e5eacb3e0fdfaf89d",
+      "closedAt": "2026-12-04T10:39:35Z",
+      "mergedAt": "2026-12-04T10:39:35Z",
+      "mergedBy": "bclaise",
+      "mergeCommit": {
+        "oid": "aa0beea6aca65c508c41b6b07d5a66010e6f9f20"
+      },
+      "comments": [],
+      "reviews": []
+    },
+    {
+      "number": 102,
+      "id": "PR_kwDOP9HHVc8AAAABUIC7MA",
+      "title": "Yang cleanups + open issues new section",
+      "url": "https://github.com/ietf-wg-green/green-design-work/pull/102",
+      "state": "OPEN",
+      "author": "bclaise",
+      "authorAssociation": "COLLABORATOR",
+      "assignees": [],
+      "labels": [],
+      "body": "* YANG cleanups, no change to the data model:\n  * Removed \"mandatory false\" from instantaneous-power-received and instantaneous-power-provided in ietf-power-and-energy-types. It restates the default value, and pyang --ietf warned about it (RFC 8407, Section 4.4).\n  * Removed the trailing whitespace in the three YANG modules \n* New Open Issues section",
+      "createdAt": "2026-12-04T11:27:20Z",
+      "updatedAt": "2026-12-04T16:34:14Z",
+      "baseRepository": "ietf-wg-green/green-design-work",
+      "baseRefName": "main",
+      "baseRefOid": "401c272591e2a6504b9ebc27e6bdf0a5c2cd25e9",
+      "headRepository": "ietf-wg-green/green-design-work",
+      "headRefName": "yang-cleanups",
+      "headRefOid": "d10aedff38ffbb7925a660d8c5dd007a86aa90b8",
+      "closedAt": null,
+      "mergedAt": null,
+      "mergedBy": null,
+      "mergeCommit": null,
+      "comments": [
+        {
+          "author": "marisolpalmero",
+          "authorAssociation": "COLLABORATOR",
+          "body": "Im good approving the PR, quite straight forward, opening a new case with terminology draf",
+          "createdAt": "2026-12-04T12:41:27Z",
+          "updatedAt": "2026-12-04T12:41:27Z"
+        },
+        {
+          "author": "marisolpalmero",
+          "authorAssociation": "COLLABORATOR",
+          "body": "Open new issue in Terminology draft: https://github.com/billwuqin/draft-bclp-green-terminology/issues/76",
+          "createdAt": "2026-12-04T12:44:58Z",
+          "updatedAt": "2026-12-04T12:44:58Z"
+        }
+      ],
+      "reviews": []
+    },
+    {
+      "number": 103,
+      "id": "PR_kwDOP9HHVc8AAAABUIV1gQ",
+      "title": "Remove the oper leaf from /energy-control",
+      "url": "https://github.com/ietf-wg-green/green-design-work/pull/103",
+      "state": "OPEN",
+      "author": "bclaise",
+      "authorAssociation": "COLLABORATOR",
+      "assignees": [],
+      "labels": [],
+      "body": "The oper leaf in /energy-control/energy-objects/energy-object/power-state was added in draft-bcmj-green-power-and-energy-yang-06 to link an entry in /energy-control to the corresponding Energy Object in /energy-objects. Since draft-ietf-green-power-and-energy-yang-04, the id key of /energy-control, a leafref to /energy-objects/energy-object/id, provides that link.\n\nBtw, the oper leaf itself could not provide the solution: It is a leafref to the oper leaf of /energy-objects, without a predicate on the id. Its value is a Power State, such as power-state-on, which many Energy Objects share, so it does not identify one Energy Object.\n\nThe operational Power State is reported in /energy-objects/energy-object/power-state/oper, which is unchanged. This follows the same pattern as the Power Cap: the request in /energy-control, the state in /energy-objects.\n\nChanges:\n* YANG: oper removed from /energy-control; the admin description now refers to the oper leaf of the same Energy Object in /energy-objects.\n* Tree updated.\n* Section 3: the admin and oper leaves are located in /energy-control and /energy-objects respectively.\n* Change log: 06 to 07 bullet.",
+      "createdAt": "2026-12-04T11:50:17Z",
+      "updatedAt": "2026-12-04T16:34:14Z",
+      "baseRepository": "ietf-wg-green/green-design-work",
+      "baseRefName": "main",
+      "baseRefOid": "401c272591e2a6504b9ebc27e6bdf0a5c2cd25e9",
+      "headRepository": "ietf-wg-green/green-design-work",
+      "headRefName": "remove-control-oper",
+      "headRefOid": "07d74db3e07063f0775b80203c961868f3d2430a",
+      "closedAt": null,
+      "mergedAt": null,
+      "mergedBy": null,
+      "mergeCommit": null,
+      "comments": [
+        {
+          "author": "marisolpalmero",
+          "authorAssociation": "COLLABORATOR",
+          "body": "Im good with the changes",
+          "createdAt": "2026-12-04T12:38:56Z",
+          "updatedAt": "2026-12-04T12:38:56Z"
+        }
+      ],
+      "reviews": []
+    },
+    {
+      "number": 104,
+      "id": "PR_kwDOP9HHVc8AAAABUJc6DA",
+      "title": "Security Considerations: timing of Power State requests",
+      "url": "https://github.com/ietf-wg-green/green-design-work/pull/104",
+      "state": "OPEN",
+      "author": "bclaise",
+      "authorAssociation": "COLLABORATOR",
+      "assignees": [],
+      "labels": [],
+      "body": "Add a second paragraph to the admin leaf item: overlapping transitions and excessive switching, the transition times that can be discovered with the capability discovery draft, and confirming that a transition has completed from the oper leaf rather than from the elapsed time.\n\nFrom Luis Contreras' comment in the adoption call of draft-claise-green-capability-discovery-05",
+      "createdAt": "2026-12-04T13:08:25Z",
+      "updatedAt": "2026-12-04T16:32:56Z",
+      "baseRepository": "ietf-wg-green/green-design-work",
+      "baseRefName": "main",
+      "baseRefOid": "401c272591e2a6504b9ebc27e6bdf0a5c2cd25e9",
+      "headRepository": "ietf-wg-green/green-design-work",
+      "headRefName": "admin-request-timing",
+      "headRefOid": "b19b1cbf9f7a99d82fe74b9efda6905aa7a79055",
       "closedAt": null,
       "mergedAt": null,
       "mergedBy": null,
