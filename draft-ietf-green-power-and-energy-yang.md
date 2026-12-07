@@ -240,6 +240,20 @@ minus its provided Power, so that Power passed from one Energy Object
 to another is not counted twice when the net Power of several Energy
 Objects is summed. An example is given in {{psu-example}}.
 
+The Power received and the Power provided are sometimes obtained
+differently, for example measured at the Power Inlets of a power
+supply and estimated at its Power Outlets from its efficiency. In such
+a case, the accuracy of each is needed to compute the net Power and
+its error bound (see {{operational-considerations}}). For this reason,
+each direction is reported in its own container, received or provided,
+with its own data-source-accuracy and measurement-local leaves. These
+are presence containers: a container exists only when the Energy
+Object receives or provides Power or Energy in that direction, through
+its own Power Interfaces or, for an aggregating Energy Object, through
+the Energy Objects that it aggregates. The power-factor leaf is also
+reported per direction: at the Power Outlets, it is the Power Factor
+of the loads that the Energy Object supplies.
+
 A containment tree view of the Power and Energy Monitoring is
 presented. The model uses the admin leaf in the power-state container
 of /energy-control and the oper leaf in the power-state container of
@@ -478,21 +492,32 @@ the following module.
 ~~~~
 {: sourcecode-markers="true" sourcecode-name="iana-power-and-energy@2026-12-03.yang"}
 
-# Operational Considerations
+# Operational Considerations {#operational-considerations}
 
 Heterogeneous sensor capabilities across Components complicate Power
 and Energy aggregation. Operators must use the data-source-accuracy
 identities (e.g., accuracy-measured-bronze vs. accuracy-estimated) to
-weight data reliability carefully before aggregating Power
-(instantaneous-power-received and instantaneous-power-provided) and
-Energy (total-energy-received and total-energy-provided) values to
-avoid skewing Device Level Energy Efficiency (DLEE) metrics.
+weight data reliability carefully before aggregating Power (the
+received and provided instantaneous-power) and Energy (the received
+and provided total-energy) values to avoid skewing Device Level
+Energy Efficiency (DLEE) metrics.
 
 The device reports the Power and Energy that each Energy Object
 receives and provides, not a single consumption value. The consumption
 of an Energy Object is its net value, received minus provided, which a
 management system or a controller computes when needed. For a power
 supply, this net value is its loss (see {{psu-example}}).
+
+The received and the provided values each report their own accuracy,
+in the data-source-accuracy leaf of their container. When the
+consumption is computed from two measured values, its error bound is,
+in the worst case, the sum of their error bounds, which can be large
+relative to the result. For example, the power supply of
+{{psu-example}} receives 400 W and provides 376 W, both measured with
+an accuracy of +/-2% (accuracy-measured-red): its loss of 24 W has an
+error bound of +/-15.5 W (8 W plus 7.5 W), that is, about +/-65%. When
+one of the two values is estimated, no error bound can be derived for
+the result.
 
 For implementers familiar with {{?RFC7460}}, the following table maps
 its Power and Energy objects to this module. The values in {{?RFC7460}}
@@ -504,9 +529,9 @@ module reports a date and time.
 
 | RFC 7460 object  | This module |
 |------------------|-------------|
-| eoPower          | instantaneous-power-received minus instantaneous-power-provided |
-| eoEnergyConsumed | total-energy-received |
-| eoEnergyProvided | total-energy-provided |
+| eoPower          | power/received/instantaneous-power minus power/provided/instantaneous-power |
+| eoEnergyConsumed | energy/received/total-energy |
+| eoEnergyProvided | energy/provided/total-energy |
 | eoEnergyDiscontinuityTime | discontinuity-time |
 {: title="Mapping of RFC 7460 Power and Energy Objects"}
 
@@ -618,6 +643,12 @@ identities:
   - Red: +/-2% accuracy for typical values.
   - Ones: All digits are valid, except trailing zeros.
 
+The estimated identities describe how a value is obtained, not how
+accurate it is. Unlike the measured identities, they carry no
+quantified accuracy: no error bound can be assumed for an estimated
+value, and an estimated value cannot be placed on the same scale as a
+measured value.
+
 Percentage-based accuracy fails for small values. For example, +/-5% of
 100 mW is only 5 mW, which may be smaller than sensor noise. Industry
 standards (IEC 62053, IEC 61850-7-4) address this by specifying:
@@ -644,8 +675,8 @@ Explicit accuracy reporting enables:
 - Compliance validation: Automated verification against regulatory
   thresholds requiring specific measurement precision
 - Double-accounting prevention: Understand when PDU-level measurements
-  (+/-2%) should override device estimates (+/-30%) to avoid counting
-  the same Energy twice (see the "Double Accounting" use case in
+  (+/-2%) should override device estimates to avoid counting the same
+  Energy twice (see the "Double Accounting" use case in
   {{?I-D.ietf-green-use-cases}})
 - Cross-domain correlation: Map accuracy expectations when integrating
   with external systems like 3GPP energy KPIs (see the "Consideration
@@ -1034,16 +1065,22 @@ encoded as JSON strings.
         "id": "psu-1",
         "source-component-id": "psu-1",
         "power": {
-          "instantaneous-power-received": "400000",
-          "instantaneous-power-provided": "376000",
-          "nameplate-power": "750000",
-          "data-source-accuracy":
-            "ietf-power-and-energy-types:accuracy-measured-gold",
-          "power-factor": 98
+          "received": {
+            "instantaneous-power": "400000",
+            "power-factor": 98,
+            "data-source-accuracy":
+              "ietf-power-and-energy-types:accuracy-measured-red"
+          },
+          "provided": {
+            "instantaneous-power": "376000",
+            "data-source-accuracy":
+              "ietf-power-and-energy-types:accuracy-measured-red"
+          },
+          "nameplate-power": "750000"
         },
         "energy": {
-          "total-energy-received": "288000000",
-          "total-energy-provided": "270720000",
+          "received": { "total-energy": "288000000" },
+          "provided": { "total-energy": "270720000" },
           "discontinuity-time": "2026-10-01T00:00:00Z"
         },
         "certifications": [ "iana-power-and-energy:c80-plus" ],
@@ -1059,10 +1096,10 @@ encoded as JSON strings.
         "id": "chassis",
         "source-component-id": "chassis",
         "power": {
-          "instantaneous-power-received": "376000"
+          "received": { "instantaneous-power": "376000" }
         },
         "energy": {
-          "total-energy-received": "270720000",
+          "received": { "total-energy": "270720000" },
           "discontinuity-time": "2026-10-01T00:00:00Z"
         },
         "relationship": [
@@ -1205,3 +1242,12 @@ publication.
 - Added an Open Issues section.
 - Security Considerations: timing of Power State requests
   (overlapping transitions, excessive switching).
+- Power and Energy reported in a received and a provided presence
+  container, each with its own value (instantaneous-power or
+  total-energy), data-source-accuracy, and measurement-local, instead
+  of one accuracy for both directions; power-factor reported per
+  direction. accuracy-like-parent: unknown when the parent Energy
+  Object does not report the same data.
+- Accuracy: the estimated identities carry no quantified accuracy;
+  Operational Considerations: error bound of a consumption computed
+  from the received and provided values.

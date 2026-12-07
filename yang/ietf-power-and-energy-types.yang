@@ -129,6 +129,9 @@ module ietf-power-and-energy-types {
              |    +-- accuracy-measured-red-...
              +-- accuracy-measured-ones
 
+       The identities under accuracy-estimated describe how the data
+       is obtained and carry no quantified accuracy.
+
        The accuracy levels under accuracy-measured are based on
        percent-wise accuracy classes:
           bronze:  +/- 30%
@@ -187,16 +190,23 @@ module ietf-power-and-energy-types {
     base data-source-accuracy;
     description
       "The accuracy of the Power or Energy data is the same as the
-       accuracy of the same data for the parent Energy Object. The
-       parent Energy Object is found by following the 'parent' leaf
-       of ietf-hardware up the containment tree towards the root,
-       starting from the Component that this Energy Object
-       describes (see source-component-id): it is the Energy Object
-       of the first Component found that has one. This identity is
+       accuracy of the same data for the parent Energy Object: for
+       example, the accuracy of the received Power of an Energy
+       Object is the accuracy of the received Power of its parent
+       Energy Object. The parent Energy Object is found by following
+       the 'parent' leaf of ietf-hardware up the containment tree
+       towards the root, starting from the Component that this Energy
+       Object describes (see source-component-id): it is the Energy
+       Object of the first Component found that has an Energy Object,
+       skipping the Components that have none. This identity is
        useful for hierarchical Energy Objects where child objects
        inherit the accuracy characteristics. If there is no parent
-       Energy Object, the accuracy is unknown, as for
-       accuracy-unknown.";
+       Energy Object, or if the parent Energy Object does not report
+       that data, the accuracy is unknown, as for accuracy-unknown.
+       For example, a chassis that does not provide Power has no
+       provided Power for a power supply that it contains to inherit
+       from: the power supply SHOULD then report the accuracy of its
+       provided Power explicitly.";
     reference
       "RFC 8348: A YANG Data Model for Hardware Management
        RFC 6933: Entity MIB (Version 4)";
@@ -206,7 +216,10 @@ module ietf-power-and-energy-types {
     description
       "The Power or Energy data is estimated, perhaps based on a
        model, history or calculation rather than a direct
-       measurement.";
+       measurement. The identities derived from accuracy-estimated
+       indicate the estimation method; they carry no quantified
+       accuracy and are not comparable with the accuracy levels
+       under accuracy-measured.";
   }
   identity accuracy-static {
     base accuracy-estimated;
@@ -476,31 +489,126 @@ module ietf-power-and-energy-types {
       description
         "Container for Power measurement attributes.";
 
-      leaf instantaneous-power-received {
-        type uint64;
-        units "milliwatts";
+      container received {
+        presence
+          "The Energy Object receives Power, through its Power
+           Inlets or, for an aggregating Energy Object, through the
+           Energy Objects that it aggregates.";
         description
-          "The Power that the Energy Object receives right now,
-           summed over all its Power Inlets. It includes the Power
-           that the Energy Object uses itself and the Power that it
-           converts, passes on, or stores, for example in a power
-           supply or a charging battery. If the device can measure
-           this value, it MUST report it.";
+          "The Power that the Energy Object receives, and its data
+           source.";
+        leaf instantaneous-power {
+          type uint64;
+          units "milliwatts";
+          description
+            "The Power that the Energy Object receives right now,
+             summed over all its Power Inlets. It includes the
+             Power that the Energy Object uses itself and the Power
+             that it converts, passes on, or stores, for example in
+             a power supply or a charging battery. If the device
+             can measure this value, it MUST report it.";
+        }
+        leaf power-factor {
+          type power-factor;
+          description
+            "The percent value of the Power Factor measured at the
+             Power Inlets of the Energy Object. This information is
+             important for understanding the electrical
+             characteristics of the Energy Object and for correctly
+             interpreting the received Power data.";
+        }
+        leaf data-source-accuracy {
+          type identityref {
+            base data-source-accuracy;
+          }
+          description
+            "The accuracy of the data source of the received Power.
+             Indicates whether the data source is a direct
+             measurement, an estimate, or unavailable and also the
+             accuracy level of the data source. The power-values
+             grouping defines no default value; the module that uses
+             it can set one with a 'refine' statement, for example
+             accuracy-like-parent on a device, or accuracy-unknown in
+             a controller-side module. When the default is
+             accuracy-like-parent, an Energy Object without a parent
+             Energy Object, such as the one at the top of the
+             containment tree, SHOULD report this leaf explicitly.
+             This metadata is crucial for network management
+             applications to assess the reliability and accuracy of
+             the Power data.";
+        }
+        leaf measurement-local {
+          type boolean;
+          description
+            "Indicates whether the measurement of the received Power
+             is local (true) or remote (false). A local
+             measurement is taken directly at the Energy Object,
+             while a remote measurement is collected from an
+             external source. This information can be useful for
+             troubleshooting and understanding the data source.";
+        }
       }
 
-      leaf instantaneous-power-provided {
-        type uint64;
-        units "milliwatts";
+      container provided {
+        presence
+          "The Energy Object provides Power, through its Power
+           Outlets or, for an aggregating Energy Object, through the
+           Energy Objects that it aggregates.";
         description
-          "The Power that the Energy Object provides right now to
-           other Energy Objects, summed over all its Power Outlets,
-           for example the output of a power supply, Power over
-           Ethernet, or a discharging battery. The difference
-           between the received and the provided Power is the
-           Power that the Energy Object dissipates or stores. An
-           Energy Object without Power Outlets does not report this
-           leaf; otherwise, if the device can measure this value,
-           it MUST report it.";
+          "The Power that the Energy Object provides to other
+           Energy Objects, and its data source.";
+        leaf instantaneous-power {
+          type uint64;
+          units "milliwatts";
+          description
+            "The Power that the Energy Object provides right now to
+             other Energy Objects, summed over all its Power
+             Outlets, for example the output of a power supply,
+             Power over Ethernet, or a discharging battery. The
+             difference between the received and the provided
+             Power is the Power that the Energy Object dissipates or
+             stores. If the device can measure this value, it MUST
+             report it.";
+        }
+        leaf power-factor {
+          type power-factor;
+          description
+            "The percent value of the Power Factor measured at the
+             Power Outlets of the Energy Object, that is, the Power
+             Factor of the loads that it supplies. This information
+             is useful when these loads do not report their own
+             Power Factor.";
+        }
+        leaf data-source-accuracy {
+          type identityref {
+            base data-source-accuracy;
+          }
+          description
+            "The accuracy of the data source of the provided Power.
+             Indicates whether the data source is a direct
+             measurement, an estimate, or unavailable and also the
+             accuracy level of the data source. The power-values
+             grouping defines no default value; the module that uses
+             it can set one with a 'refine' statement, for example
+             accuracy-like-parent on a device, or accuracy-unknown in
+             a controller-side module. When the default is
+             accuracy-like-parent, an Energy Object without a parent
+             Energy Object, such as the one at the top of the
+             containment tree, SHOULD report this leaf explicitly.
+             This metadata is crucial for network management
+             applications to assess the reliability and accuracy of
+             the Power data.";
+        }
+        leaf measurement-local {
+          type boolean;
+          description
+            "Indicates whether the measurement of the provided Power
+             is local (true) or remote (false). A local
+             measurement is taken directly at the Energy Object,
+             while a remote measurement is collected from an
+             external source. This information can be useful for
+             troubleshooting and understanding the data source.";
+        }
       }
 
       leaf nameplate-power {
@@ -521,48 +629,6 @@ module ietf-power-and-energy-types {
            Efficiency Network Management";
       }
 
-      leaf data-source-accuracy {
-        type identityref {
-          base data-source-accuracy;
-        }
-        description
-          "The accuracy of the Power data source. Indicates
-           whether the data source is a direct measurement, an
-           estimate, or unavailable and also the accuracy level of
-           the data source. This grouping defines no default value;
-           the module that uses it can set one with a 'refine'
-           statement, for example accuracy-like-parent on a device,
-           or accuracy-unknown in a controller-side module. When the
-           default is accuracy-like-parent, an Energy Object without
-           a parent Energy Object, such as the one at the top of the
-           containment tree, SHOULD report this leaf explicitly. It
-           applies to both the received and the
-           provided Power; when their accuracy differs, it reports
-           the accuracy of the less accurate of the two. This
-           metadata is crucial for network management applications
-           to assess the reliability and accuracy of the Power
-           data.";
-      }
-
-      leaf power-factor {
-        type power-factor;
-        description
-          "The percent value of the Power Factor measured at the
-           Power Inlets of the Energy Object. This information is
-           important for understanding the electrical
-           characteristics of the Energy Object and for correctly
-           interpreting the received Power data.";
-      }
-      leaf measurement-local {
-        type boolean;
-        description
-          "Indicates whether the Power measurement is local (true)
-           or remote (false). A local measurement is taken
-           directly at the Energy Object, while a remote
-           measurement is collected from an external source.
-           This information can be useful for troubleshooting and
-           understanding the data source.";
-      }
       container power-cap {
         presence
           "A Power Cap is enforced for this Energy Object. When this
@@ -616,85 +682,128 @@ module ietf-power-and-energy-types {
       description
         "Container for Energy measurement attributes.";
 
-      leaf total-energy-received {
-        type yang:counter64;
-        units "milliwatt-hours";
+      container received {
+        presence
+          "The Energy Object receives Energy, through its Power
+           Inlets or, for an aggregating Energy Object, through the
+           Energy Objects that it aggregates.";
         description
-          "The total cumulative Energy received by the Energy
-           Object, in the same direction as
-           instantaneous-power-received. This value is useful for
-           tracking overall Energy usage over time for billing,
-           reporting, or optimization purposes. If the device can
-           measure this value, it MUST report it.
-           Discontinuities in the value of this counter can occur
-           at re-initialization of the management system and at
-           other times as indicated by the value of
-           discontinuity-time.";
+          "The Energy that the Energy Object receives, and its data
+           source.";
+        leaf total-energy {
+          type yang:counter64;
+          units "milliwatt-hours";
+          description
+            "The total cumulative Energy received by the Energy
+             Object, in the same direction as the received
+             instantaneous-power. This value is useful for tracking
+             overall Energy usage over time for billing, reporting,
+             or optimization purposes. If the device can measure
+             this value, it MUST report it. Discontinuities in the
+             value of this counter can occur at re-initialization of
+             the management system and at other times as indicated
+             by the value of discontinuity-time.";
+        }
+        leaf data-source-accuracy {
+          type identityref {
+            base data-source-accuracy;
+          }
+          description
+            "The accuracy of the data source of the received Energy.
+             Indicates whether the data source is a direct
+             measurement, an estimate, or unavailable and also the
+             accuracy level of the data source. The energy-values
+             grouping defines no default value; the module that uses
+             it can set one with a 'refine' statement, for example
+             accuracy-like-parent on a device, or accuracy-unknown in
+             a controller-side module. When the default is
+             accuracy-like-parent, an Energy Object without a parent
+             Energy Object, such as the one at the top of the
+             containment tree, SHOULD report this leaf explicitly.
+             This metadata is crucial for network management
+             applications to assess the reliability and accuracy of
+             the Energy data.";
+        }
+        leaf measurement-local {
+          type boolean;
+          description
+            "Indicates whether the measurement of the received Energy
+             is local (true) or remote (false). A local
+             measurement is taken directly at the Energy Object,
+             while a remote measurement is collected from an
+             external source. This information can be useful for
+             troubleshooting and understanding the data source.";
+        }
       }
 
-      leaf total-energy-provided {
-        type yang:counter64;
-        units "milliwatt-hours";
+      container provided {
+        presence
+          "The Energy Object provides Energy, through its Power
+           Outlets or, for an aggregating Energy Object, through the
+           Energy Objects that it aggregates.";
         description
-          "The total cumulative Energy provided by the Energy
-           Object to other Energy Objects, in the same direction
-           as instantaneous-power-provided.
-           This value is relevant for Energy Objects that provide
-           Energy, such as power supplies, PoE switches,
-           batteries, or renewable energy sources. An Energy Object
-           without Power Outlets does not report this leaf;
-           otherwise, if the device can measure this value, it MUST
-           report it. Discontinuities in the value of this
-           counter can occur at re-initialization of the
-           management system and at other times as indicated by
-           the value of discontinuity-time.";
+          "The Energy that the Energy Object provides to other
+           Energy Objects, and its data source.";
+        leaf total-energy {
+          type yang:counter64;
+          units "milliwatt-hours";
+          description
+            "The total cumulative Energy provided by the Energy
+             Object to other Energy Objects, in the same direction
+             as the provided instantaneous-power. This value is
+             relevant for Energy Objects that provide Energy, such
+             as power supplies, PoE switches, batteries, or
+             renewable energy sources. If the device can measure
+             this value, it MUST report it. Discontinuities in the
+             value of this counter can occur at re-initialization of
+             the management system and at other times as indicated
+             by the value of discontinuity-time.";
+        }
+        leaf data-source-accuracy {
+          type identityref {
+            base data-source-accuracy;
+          }
+          description
+            "The accuracy of the data source of the provided Energy.
+             Indicates whether the data source is a direct
+             measurement, an estimate, or unavailable and also the
+             accuracy level of the data source. The energy-values
+             grouping defines no default value; the module that uses
+             it can set one with a 'refine' statement, for example
+             accuracy-like-parent on a device, or accuracy-unknown in
+             a controller-side module. When the default is
+             accuracy-like-parent, an Energy Object without a parent
+             Energy Object, such as the one at the top of the
+             containment tree, SHOULD report this leaf explicitly.
+             This metadata is crucial for network management
+             applications to assess the reliability and accuracy of
+             the Energy data.";
+        }
+        leaf measurement-local {
+          type boolean;
+          description
+            "Indicates whether the measurement of the provided Energy
+             is local (true) or remote (false). A local
+             measurement is taken directly at the Energy Object,
+             while a remote measurement is collected from an
+             external source. This information can be useful for
+             troubleshooting and understanding the data source.";
+        }
       }
 
       leaf discontinuity-time {
         type yang:date-and-time;
         description
           "The time on the most recent occasion at which one or more
-           of the Energy counters of this Energy Object
-           (total-energy-received and total-energy-provided)
-           suffered a discontinuity, for example when the Energy
-           Object was created or its Energy measurement was reset.
-           If no such discontinuity has occurred since the last
+           of the Energy counters of this Energy Object (the
+           received and the provided total-energy) suffered a
+           discontinuity, for example when the Energy Object was
+           created or its Energy measurement was reset. If no such
+           discontinuity has occurred since the last
            re-initialization of the local management subsystem,
            then this leaf contains the time the local management
            subsystem re-initialized itself. If the device reports
            an Energy counter, it SHOULD report this leaf.";
-      }
-      leaf data-source-accuracy {
-        type identityref {
-          base data-source-accuracy;
-        }
-        description
-          "The accuracy of the Energy data source. Indicates
-           whether the data source is a direct measurement, an
-           estimate, or unavailable and also the accuracy level of
-           the data source. This grouping defines no default value;
-           the module that uses it can set one with a 'refine'
-           statement, for example accuracy-like-parent on a device,
-           or accuracy-unknown in a controller-side module. When the
-           default is accuracy-like-parent, an Energy Object without
-           a parent Energy Object, such as the one at the top of the
-           containment tree, SHOULD report this leaf explicitly. It
-           applies to both the received and the
-           provided Energy; when their accuracy differs, it reports
-           the accuracy of the less accurate of the two. This
-           metadata is crucial for network management applications
-           to assess the reliability and accuracy of the Energy
-           data.";
-      }
-      leaf measurement-local {
-        type boolean;
-        description
-          "Indicates whether the Energy measurement is local
-           (true) or remote (false). A local measurement is taken
-           directly at the Energy Object, while a remote
-           measurement is collected from an external source.
-           This information can be useful for troubleshooting and
-           understanding the data source.";
       }
     }
   }
