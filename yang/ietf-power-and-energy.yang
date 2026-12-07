@@ -184,23 +184,12 @@ module ietf-power-and-energy {
             description
               "The administratively requested Power State for this
                Component. This leaf represents the management system
-               intended Power State. When the 'admin' and the
-               respective 'oper' YANG leaf values differ, a
-               transition toward the 'admin' Power State is in
-               progress. Absence of a configured value indicates that
-               the Component operates at its default Power State.";
-          }
-
-          leaf oper {
-            type leafref {
-              path "/energy-objects/energy-object/power-state/oper";
-              require-instance false;
-            }
-            description
-              "The current operational Power State of this Component,
-               as reported by the device.
-               References the corresponding operational Energy Object
-               instance in the monitoring tree.";
+               intended Power State. When this leaf and the 'oper'
+               leaf of the same Energy Object in /energy-objects
+               differ, a transition toward the 'admin' Power State is
+               in progress. Absence of a configured value indicates
+               that the Component operates at its default Power
+               State.";
           }
         }
 
