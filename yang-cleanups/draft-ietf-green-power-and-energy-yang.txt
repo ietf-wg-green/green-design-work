@@ -5,12 +5,12 @@
 GREEN                                                          B. Claise
 Internet-Draft                                   Everything OPS & Arrcus
 Intended status: Standards Track                                 G. Chen
-Expires: 7 June 2027                                              Huawei
+Expires: 10 June 2027                                             Huawei
                                                               M. Palmero
                                                               Individual
                                                              J. Lindblad
                                                              All For Eco
-                                                         4 December 2026
+                                                         7 December 2026
 
 
                       Power and Energy YANG Module
@@ -37,7 +37,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 7 June 2027.
+   This Internet-Draft will expire on 10 June 2027.
 
 Copyright Notice
 
@@ -229,18 +229,19 @@ Table of Contents
    Objects is summed.  An example is given in Appendix A.
 
    A containment tree view of the Power and Energy Monitoring is
-   presented.  The model uses the admin and oper leaves within the
-   power-state container to represent the intended (administrative) and
-   operational (actual) Power States respectively.  The two leaves
-   together form the complete Power State management interface.  The
-   operational tree ('container energy-objects') will typically contain
-   a significantly larger number of instances than the configuration
-   tree ('container energy-control').  The configuration tree, which is
-   limited to explicitly provisioned entries, provides a compact self-
-   contained view of the intent.  For this reason, although an NMDA
-   (Network Management Datastore Architecture) design with a single
-   "state" leaf (per [RFC8342]) was considered, it is not adopted in
-   this document.
+   presented.  The model uses the admin leaf in the power-state
+   container of /energy-control and the oper leaf in the power-state
+   container of /energy-objects to represent the intended
+   (administrative) and operational (actual) Power States respectively.
+   The two leaves together form the complete Power State management
+   interface.  The operational tree ('container energy-objects') will
+   typically contain a significantly larger number of instances than the
+   configuration tree ('container energy-control').  The configuration
+   tree, which is limited to explicitly provisioned entries, provides a
+   compact self-contained view of the intent.  For this reason, although
+   an NMDA (Network Management Datastore Architecture) design with a
+   single "state" leaf (per [RFC8342]) was considered, it is not adopted
+   in this document.
 
    The model also allows an administrator or controller to request a
    Power Cap on an Energy Object, for example to cap the Power of a GPU
@@ -367,9 +368,6 @@ Table of Contents
               +--rw id             -> /energy-objects/energy-object/id
               +--rw power-state
               |  +--rw admin?   identityref
-              |  +--rw oper?
-              |          -> /energy-objects/energy-object
-              |             /power-state/oper
               +--rw power-cap
                  +--rw limit?   uint64
 
@@ -1443,23 +1441,12 @@ Table of Contents
                description
                  "The administratively requested Power State for this
                   Component. This leaf represents the management system
-                  intended Power State. When the 'admin' and the
-                  respective 'oper' YANG leaf values differ, a
-                  transition toward the 'admin' Power State is in
-                  progress. Absence of a configured value indicates that
-                  the Component operates at its default Power State.";
-             }
-
-             leaf oper {
-               type leafref {
-                 path "/energy-objects/energy-object/power-state/oper";
-                 require-instance false;
-               }
-               description
-                 "The current operational Power State of this Component,
-                  as reported by the device.
-                  References the corresponding operational Energy Object
-                  instance in the monitoring tree.";
+                  intended Power State. When this leaf and the 'oper'
+                  leaf of the same Energy Object in /energy-objects
+                  differ, a transition toward the 'admin' Power State is
+                  in progress. Absence of a configured value indicates
+                  that the Component operates at its default Power
+                  State.";
              }
            }
 
@@ -2604,6 +2591,14 @@ B.4.  Changes from 06 to 07
    *  Power Cap: a cap set outside this module, for example by firmware,
       is reported in /energy-objects; when several caps apply, the
       enforced limit is the lowest of them.
+
+   *  Removed the oper leaf from /energy-control.  It was added in
+      draft-bcmj-green-power-and-energy-yang-06 to link an entry in
+      /energy-control to the corresponding Energy Object in /energy-
+      objects.  Since draft-ietf-green-power-and-energy-yang-04, the id
+      key, a leafref to /energy-objects/energy-object/id, provides that
+      link.  The oper leaf was configuration, and the operational Power
+      State is reported in /energy-objects.
 
    *  Added an Open Issues section.
 
