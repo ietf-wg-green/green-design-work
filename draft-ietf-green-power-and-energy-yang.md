@@ -773,6 +773,20 @@ protection can have a negative effect on network operations:
   monitoring. Access to this data node SHOULD be limited to
   authorized administrators via NACM.
 
+  The timing of the requests also matters, whether they come from an
+  attacker or from authorized managers. A request that arrives while
+  the Energy Object is still in transition can keep it in transition
+  longer than expected, and requests that change its Power State more
+  often than it can complete the transitions keep it out of service
+  and can increase its Energy consumption instead of reducing it. The
+  time that a Component takes to enter and exit each Power State can
+  be discovered with {{?I-D.claise-green-capability-discovery}}. Since a
+  transition can take longer than that time, for example when a
+  request is queued or delayed, or when several managers request
+  transitions independently, a manager should confirm from
+  /energy-objects/energy-object/power-state/oper that a transition
+  has completed before requesting the next one.
+
 - /energy-control/energy-objects/energy-object/power-cap/limit:
   Unauthorized write access to this leaf allows an attacker to set a
   very low Power Cap on an Energy Object, degrading or disrupting its
@@ -1189,3 +1203,5 @@ publication.
   link. The oper leaf was configuration, and the operational Power
   State is reported in /energy-objects.
 - Added an Open Issues section.
+- Security Considerations: timing of Power State requests
+  (overlapping transitions, excessive switching).
