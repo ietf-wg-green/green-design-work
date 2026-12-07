@@ -240,19 +240,19 @@ minus its provided Power, so that Power passed from one Energy Object
 to another is not counted twice when the net Power of several Energy
 Objects is summed. An example is given in {{psu-example}}.
 
-A containment tree view of the Power and Energy Monitoring is presented.
-The model uses the admin and oper leaves within the power-state
-container to represent the intended (administrative) and operational
-(actual) Power States respectively. The two leaves together form the
-complete Power State management interface. The operational tree
-('container energy-objects') will typically contain a significantly
-larger number of instances than the configuration tree
+A containment tree view of the Power and Energy Monitoring is
+presented. The model uses the admin leaf in the power-state container
+of /energy-control and the oper leaf in the power-state container of
+/energy-objects to represent the intended (administrative) and
+operational (actual) Power States respectively. The two leaves
+together form the complete Power State management interface. The
+operational tree ('container energy-objects') will typically contain a
+significantly larger number of instances than the configuration tree
 ('container energy-control'). The configuration tree, which is limited
 to explicitly provisioned entries, provides a compact self-contained
-view of the intent. For this reason, although an NMDA
-(Network Management Datastore Architecture) design with a single
-"state" leaf (per {{?RFC8342}}) was considered, it is not adopted in
-this document.
+view of the intent. For this reason, although an NMDA (Network
+Management Datastore Architecture) design with a single "state" leaf
+(per {{?RFC8342}}) was considered, it is not adopted in this document.
 
 The model also allows an administrator or controller to request a
 Power Cap on an Energy Object, for example to cap the Power of a GPU
@@ -728,6 +728,19 @@ draft-ietf-green-power-and-energy-yang-06 in its ArcOS software,
 exported with YANG-Push over UDP-based Transport for Configured
 Subscriptions {{?I-D.ietf-netconf-udp-notif}}.
 
+# Open Issues {#open-issues}
+
+This section is to be removed before publication.
+
+- This document defines the term Power Cap, also known as a power
+  limit, because {{!I-D.ietf-green-terminology}} does not define it. The
+  term is not specific to this YANG module: {{?I-D.ietf-green-framework}}
+  and {{?I-D.claise-green-capability-discovery}} already use it, with a
+  reference to this document. As suggested at IETF 127, the term
+  could instead be defined in {{!I-D.ietf-green-terminology}} and reused
+  here, like the other GREEN terms. Whether to move it is open. To be
+  discussed with the Working Group.
+
 # Security Considerations
 
 This section is modeled after the template described in Section 3.7.1
@@ -1182,5 +1195,13 @@ publication.
 - Power Cap: a cap set outside this module, for example by firmware,
   is reported in /energy-objects; when several caps apply, the
   enforced limit is the lowest of them.
+- Removed the oper leaf from /energy-control. It was added in
+  draft-bcmj-green-power-and-energy-yang-06 to link an entry in
+  /energy-control to the corresponding Energy Object in
+  /energy-objects. Since draft-ietf-green-power-and-energy-yang-04, the
+  id key, a leafref to /energy-objects/energy-object/id, provides that
+  link. The oper leaf was configuration, and the operational Power
+  State is reported in /energy-objects.
+- Added an Open Issues section.
 - Security Considerations: timing of Power State requests
   (overlapping transitions, excessive switching).

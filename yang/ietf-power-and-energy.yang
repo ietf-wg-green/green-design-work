@@ -1,9 +1,9 @@
 module ietf-power-and-energy {
   yang-version 1.1;
-  
+
   namespace "urn:ietf:params:xml:ns:yang:ietf-power-and-energy";
   prefix pe;
-  
+
   import ietf-hardware {
     prefix hw;
     reference
@@ -24,7 +24,7 @@ module ietf-power-and-energy {
 
   organization
     "IETF GREEN Working Group";
-  
+
   contact
     "WG Web:  <https://datatracker.ietf.org/wg/green/>
      WG List: <mailto:green@ietf.org>
@@ -37,9 +37,9 @@ module ietf-power-and-energy {
               <mailto:marisol.ietf@gmail.com>
      Author:  Jan Lindblad
               <mailto:jan.lindblad@for.eco>";
-     
-     
-  
+
+
+
   description
     "This YANG module defines a data model for Power and Energy
      monitoring and control of devices within or connected to
@@ -52,13 +52,13 @@ module ietf-power-and-energy {
      Nameplate Power, and Power Inlet) are defined in
      I-D.ietf-green-terminology, except Power Cap, which is
      defined in RFC XXXX.
-     
+
      The key words 'MUST', 'MUST NOT', 'REQUIRED', 'SHALL', 'SHALL
      NOT', 'SHOULD', 'SHOULD NOT', 'RECOMMENDED', 'NOT RECOMMENDED',
      'MAY', and 'OPTIONAL' in this document are to be interpreted as
      described in BCP 14 (RFC 2119) (RFC 8174) when, and only when,
      they appear in all capitals, as shown here.
-     
+
      Copyright (c) 2026 IETF Trust and the persons identified as
      authors of the code.  All rights reserved.
 
@@ -82,34 +82,34 @@ module ietf-power-and-energy {
     reference
       "RFC XXXX: Power and Energy YANG Module";
   }
-  
+
   container energy-objects {
     config false;
     description
       "Energy Objects container for Power and Energy attributes.";
-    
+
     list energy-object {
       key "id";
       description
-        "Power and Energy entry for an Energy Object, indexed by 
-         Energy Object id. Each entry contains the complete set of 
-         Power and Energy attributes for a specific physical 
+        "Power and Energy entry for an Energy Object, indexed by
+         Energy Object id. Each entry contains the complete set of
+         Power and Energy attributes for a specific physical
          component.";
-        
+
       leaf id {
         type string;
         description
           "An identifier that uniquely identifies the Energy Object";
       }
-      
+
       leaf source-component-id {
         type leafref {
           path "/hw:hardware/hw:component/hw:name";
         }
         description
-          "Reference to the component name in the ietf-hardware 
-           model. This leaf creates a direct semantic link between 
-           the Power/Energy attributes and the physical component 
+          "Reference to the component name in the ietf-hardware
+           model. This leaf creates a direct semantic link between
+           the Power/Energy attributes and the physical component
            they describe. The name is unique only within a device;
            for identification across devices, use the 'uuid' leaf
            of the referenced component.";
@@ -137,70 +137,59 @@ module ietf-power-and-energy {
             base pe-types:power-state;
           }
           description
-            "The current operational Power State of this Component, 
-             as reported by the device. The leaf reflects the actual 
+            "The current operational Power State of this Component,
+             as reported by the device. The leaf reflects the actual
              observed Power State.";
         }
       }
-      
+
       uses pe-types:relationships;
     }
   }
-  
+
   container energy-control {
     description
-      "Energy control configuration, mirroring monitored objects. 
-       The operational tree ('list energy-object' in 
-       /energy-objects) will typically contain a significantly 
-       larger number of instances than the configuration tree here. 
-       The configuration tree represents the administrator's intent 
+      "Energy control configuration, mirroring monitored objects.
+       The operational tree ('list energy-object' in
+       /energy-objects) will typically contain a significantly
+       larger number of instances than the configuration tree here.
+       The configuration tree represents the administrator's intent
        and is limited to explicitly provisioned entries.";
     container energy-objects {
       description
-        "Configuration container for the list of administratively 
+        "Configuration container for the list of administratively
          provisioned Energy Objects.";
       list energy-object {
         key "id";
         description
           "Control entry for a specific Energy Object.";
-        
+
         leaf id {
           type leafref {
           path "/energy-objects/energy-object/id";
           require-instance false;
         }
-          description 
-            "An identifier that uniquely identifies the Energy 
+          description
+            "An identifier that uniquely identifies the Energy
              Object.";
         }
         container power-state {
           description
             "Container for Power State management.";
-          
+
           leaf admin {
             type identityref {
               base pe-types:power-state;
             }
             description
-              "The administratively requested Power State for this 
-               Component. This leaf represents the management system 
-               intended Power State. When the 'admin' and the 
-               respective 'oper' YANG leaf values differ, a 
-               transition toward the 'admin' Power State is in 
-               progress. Absence of a configured value indicates that 
-               the Component operates at its default Power State.";
-          }
-
-          leaf oper {
-            type leafref {
-              path "/energy-objects/energy-object/power-state/oper";
-              require-instance false;
-            }
-            description
-              "The current operational Power State of this Component, 
-               as reported by the device. 
-               References the corresponding operational Energy Object 
-               instance in the monitoring tree.";
+              "The administratively requested Power State for this
+               Component. This leaf represents the management system
+               intended Power State. When this leaf and the 'oper'
+               leaf of the same Energy Object in /energy-objects
+               differ, a transition toward the 'admin' Power State is
+               in progress. Absence of a configured value indicates
+               that the Component operates at its default Power
+               State.";
           }
         }
 
