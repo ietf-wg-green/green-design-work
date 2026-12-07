@@ -70,15 +70,16 @@ Table of Contents
      7.2.  Measurement Accuracy and Data Source Classification
      7.3.  Industry-Standard Certifications
    8.  Implementation Status
-   9.  Security Considerations
-   10. IANA Considerations
-     10.1.  YANG Module Name and URI Registry
-     10.2.  Accelerator Hardware Class
-     10.3.  Power and Energy Certification Types Registry
-   11. Acknowledgments
-   12. References
-     12.1.  Normative References
-     12.2.  Informative References
+   9.  Open Issues
+   10. Security Considerations
+   11. IANA Considerations
+     11.1.  YANG Module Name and URI Registry
+     11.2.  Accelerator Hardware Class
+     11.3.  Power and Energy Certification Types Registry
+   12. Acknowledgments
+   13. References
+     13.1.  Normative References
+     13.2.  Informative References
    Appendix A.  Example: Modeling a 750 W Power Supply
    Appendix B.  Changes
      B.1.  Changes from 03 to 04
@@ -403,7 +404,7 @@ Table of Contents
    with exactly one physical hardware component via source-component-id.
    As no hardware class exists for hardware accelerators such as GPUs,
    this document requests a new "accelerator" hardware class (see
-   Section 10.2).
+   Section 11.2).
 
    There are also cases where controllers generate their own set of
    UUIDs for the hardware components.  In such a case, it might be
@@ -955,7 +956,6 @@ Table of Contents
          leaf instantaneous-power-received {
            type uint64;
            units "milliwatts";
-           mandatory false;
            description
              "The Power that the Energy Object receives right now,
               summed over all its Power Inlets. It includes the Power
@@ -968,7 +968,6 @@ Table of Contents
          leaf instantaneous-power-provided {
            type uint64;
            units "milliwatts";
-           mandatory false;
            description
              "The Power that the Energy Object provides right now to
               other Energy Objects, summed over all its Power Outlets,
@@ -1884,7 +1883,21 @@ Table of Contents
    Push over UDP-based Transport for Configured Subscriptions
    [I-D.ietf-netconf-udp-notif].
 
-9.  Security Considerations
+9.  Open Issues
+
+   This section is to be removed before publication.
+
+   *  This document defines the term Power Cap, also known as a power
+      limit, because [I-D.ietf-green-terminology] does not define it.
+      The term is not specific to this YANG module:
+      [I-D.ietf-green-framework] and
+      [I-D.claise-green-capability-discovery] already use it, with a
+      reference to this document.  As suggested at IETF 127, the term
+      could instead be defined in [I-D.ietf-green-terminology] and
+      reused here, like the other GREEN terms.  Whether to move it is
+      open.  To be discussed with the Working Group.
+
+10.  Security Considerations
 
    This section is modeled after the template described in Section 3.7.1
    of [RFC9907].
@@ -1965,11 +1978,11 @@ Table of Contents
    This document does not define any RPC operations or YANG
    notifications.
 
-10.  IANA Considerations
+11.  IANA Considerations
 
    This document requests IANA to perform the following actions.
 
-10.1.  YANG Module Name and URI Registry
+11.1.  YANG Module Name and URI Registry
 
    IANA is requested to register the following URIs in the "IETF XML
    Registry" [RFC3688].
@@ -2068,7 +2081,7 @@ Table of Contents
 
    Table 7: IETF YANG Module Name Registry: ietf-power-and-energy-types
 
-10.2.  Accelerator Hardware Class
+11.2.  Accelerator Hardware Class
 
    IANA is requested to add the following enumeration to the
    IANAPhysicalClass textual convention in the IANA-maintained IANA-
@@ -2094,7 +2107,7 @@ Table of Contents
    Note to IANA: the value 16, the next unassigned IANAPhysicalClass
    value, is suggested for TBD1.
 
-10.3.  Power and Energy Certification Types Registry
+11.3.  Power and Energy Certification Types Registry
 
    IANA is requested to create a new registry named "Power and Energy
    Certification Types" within the "Power and Energy" registry group.
@@ -2190,7 +2203,7 @@ Table of Contents
    the iana-power-and-energy YANG module MUST be updated as defined in
    RFC XXXX.
 
-11.  Acknowledgments
+12.  Acknowledgments
 
    This work has benefited from the regular discussions on the GREEN
    Design Meetings.  The authors wish to thank the WG chairs, Rob Wilton
@@ -2200,9 +2213,9 @@ Table of Contents
    and Amanda Baber for their helpful comments and reviews of this
    document.
 
-12.  References
+13.  References
 
-12.1.  Normative References
+13.1.  Normative References
 
    [I-D.ietf-green-terminology]
               Chen, G., Boucadair, M., Wu, Q., Contreras, L. M., and M.
@@ -2287,7 +2300,7 @@ Table of Contents
               DOI 10.17487/RFC9911, December 2025,
               <https://www.rfc-editor.org/rfc/rfc9911>.
 
-12.2.  Informative References
+13.2.  Informative References
 
    [I-D.claise-green-capability-discovery]
               Claise, B., Warnke, N., Rahman, R., Chen, G., and G.
@@ -2586,6 +2599,8 @@ B.4.  Changes from 06 to 07
       key, a leafref to /energy-objects/energy-object/id, provides that
       link.  The oper leaf was configuration, and the operational Power
       State is reported in /energy-objects.
+
+   *  Added an Open Issues section.
 
 Authors' Addresses
 
