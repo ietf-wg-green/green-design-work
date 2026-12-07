@@ -3217,6 +3217,20 @@ service), force a Component into a state that damages hardware, or
 mask an ongoing attack by cycling Power States to disrupt
 monitoring. Access to this data node <span class="bcp14">SHOULD</span> be limited to
 authorized administrators via NACM.<a href="#section-10-5.1.1" class="pilcrow">¶</a></p>
+<p id="section-10-5.1.2">
+The timing of the requests also matters, whether they come from an
+attacker or from authorized managers. A request that arrives while
+the Energy Object is still in transition can keep it in transition
+longer than expected, and requests that change its Power State more
+often than it can complete the transitions keep it out of service
+and can increase its Energy consumption instead of reducing it. The
+time that a Component takes to enter and exit each Power State can
+be discovered with <span>[<a href="#I-D.claise-green-capability-discovery" class="cite xref">I-D.claise-green-capability-discovery</a>]</span>. Since a
+transition can take longer than that time, for example when a
+request is queued or delayed, or when several managers request
+transitions independently, a manager should confirm from
+/energy-objects/energy-object/power-state/oper that a transition
+has completed before requesting the next one.<a href="#section-10-5.1.2" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="section-10-5.2">
           <p id="section-10-5.2.1">/energy-control/energy-objects/energy-object/power-cap/limit:
@@ -4114,6 +4128,10 @@ State is reported in /energy-objects.<a href="#appendix-B.4-1.9.1" class="pilcro
 </li>
           <li class="normal" id="appendix-B.4-1.10">
             <p id="appendix-B.4-1.10.1">Added an Open Issues section.<a href="#appendix-B.4-1.10.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="appendix-B.4-1.11">
+            <p id="appendix-B.4-1.11.1">Security Considerations: timing of Power State requests
+(overlapping transitions, excessive switching).<a href="#appendix-B.4-1.11.1" class="pilcrow">¶</a></p>
 </li>
         </ul>
 </section>
