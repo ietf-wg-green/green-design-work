@@ -1211,4 +1211,7 @@ publication.
 - Added an Open Issues section.
 - Security Considerations: timing of Power State requests
   (overlapping transitions, excessive switching).
+- power-cap presence: removed "the Nameplate Power is the upper limit"
+  when no cap is enforced, since the Nameplate Power of a power supply
+  is its provided Power while a Power Cap limits the received Power.
 - Abstract: what the data model covers.
