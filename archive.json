@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-12-06T04:33:24.997708+00:00",
+  "timestamp": "2026-12-08T08:50:07.160673+00:00",
   "repo": "ietf-wg-green/green-design-work",
   "labels": [
     {
@@ -904,9 +904,24 @@
       "labels": [],
       "body": "The draft defines accuracy levels for measured values, but it does not state whether estimated values also carry an accuracy level, or whether estimated and measured values are meant to be comparable on the same accuracy scale.\n\nThis leaves the accuracy positioning of estimated unclear. Without clarification, applications may incorrectly assume an estimated value is comparable to a measured value of the same or similar accuracy, or may not know how to treat estimated values when comparing or aggregating data. This is a semantics question, not a request for fixed thresholds.",
       "createdAt": "2026-11-09T03:41:12Z",
-      "updatedAt": "2026-11-09T03:41:12Z",
+      "updatedAt": "2026-12-08T06:44:35Z",
       "closedAt": null,
-      "comments": []
+      "comments": [
+        {
+          "author": "bclaise",
+          "authorAssociation": "COLLABORATOR",
+          "body": "Thanks @williamchern \n\nThinking some more about this issue, I arrived to the conclusion that we need accuracy per direction.\n\nIn -06, one data-source-accuracy leaf covers both the received and the provided Power (and one covers both Energy counters), reporting \"the less accurate of the two\". This is inherited from RFC 7460, where eoPower was a single value.\n\nThe two directions are sometimes obtained differently, for example measured at the input of a power supply and estimated at its output from its efficiency. One shared leaf then hides the measured value. It also prevents computing the error bound of the consumption (received minus provided), which needs the accuracy of each value. Finally, \"the less accurate of the two\" forces a ranking of estimated against measured, which you showed is not defined.\n\nWith received and provided presence containers, each with its own value, data-source-accuracy, and measurement-local, these problems disappear. nameplate-power, power-cap, and discontinuity-time stay at the Energy Object level.\n\n",
+          "createdAt": "2026-12-07T12:31:46Z",
+          "updatedAt": "2026-12-07T12:31:46Z"
+        },
+        {
+          "author": "williamchern",
+          "authorAssociation": "COLLABORATOR",
+          "body": "Thanks for the clarification, it's quite clear now.\nWhen one of the values is estimated, you can still add or subtract the numbers, but the result is only a point estimate and should be treated as an approximate reference, not as a measured value with a quantified accuracy; because the estimated input carries no quantified error bound, no valid error bound can be derived for the result.",
+          "createdAt": "2026-12-08T06:44:35Z",
+          "updatedAt": "2026-12-08T06:44:35Z"
+        }
+      ]
     },
     {
       "number": 89,
@@ -4294,24 +4309,26 @@
       "id": "PR_kwDOP9HHVc8AAAABUIC7MA",
       "title": "Yang cleanups + open issues new section",
       "url": "https://github.com/ietf-wg-green/green-design-work/pull/102",
-      "state": "OPEN",
+      "state": "MERGED",
       "author": "bclaise",
       "authorAssociation": "COLLABORATOR",
       "assignees": [],
       "labels": [],
       "body": "* YANG cleanups, no change to the data model:\n  * Removed \"mandatory false\" from instantaneous-power-received and instantaneous-power-provided in ietf-power-and-energy-types. It restates the default value, and pyang --ietf warned about it (RFC 8407, Section 4.4).\n  * Removed the trailing whitespace in the three YANG modules \n* New Open Issues section",
       "createdAt": "2026-12-04T11:27:20Z",
-      "updatedAt": "2026-12-04T16:34:14Z",
+      "updatedAt": "2026-12-07T10:52:43Z",
       "baseRepository": "ietf-wg-green/green-design-work",
       "baseRefName": "main",
-      "baseRefOid": "401c272591e2a6504b9ebc27e6bdf0a5c2cd25e9",
+      "baseRefOid": "e90c313627d702387fce38fdf8bc1120e37693ff",
       "headRepository": "ietf-wg-green/green-design-work",
       "headRefName": "yang-cleanups",
-      "headRefOid": "d10aedff38ffbb7925a660d8c5dd007a86aa90b8",
-      "closedAt": null,
-      "mergedAt": null,
-      "mergedBy": null,
-      "mergeCommit": null,
+      "headRefOid": "0b23a5cd60fd987cb58bfb782e6438752e8ff92e",
+      "closedAt": "2026-12-07T10:52:43Z",
+      "mergedAt": "2026-12-07T10:52:43Z",
+      "mergedBy": "bclaise",
+      "mergeCommit": {
+        "oid": "ff350b7264242dc503e4ef5c8120bd9481944528"
+      },
       "comments": [
         {
           "author": "marisolpalmero",
@@ -4328,31 +4345,47 @@
           "updatedAt": "2026-12-04T12:44:58Z"
         }
       ],
-      "reviews": []
+      "reviews": [
+        {
+          "id": "PRR_kwDOP9HHVc8AAAABcnTf8w",
+          "commit": {
+            "abbreviatedOid": "d10aedf"
+          },
+          "author": "williamchern",
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "body": "All good.",
+          "createdAt": "2026-12-07T03:23:09Z",
+          "updatedAt": "2026-12-07T03:23:09Z",
+          "comments": []
+        }
+      ]
     },
     {
       "number": 103,
       "id": "PR_kwDOP9HHVc8AAAABUIV1gQ",
       "title": "Remove the oper leaf from /energy-control",
       "url": "https://github.com/ietf-wg-green/green-design-work/pull/103",
-      "state": "OPEN",
+      "state": "MERGED",
       "author": "bclaise",
       "authorAssociation": "COLLABORATOR",
       "assignees": [],
       "labels": [],
       "body": "The oper leaf in /energy-control/energy-objects/energy-object/power-state was added in draft-bcmj-green-power-and-energy-yang-06 to link an entry in /energy-control to the corresponding Energy Object in /energy-objects. Since draft-ietf-green-power-and-energy-yang-04, the id key of /energy-control, a leafref to /energy-objects/energy-object/id, provides that link.\n\nBtw, the oper leaf itself could not provide the solution: It is a leafref to the oper leaf of /energy-objects, without a predicate on the id. Its value is a Power State, such as power-state-on, which many Energy Objects share, so it does not identify one Energy Object.\n\nThe operational Power State is reported in /energy-objects/energy-object/power-state/oper, which is unchanged. This follows the same pattern as the Power Cap: the request in /energy-control, the state in /energy-objects.\n\nChanges:\n* YANG: oper removed from /energy-control; the admin description now refers to the oper leaf of the same Energy Object in /energy-objects.\n* Tree updated.\n* Section 3: the admin and oper leaves are located in /energy-control and /energy-objects respectively.\n* Change log: 06 to 07 bullet.",
       "createdAt": "2026-12-04T11:50:17Z",
-      "updatedAt": "2026-12-04T16:34:14Z",
+      "updatedAt": "2026-12-07T10:48:11Z",
       "baseRepository": "ietf-wg-green/green-design-work",
       "baseRefName": "main",
       "baseRefOid": "401c272591e2a6504b9ebc27e6bdf0a5c2cd25e9",
       "headRepository": "ietf-wg-green/green-design-work",
       "headRefName": "remove-control-oper",
       "headRefOid": "07d74db3e07063f0775b80203c961868f3d2430a",
-      "closedAt": null,
-      "mergedAt": null,
-      "mergedBy": null,
-      "mergeCommit": null,
+      "closedAt": "2026-12-07T10:48:11Z",
+      "mergedAt": "2026-12-07T10:48:11Z",
+      "mergedBy": "bclaise",
+      "mergeCommit": {
+        "oid": "e90c313627d702387fce38fdf8bc1120e37693ff"
+      },
       "comments": [
         {
           "author": "marisolpalmero",
@@ -4362,33 +4395,183 @@
           "updatedAt": "2026-12-04T12:38:56Z"
         }
       ],
-      "reviews": []
+      "reviews": [
+        {
+          "id": "PRR_kwDOP9HHVc8AAAABcnZQSw",
+          "commit": {
+            "abbreviatedOid": "07d74db"
+          },
+          "author": "williamchern",
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "body": "Confirmed: the change removes the redundant oper leaf from /energy-control, because the id leafref already links each control entry to its corresponding Energy Object, and keeps the operational power state only under /energy-objects/energy-object/power-state/oper, while /energy-control carries the admin request.",
+          "createdAt": "2026-12-07T03:39:26Z",
+          "updatedAt": "2026-12-07T03:39:26Z",
+          "comments": []
+        }
+      ]
     },
     {
       "number": 104,
       "id": "PR_kwDOP9HHVc8AAAABUJc6DA",
       "title": "Security Considerations: timing of Power State requests",
       "url": "https://github.com/ietf-wg-green/green-design-work/pull/104",
-      "state": "OPEN",
+      "state": "MERGED",
       "author": "bclaise",
       "authorAssociation": "COLLABORATOR",
       "assignees": [],
       "labels": [],
       "body": "Add a second paragraph to the admin leaf item: overlapping transitions and excessive switching, the transition times that can be discovered with the capability discovery draft, and confirming that a transition has completed from the oper leaf rather than from the elapsed time.\n\nFrom Luis Contreras' comment in the adoption call of draft-claise-green-capability-discovery-05",
       "createdAt": "2026-12-04T13:08:25Z",
-      "updatedAt": "2026-12-04T16:32:56Z",
+      "updatedAt": "2026-12-07T10:55:00Z",
       "baseRepository": "ietf-wg-green/green-design-work",
       "baseRefName": "main",
-      "baseRefOid": "401c272591e2a6504b9ebc27e6bdf0a5c2cd25e9",
+      "baseRefOid": "ff350b7264242dc503e4ef5c8120bd9481944528",
       "headRepository": "ietf-wg-green/green-design-work",
       "headRefName": "admin-request-timing",
-      "headRefOid": "b19b1cbf9f7a99d82fe74b9efda6905aa7a79055",
+      "headRefOid": "4f7c8cc035b8eede2f63a4b81f6006890d1f873f",
+      "closedAt": "2026-12-07T10:55:00Z",
+      "mergedAt": "2026-12-07T10:55:00Z",
+      "mergedBy": "bclaise",
+      "mergeCommit": {
+        "oid": "a7361d68cbb22b588292717d23ac2ea0f51b93df"
+      },
+      "comments": [],
+      "reviews": [
+        {
+          "id": "PRR_kwDOP9HHVc8AAAABcnclZA",
+          "commit": {
+            "abbreviatedOid": "b19b1cb"
+          },
+          "author": "williamchern",
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "body": "Fully agree,  each power-state transition should be confirmed to be completed before the next one is requested and repeated requests can prolong downtime and increase energy consumption.",
+          "createdAt": "2026-12-07T03:48:35Z",
+          "updatedAt": "2026-12-07T03:48:35Z",
+          "comments": []
+        }
+      ]
+    },
+    {
+      "number": 106,
+      "id": "PR_kwDOP9HHVc8AAAABUz1Oqg",
+      "title": "Accuracy per direction; estimated identities carry no quantified accuracy",
+      "url": "https://github.com/ietf-wg-green/green-design-work/pull/106",
+      "state": "OPEN",
+      "author": "bclaise",
+      "authorAssociation": "COLLABORATOR",
+      "assignees": [],
+      "labels": [],
+      "body": "Closes #88.\r\n\r\nIssue #88 asks whether estimated values carry an accuracy level and whether they can be compared with measured values. This PR answers it, and gives each direction (received and provided) its own accuracy, so that the model never has to combine two accuracies.\r\n\r\nEstimated versus measured (#88):\r\n\r\n* The estimated identities describe how a value is obtained, not how accurate it is: they carry no quantified accuracy, and an estimated value cannot be placed on the same scale as a measured value. Stated in the accuracy section, in the data-source-accuracy hierarchy, and in the accuracy-estimated identity.\r\n* The double-accounting bullet no longer attributes \"+/-30%\" to device estimates.\r\n* Operational Considerations: the error bound of a consumption computed as received minus provided is, in the worst case, the sum of the two error bounds. With the Appendix A power supply at +/-2%, the 24 W loss is +/-15.5 W. When one value is estimated, no error bound can be derived.\r\n\r\nAccuracy per direction:\r\n\r\n* power and energy each have a received and a provided presence container, each with its own value (instantaneous-power or total-energy), data-source-accuracy, and measurement-local. power-factor is also reported per direction. nameplate-power, power-cap, and discontinuity-time stay at the Energy Object level.\r\n* A container exists only when the Energy Object receives or provides Power or Energy in that direction, through its own Power Interfaces or, for an aggregating Energy Object, through the Energy Objects that it aggregates. This keeps the accuracy-like-parent default from applying to a direction that does not exist.\r\n* accuracy-like-parent inherits per direction. If the parent Energy Object does not report that direction, for example the provided Power of a power supply contained in a chassis, the accuracy is unknown, and the Energy Object SHOULD report it explicitly.\r\n* The tree, the RFC 7460 mapping table, the Appendix A example, and the change log are updated.\r\n\r\nThe framework draft uses the old leaf names (RFC 7460 table and PoE example) and will need a follow-up PR.",
+      "createdAt": "2026-12-07T12:34:38Z",
+      "updatedAt": "2026-12-08T06:48:15Z",
+      "baseRepository": "ietf-wg-green/green-design-work",
+      "baseRefName": "main",
+      "baseRefOid": "a7361d68cbb22b588292717d23ac2ea0f51b93df",
+      "headRepository": "ietf-wg-green/green-design-work",
+      "headRefName": "estimated-accuracy",
+      "headRefOid": "5229d2302b736184cc8daabb1f7132c5aea26634",
       "closedAt": null,
       "mergedAt": null,
       "mergedBy": null,
       "mergeCommit": null,
       "comments": [],
-      "reviews": []
+      "reviews": [
+        {
+          "id": "PRR_kwDOP9HHVc8AAAABc6uEDg",
+          "commit": {
+            "abbreviatedOid": "5229d23"
+          },
+          "author": "williamchern",
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "body": "It is absolutely reasonable to differentiate the two directions, borrowing the example mentioned in the draft, I guess it can be said that the received power factor describes the electrical quality of the power a device draws as a load, whereas sent power factor describes the electrical quality of the power it delivers to downstream loads.",
+          "createdAt": "2026-12-08T06:48:15Z",
+          "updatedAt": "2026-12-08T06:48:15Z",
+          "comments": []
+        }
+      ]
+    },
+    {
+      "number": 107,
+      "id": "PR_kwDOP9HHVc8AAAABU2yoAQ",
+      "title": "power-cap presence: drop the Nameplate Power as upper limit when no cap is enforced",
+      "url": "https://github.com/ietf-wg-green/green-design-work/pull/107",
+      "state": "OPEN",
+      "author": "bclaise",
+      "authorAssociation": "COLLABORATOR",
+      "assignees": [],
+      "labels": [],
+      "body": "The presence statement of the power-cap container in /energy-objects said: \"When this container is absent, no cap is enforced and the Nameplate Power is the upper limit.\"\n\nThe second half is not correct. For a power supply, the Nameplate Power is the rated provided Power (see the nameplate-power description), while a Power Cap limits the received Power, so the two are not comparable. Even for an Energy Object that only receives Power, the Nameplate Power is a design rating, not a limit that the device enforces.\n\nThis PR keeps \"When this container is absent, no cap is enforced.\" and adds a change log bullet. The YANG module is otherwise unchanged.",
+      "createdAt": "2026-12-07T15:31:22Z",
+      "updatedAt": "2026-12-08T06:57:38Z",
+      "baseRepository": "ietf-wg-green/green-design-work",
+      "baseRefName": "main",
+      "baseRefOid": "a7361d68cbb22b588292717d23ac2ea0f51b93df",
+      "headRepository": "ietf-wg-green/green-design-work",
+      "headRefName": "power-cap-presence",
+      "headRefOid": "b5a7e9c1c17e5f83b3b8cc7eabd0228ee82dd9ae",
+      "closedAt": null,
+      "mergedAt": null,
+      "mergedBy": null,
+      "mergeCommit": null,
+      "comments": [],
+      "reviews": [
+        {
+          "id": "PRR_kwDOP9HHVc8AAAABc60jWw",
+          "commit": {
+            "abbreviatedOid": "b5a7e9c"
+          },
+          "author": "williamchern",
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "body": "Good to me.",
+          "createdAt": "2026-12-08T06:57:38Z",
+          "updatedAt": "2026-12-08T06:57:38Z",
+          "comments": []
+        }
+      ]
+    },
+    {
+      "number": 108,
+      "id": "PR_kwDOP9HHVc8AAAABU21Npw",
+      "title": "Abstract: describe what the data model covers",
+      "url": "https://github.com/ietf-wg-green/green-design-work/pull/108",
+      "state": "OPEN",
+      "author": "bclaise",
+      "authorAssociation": "COLLABORATOR",
+      "assignees": [],
+      "labels": [],
+      "body": "The abstract was a single sentence. Following the abstracts of RFCs that define YANG data models (for example RFC 8343 and RFC 8345), it now says what the data model reports for each Energy Object (Power and Energy received and provided, with their accuracy, Nameplate Power, Power State, certifications, and relationships), what can be requested (Power State and Power Cap), and that its identities, types, and groupings can be reused by other data models, for example on a controller. It does not name the YANG modules.",
+      "createdAt": "2026-12-07T15:33:36Z",
+      "updatedAt": "2026-12-08T07:02:02Z",
+      "baseRepository": "ietf-wg-green/green-design-work",
+      "baseRefName": "main",
+      "baseRefOid": "a7361d68cbb22b588292717d23ac2ea0f51b93df",
+      "headRepository": "ietf-wg-green/green-design-work",
+      "headRefName": "abstract",
+      "headRefOid": "46b677e1b35cf66b9ce813610131a1581993a840",
+      "closedAt": null,
+      "mergedAt": null,
+      "mergedBy": null,
+      "mergeCommit": null,
+      "comments": [],
+      "reviews": [
+        {
+          "id": "PRR_kwDOP9HHVc8AAAABc63dlA",
+          "commit": {
+            "abbreviatedOid": "46b677e"
+          },
+          "author": "williamchern",
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "body": "Good.",
+          "createdAt": "2026-12-08T07:02:02Z",
+          "updatedAt": "2026-12-08T07:02:02Z",
+          "comments": []
+        }
+      ]
     }
   ]
 }
