@@ -220,15 +220,16 @@ Table of Contents
    through its Power Inlets, and provided is the Power or Energy flowing
    out of it to other Energy Objects through its Power Outlets.  Both
    can be non-zero at the same time: a power supply receives Power from
-   its source and provides Power to the device, and the difference is
-   its loss.  The same Power Interface can act as a Power Inlet and a
-   Power Outlet: a battery receives Power while charging and provides
-   Power while discharging.  The state of a battery, such as its charge
-   and capacity, is out of scope of this document; it is covered by the
-   Battery MIB [RFC7577].  For Power over Ethernet, the Power provided
-   by a switch is measured at its PoE ports, and the Power received by a
-   powered device at its own Power Inlet; the difference is dissipated
-   mainly in the cable and connectors.
+   its source and provides Power to the other Components of the device,
+   and the difference is its loss.  The same Power Interface can act as
+   a Power Inlet and a Power Outlet: a battery receives Power while
+   charging and provides Power while discharging.  The state of a
+   battery, such as its charge and capacity, is out of scope of this
+   document; it is covered by the Battery MIB [RFC7577].  For Power over
+   Ethernet, the Power provided by a switch is measured at its PoE
+   ports, and the Power received by a powered device at its own Power
+   Inlet; the difference is dissipated mainly in the cable and
+   connectors.
 
    The values of an Energy Object include those of the Energy Objects
    that it contains, following the containment tree of ietf-hardware
@@ -253,19 +254,21 @@ Table of Contents
    The Power received and the Power provided are sometimes obtained
    differently, for example measured at the Power Inlets of a power
    supply and estimated at its Power Outlets from its efficiency.  In
-   such a case, the accuracy of each is needed to compute the net Power
-   and its error bound (see Section 7).  For this reason, each direction
-   is reported in its own container, received or provided, with its own
-   data-source-accuracy and measurement-local leaves.  These are
-   presence containers: a container exists only when the Energy Object
-   receives or provides Power or Energy in that direction, through its
-   own Power Interfaces or through those of the Energy Objects that it
+   such a case, the accuracy of each is needed to assess the net Power
+   (see Section 7).  For this reason, each direction is reported in its
+   own container, received or provided, with its own data-source-
+   accuracy and measurement-local leaves.  These are presence
+   containers: a container exists only when the Energy Object can
+   receive or provide Power or Energy in that direction, through its own
+   Power Interfaces or through those of the Energy Objects that it
    contains.  For an Energy Object that has an aggregating relationship
    (Aggregation Relationship), a container exists when one of the Energy
-   Objects that it aggregates receives or provides Power or Energy in
-   that direction.  The power-factor leaf is also reported per
-   direction: at the Power Outlets, it is the Power Factor of the loads
-   that the Energy Object supplies.
+   Objects that it aggregates can receive or provide Power or Energy in
+   that direction.  A container remains when the Power in its direction
+   is zero: for example, the provided container of a battery remains
+   while the battery is charging.  The power-factor leaf is also
+   reported per direction: at the Power Outlets, it is the Power Factor
+   of the loads that the Energy Object supplies.
 
    A containment tree view of the Power and Energy Monitoring is
    presented.  The model uses the admin leaf in the power-state
@@ -474,8 +477,9 @@ Table of Contents
 
    The ietf-hardware YANG module [RFC8348] allows discovering all the
    device components, including the containment tree, and the parent/
-   child relationship, which is important for Energy/Power aggregation
-   (see the contains-child relationship in RFC 8348).
+   child relationship, which determines the Energy Objects whose values
+   an Energy Object includes (see the contains-child leaf-list in RFC
+   8348).
 
 5.  Relationship to the EMAN Work
 
@@ -1027,7 +1031,7 @@ Table of Contents
 
          container received {
            presence
-             "The Energy Object receives Power.";
+             "The Energy Object can receive Power.";
            description
              "The Power that the Energy Object receives, and its data
               source.";
@@ -1088,7 +1092,7 @@ Table of Contents
 
          container provided {
            presence
-             "The Energy Object provides Power.";
+             "The Energy Object can provide Power.";
            description
              "The Power that the Energy Object provides to other
               Energy Objects, and its data source.";
@@ -1221,7 +1225,7 @@ Table of Contents
 
          container received {
            presence
-             "The Energy Object receives Energy.";
+             "The Energy Object can receive Energy.";
            description
              "The Energy that the Energy Object receives, and its data
               source.";
@@ -1273,7 +1277,7 @@ Table of Contents
 
          container provided {
            presence
-             "The Energy Object provides Energy.";
+             "The Energy Object can provide Energy.";
            description
              "The Energy that the Energy Object provides to other
               Energy Objects, and its data source.";
@@ -1774,13 +1778,14 @@ Table of Contents
 
 7.  Operational Considerations
 
-   Heterogeneous sensor capabilities across Components complicate Power
-   and Energy aggregation.  Operators must use the data-source-accuracy
-   identities (e.g., accuracy-measured-bronze vs. accuracy-estimated) to
-   weight data reliability carefully before aggregating Power (the
-   received and provided instantaneous-power) and Energy (the received
-   and provided total-energy) values to avoid skewing Device Level
-   Energy Efficiency (DLEE) metrics.
+   Heterogeneous sensor capabilities across devices complicate the
+   aggregation of Power and Energy values, for example for network-wide
+   totals or Device Level Energy Efficiency (DLEE) metrics.  Operators
+   need to check the data-source-accuracy of each value before
+   aggregating: the error bounds of measured values add up, while an
+   estimated value carries no quantified accuracy, so that no error
+   bound can be derived for a total that includes it.  Only Energy
+   Objects that are not contained in one another are aggregated.
 
    The device reports the Power and Energy that each Energy Object
    receives and provides, not a single consumption value.  The
@@ -1968,9 +1973,9 @@ Table of Contents
 
    Explicit accuracy reporting enables:
 
-   *  Weighted aggregation: High-precision measurements carry
-      appropriate weight when calculating network-wide Energy
-      consumption
+   *  Error bounds: Derive the error bound of a network-wide Energy
+      consumption from the accuracy of the values that it includes, when
+      all of them are measured
 
    *  Upgrade prioritization: Identify devices with low-accuracy
       reporting for sensor upgrades or replacement
@@ -2642,7 +2647,11 @@ Appendix A.  Example: Modeling a 750 W Power Supply
            },
            "energy": {
              "received": { "total-energy": "288000000" },
-             "provided": { "total-energy": "270720000" },
+             "provided": {
+               "total-energy": "270720000",
+               "data-source-accuracy":
+                 "ietf-power-and-energy-types:accuracy-measured-red"
+             },
              "discontinuity-time": "2026-10-01T00:00:00Z"
            },
            "certifications": [ "iana-power-and-energy:c80-plus" ],
@@ -2658,12 +2667,17 @@ Appendix A.  Example: Modeling a 750 W Power Supply
            "power": {
              "received": {
                "instantaneous-power": "400000",
+               "power-factor": 98,
                "data-source-accuracy":
                  "ietf-power-and-energy-types:accuracy-measured-red"
              }
            },
            "energy": {
-             "received": { "total-energy": "288000000" },
+             "received": {
+               "total-energy": "288000000",
+               "data-source-accuracy":
+                 "ietf-power-and-energy-types:accuracy-measured-red"
+             },
              "discontinuity-time": "2026-10-01T00:00:00Z"
            }
          }
@@ -2692,9 +2706,9 @@ Appendix A.  Example: Modeling a 750 W Power Supply
    not imply a high efficiency: in this example, the Power Factor is 98%
    and the efficiency is 94%.
 
-   A battery is modeled in the same way: it reports received Power and
-   Energy while charging, and provided Power and Energy while
-   discharging.
+   A battery is modeled in the same way: it reports both a received and
+   a provided container; its received Power is non-zero while charging,
+   and its provided Power while discharging.
 
 Appendix B.  Changes
 
