@@ -264,8 +264,8 @@ example is given in {{psu-example}}.
 The Power received and the Power provided are sometimes obtained
 differently, for example measured at the Power Inlets of a power
 supply and estimated at its Power Outlets from its efficiency. In such
-a case, the accuracy of each is needed to compute the net Power and
-its error bound (see {{operational-considerations}}). For this reason,
+a case, the accuracy of each is needed to assess the net Power (see
+{{operational-considerations}}). For this reason,
 each direction is reported in its own container, received or provided,
 with its own data-source-accuracy and measurement-local leaves. These
 are presence containers: a container exists only when the Energy
@@ -1136,7 +1136,11 @@ encoded as JSON strings.
         },
         "energy": {
           "received": { "total-energy": "288000000" },
-          "provided": { "total-energy": "270720000" },
+          "provided": {
+            "total-energy": "270720000",
+            "data-source-accuracy":
+              "ietf-power-and-energy-types:accuracy-measured-red"
+          },
           "discontinuity-time": "2026-10-01T00:00:00Z"
         },
         "certifications": [ "iana-power-and-energy:c80-plus" ],
@@ -1157,7 +1161,11 @@ encoded as JSON strings.
           }
         },
         "energy": {
-          "received": { "total-energy": "288000000" },
+          "received": {
+            "total-energy": "288000000",
+            "data-source-accuracy":
+              "ietf-power-and-energy-types:accuracy-measured-red"
+          },
           "discontinuity-time": "2026-10-01T00:00:00Z"
         }
       }
