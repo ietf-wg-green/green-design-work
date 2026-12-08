@@ -127,8 +127,8 @@ be reused by other data models, for example on a controller.
 {::boilerplate bcp14-tagged}
 
 This document defines a YANG data model for Power and Energy
-Monitoring and control of devices within or connected to communication
-networks, for the use cases document in
+monitoring and control of devices within or connected to communication
+networks, for the use cases documented in
 {{?I-D.ietf-green-use-cases}}.
 
 The data model includes both the monitoring and control of Energy
@@ -246,8 +246,8 @@ minus its provided Power, so that Power passed from one Energy Object
 to another is not counted twice when the net Power of several Energy
 Objects is summed. An example is given in {{psu-example}}.
 
-A containment tree view of the Power and Energy Monitoring is
-presented. The model uses the admin leaf in the power-state container
+The tree diagram of the ietf-power-and-energy module is given at
+the end of this section. The model uses the admin leaf in the power-state container
 of /energy-control and the oper leaf in the power-state container of
 /energy-objects to represent the intended (administrative) and
 operational (actual) Power States respectively. The two leaves
@@ -555,8 +555,8 @@ aggregation at runtime and to avoid post-aggregation data confidence
 interval issues, operators and implementers should use the
 accuracy-like-parent identity as much as possible.
 
-YANG Push support eliminates device-side bucket storage by streaming
-Energy telemetry directly to controller-side via subscriptions.
+YANG-Push support eliminates device-side bucket storage by streaming
+Energy telemetry directly to the controller via subscriptions.
 Operators must verify the 'yang-push' bundle is enabled and validate
 push-max-operational limits accommodate all Component subscriptions,
 preventing notification flooding while avoiding memory overhead on the
@@ -625,8 +625,9 @@ identities:
   - Ones: All digits are valid, except trailing zeros.
 
 Percentage-based accuracy fails for small values. For example, +/-5% of
-100 mW is only 5 mW, which may be smaller than sensor noise. Industry
-standards (IEC 62053, IEC 61850-7-4) address this by specifying:
+100 mW is only 5 mW, which may be smaller than sensor noise. For this
+reason, each accuracy class is combined with an absolute threshold,
+and the accuracy is the larger of the two:
 Accuracy = MAX(percentage_error, absolute_threshold)
 
 The absolute threshold suffixes (`-1`, `-10`, `-100`, `-1000`) are
@@ -942,7 +943,7 @@ This document defines the initial version of the IANA-maintained
 `certification-type` identity in the `iana-power-and-energy` YANG
 module. The registry assigns string identity names for power and energy
 efficiency certification types, for use as identityref values in
-"ietf-power-and-energy" YANG module. The registered value is the
+the ietf-power-and-energy-types YANG module. The registered value is the
 unqualified identity name (e.g., energy-star or c80-plus). No
 numeric code points are assigned by this registry. Registry Template is
 as follows.
@@ -1215,3 +1216,4 @@ publication.
   when no cap is enforced, since the Nameplate Power of a power supply
   is its provided Power while a Power Cap limits the received Power.
 - Abstract: what the data model covers.
+- Editorial fixes.

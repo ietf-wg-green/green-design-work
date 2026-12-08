@@ -137,9 +137,9 @@ module ietf-power-and-energy {
             base pe-types:power-state;
           }
           description
-            "The current operational Power State of this Component,
-             as reported by the device. The leaf reflects the actual
-             observed Power State.";
+            "The current operational Power State of this Energy
+             Object, as reported by the device. The leaf reflects the
+             actual observed Power State.";
         }
       }
 
@@ -183,13 +183,13 @@ module ietf-power-and-energy {
             }
             description
               "The administratively requested Power State for this
-               Component. This leaf represents the management system
-               intended Power State. When this leaf and the 'oper'
-               leaf of the same Energy Object in /energy-objects
-               differ, a transition toward the 'admin' Power State is
-               in progress. Absence of a configured value indicates
-               that the Component operates at its default Power
-               State.";
+               Energy Object. This leaf represents the management
+               system intended Power State. When this leaf and the
+               'oper' leaf of the same Energy Object in
+               /energy-objects differ, a transition toward the
+               'admin' Power State is in progress. Absence of a
+               configured value indicates that the Energy Object
+               operates at its default Power State.";
           }
         }
 

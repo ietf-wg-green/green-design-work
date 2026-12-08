@@ -141,15 +141,10 @@ module ietf-power-and-energy-types {
        trailing zeros.
 
        Since percent-wise accuracy works poorly for very small
-       values, standards such as IEC 62053, IEC 61850-7-4 and
-       IEEE 1451 define accuracy classes based on a combination of
-       percent-wise accuracy and absolute accuracy thresholds.
-       E.g. +/-1 % of reading  +  +/-0.05 absolute units.
-
-       Similarly, for each percent-wise accuracy class, this module
-       defines a few absolute tolerance classes, indicated by
-       suffixes to the accuracy identity names. The suffixes indicate
-       absolute accuracy thresholds:
+       values, this module combines each percent-wise accuracy class
+       with an absolute accuracy threshold, indicated by a suffix to
+       the accuracy identity name; the accuracy is the larger of the
+       two. The suffixes indicate absolute accuracy thresholds:
           no suffix:   +/-0.5  absolute units
           -1:          +/-1    absolute unit
           -10:         +/-10   absolute units
