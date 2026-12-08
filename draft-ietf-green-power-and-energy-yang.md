@@ -241,10 +241,25 @@ by a switch is measured at its PoE ports, and the Power received by a
 powered device at its own Power Inlet; the difference is dissipated
 mainly in the cable and connectors.
 
+The values of an Energy Object include those of the Energy Objects
+that it contains, following the containment tree of ietf-hardware
+{{!RFC8348}}. For such an Energy Object, received is the Power or
+Energy that enters it, and provided is the Power or Energy that
+leaves it, through its own Power Interfaces or through those of the
+Energy Objects that it contains; the Power passed between the Energy
+Objects that it contains is internal to it and is not reported. For
+example, the Power received by a chassis is the Power that the device
+receives through the Power Inlets of its power supplies: it includes
+the loss of the power supplies and the Power used by the line cards,
+and the chassis does not provide Power to its line cards.
+
 The net Power of an Energy Object is its received Power
 minus its provided Power, so that Power passed from one Energy Object
 to another is not counted twice when the net Power of several Energy
-Objects is summed. An example is given in {{psu-example}}.
+Objects is summed. This holds only for Energy Objects that are not
+contained in one another, since the values of an Energy Object
+already include those of the Energy Objects that it contains. An
+example is given in {{psu-example}}.
 
 The Power received and the Power provided are sometimes obtained
 differently, for example measured at the Power Inlets of a power
@@ -255,8 +270,11 @@ each direction is reported in its own container, received or provided,
 with its own data-source-accuracy and measurement-local leaves. These
 are presence containers: a container exists only when the Energy
 Object receives or provides Power or Energy in that direction, through
-its own Power Interfaces or, for an aggregating Energy Object, through
-the Energy Objects that it aggregates. The power-factor leaf is also
+its own Power Interfaces or through those of the Energy Objects that
+it contains. For an Energy Object that has an aggregating relationship
+(Aggregation Relationship), a container exists when one of the Energy
+Objects that it aggregates receives or provides Power or Energy in
+that direction. The power-factor leaf is also
 reported per direction: at the Power Outlets, it is the Power Factor
 of the loads that the Energy Object supplies.
 
@@ -342,10 +360,14 @@ there is no relationship list under /energy-control); the
 relationship list under /energy-objects/energy-object is read-only
 operational data (config false).
 
-For relationships between Components within the same device (e.g.,
-between a Line Processing Unit (LPU) and a Switch Fabric Unit (SFU)),
-the device can typically determine and populate this data directly,
-without requiring external configuration.
+The Power Source Relationship (powered-by and powering) and the
+Aggregation Relationship (aggregated-by and aggregating) SHOULD NOT be
+established between Energy Objects of the same device, consistently
+with the EMAN framework {{?RFC7326}}. The values of an Energy
+Object already include those of the Energy Objects that it contains,
+and the Power passed between Components of a device often has no
+single source: for example, redundant power supplies that feed a
+shared backplane do not each power a given line card.
 
 Relationships between Energy Objects located on different devices are
 generally established and maintained at the controller or Energy
@@ -355,6 +377,13 @@ broader network topology, as discussed in
 inter-device relationship (e.g., using the peer's network-level UUID)
 when it has been made aware of it, but this module does not provide a
 mechanism to configure such relationships on the device itself.
+
+The Functional Enablement Relationship is also generally established
+at the controller or EnMS level, even between Components of the same
+device. Whether an Energy Object functions without another one
+depends on the redundancy, for example a Line Processing Unit (LPU)
+that requires only some of the Switch Fabric Units (SFUs) of the
+chassis, and on whether the network can reroute the traffic.
 
 A separate YANG module, ietf-power-and-energy-types, defines the
 identities for the accuracy of the Power and Energy data sources,
@@ -1051,20 +1080,41 @@ document.
 # Example: Modeling a 750 W Power Supply {#psu-example}
 
 This appendix shows how a 750 W power supply is modeled. The power
-supply, psu-1, is fed by outlet 7 of a PDU and powers the chassis of
-the device. Both are Components in the ietf-hardware module
-{{!RFC8348}}, and psu-1 is contained in the chassis. The values are
-illustrative: the power supply receives 400 W from the PDU and
-provides 376 W to the chassis, an efficiency of 94% at about half its
-Nameplate Power, and the Energy counters cover the 30 days at that load
-since their last discontinuity, reported in discontinuity-time.
+supply, psu-1, is fed by outlet 7 of a PDU and is contained in the
+chassis of the device; both are Components in the ietf-hardware module
+{{!RFC8348}}. The values are illustrative: the power supply receives
+400 W from the PDU and provides 376 W to the other Components of the
+device, an efficiency of 94% at about half its Nameplate Power, and
+the Energy counters cover the 30 days at that load since their last
+discontinuity, reported in discontinuity-time. The chassis contains
+the power supply: it reports the 400 W that the device receives, and
+no provided Power, as no Power leaves the device.
 
-The following instance data is encoded in JSON {{?RFC7951}}. Power is
-in milliwatts and Energy in milliwatt-hours, and the uint64 values are
+The following instance data is encoded in JSON {{?RFC7951}}. The
+ietf-hardware data shows a simplified view of the containment: the
+parent leaf of psu-1 is the chassis, and the source-component-id of
+each Energy Object is the name of its Component. Power is in
+milliwatts and Energy in milliwatt-hours, and the uint64 values are
 encoded as JSON strings.
 
 ~~~~ json
 {
+  "ietf-hardware:hardware": {
+    "component": [
+      {
+        "name": "chassis",
+        "class": "iana-hardware:chassis",
+        "uuid": "0b1e2f6c-4a57-4c3e-9d2a-7f3e5c1a9b20"
+      },
+      {
+        "name": "psu-1",
+        "class": "iana-hardware:power-supply",
+        "parent": "chassis",
+        "parent-rel-pos": 1,
+        "uuid": "5d8c3a41-2e7b-4f19-8c6d-1a4b9e7f2c35"
+      }
+    ]
+  },
   "ietf-power-and-energy:energy-objects": {
     "energy-object": [
       {
@@ -1093,25 +1143,23 @@ encoded as JSON strings.
         "relationship": [
           { "type": "ietf-power-and-energy-types:powered-by",
             "peer": [ { "id": "pdu-a-outlet-7",
-                        "details": "PDU A, outlet 7" } ] },
-          { "type": "ietf-power-and-energy-types:powering",
-            "peer": [ { "id": "chassis" } ] }
+                        "details": "PDU A, outlet 7" } ] }
         ]
       },
       {
         "id": "chassis",
         "source-component-id": "chassis",
         "power": {
-          "received": { "instantaneous-power": "376000" }
+          "received": {
+            "instantaneous-power": "400000",
+            "data-source-accuracy":
+              "ietf-power-and-energy-types:accuracy-measured-red"
+          }
         },
         "energy": {
-          "received": { "total-energy": "270720000" },
+          "received": { "total-energy": "288000000" },
           "discontinuity-time": "2026-10-01T00:00:00Z"
-        },
-        "relationship": [
-          { "type": "ietf-power-and-energy-types:powered-by",
-            "peer": [ { "id": "psu-1" } ] }
-        ]
+        }
       }
     ]
   }
@@ -1123,10 +1171,10 @@ From these values, a management system derives:
 - the loss of the power supply: 400 W - 376 W = 24 W;
 - its efficiency: 376 W / 400 W = 94%, which the Energy counters
   confirm over the period (270,720 Wh / 288,000 Wh);
-- the Power drawn from the PDU, by summing the net Power of the Energy
-  Objects: 24 W for the power supply plus 376 W for the chassis, that
-  is 400 W, without counting twice the Power passed from the power
-  supply to the chassis.
+- the Power drawn from the PDU: the received Power of the chassis,
+  400 W, which includes the loss of the power supply. The net Power of
+  the power supply is not added to that of the chassis, which contains
+  it: this would count its loss twice.
 
 The Power Factor and the efficiency are distinct metrics. The Power
 Factor is the ratio of real power to apparent power at an Alternating
@@ -1261,3 +1309,6 @@ publication.
 - Accuracy: the estimated identities carry no quantified accuracy;
   Operational Considerations: error bound of a consumption computed
   from the received and provided values.
+- Containment: the values of an Energy Object include those of the
+  Energy Objects that it contains; relationships within a device
+  clarified. Appendix A updated accordingly.
