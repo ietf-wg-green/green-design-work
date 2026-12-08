@@ -5,12 +5,12 @@
 GREEN                                                          B. Claise
 Internet-Draft                                   Everything OPS & Arrcus
 Intended status: Standards Track                                 G. Chen
-Expires: 10 June 2027                                             Huawei
+Expires: 11 June 2027                                             Huawei
                                                               M. Palmero
                                                               Individual
                                                              J. Lindblad
                                                              All For Eco
-                                                         7 December 2026
+                                                         8 December 2026
 
 
                       Power and Energy YANG Module
@@ -37,7 +37,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 10 June 2027.
+   This Internet-Draft will expire on 11 June 2027.
 
 Copyright Notice
 
@@ -1043,8 +1043,7 @@ Table of Contents
          container power-cap {
            presence
              "A Power Cap is enforced for this Energy Object. When this
-              container is absent, no cap is enforced and the Nameplate
-              Power is the upper limit.";
+              container is absent, no cap is enforced.";
            description
              "Container for the Power Cap in effect for this Energy
               Object.";
@@ -2345,9 +2344,9 @@ Table of Contents
               Feng, A. H., Francois, P., Graf, T., and B. Claise,
               "Extensible YANG Model for YANG-Push Notifications", Work
               in Progress, Internet-Draft, draft-ietf-netconf-notif-
-              envelope-07, 31 October 2026,
+              envelope-09, 8 December 2026,
               <https://datatracker.ietf.org/doc/html/draft-ietf-netconf-
-              notif-envelope-07>.
+              notif-envelope-09>.
 
    [I-D.ietf-netconf-udp-notif]
               Feng, A. H., Francois, P., Zhou, T., Graf, T., and P.
@@ -2619,6 +2618,11 @@ B.4.  Changes from 06 to 07
 
    *  Security Considerations: timing of Power State requests
       (overlapping transitions, excessive switching).
+
+   *  power-cap presence: removed "the Nameplate Power is the upper
+      limit" when no cap is enforced, since the Nameplate Power of a
+      power supply is its provided Power while a Power Cap limits the
+      received Power.
 
 Authors' Addresses
 
