@@ -1156,6 +1156,7 @@ encoded as JSON strings.
         "power": {
           "received": {
             "instantaneous-power": "400000",
+            "power-factor": 98,
             "data-source-accuracy":
               "ietf-power-and-energy-types:accuracy-measured-red"
           }
