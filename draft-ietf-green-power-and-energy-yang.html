@@ -12,7 +12,13 @@
 <meta content="
        This document defines a YANG data model for Power and Energy
 monitoring and control of devices within or connected to communication
-networks. 
+networks. For each Energy Object of a device, the data model reports
+the Power and Energy that it receives and provides, together with the
+accuracy of these values, as well as its Nameplate Power, its Power
+State, its certifications, and its relationships with other Energy
+Objects. It also allows an administrator or a controller to request a
+Power State or a Power Cap. Its identities, types, and groupings can
+be reused by other data models, for example on a controller. 
     " name="description">
 <meta content="xml2rfc 3.35.0" name="generator">
 <meta content="Internet-Draft" name="keyword">
@@ -1099,7 +1105,13 @@ svg {
       <h2 id="abstract"><a href="#abstract" class="selfRef">Abstract</a></h2>
 <p id="section-abstract-1">This document defines a YANG data model for Power and Energy
 monitoring and control of devices within or connected to communication
-networks.<a href="#section-abstract-1" class="pilcrow">¶</a></p>
+networks. For each Energy Object of a device, the data model reports
+the Power and Energy that it receives and provides, together with the
+accuracy of these values, as well as its Nameplate Power, its Power
+State, its certifications, and its relationships with other Energy
+Objects. It also allows an administrator or a controller to request a
+Power State or a Power Cap. Its identities, types, and groupings can
+be reused by other data models, for example on a controller.<a href="#section-abstract-1" class="pilcrow">¶</a></p>
 </section>
 <div id="status-of-memo">
 <section id="section-boilerplate.1">
@@ -4136,6 +4148,9 @@ State is reported in /energy-objects.<a href="#appendix-B.4-1.9.1" class="pilcro
             <p id="appendix-B.4-1.12.1">power-cap presence: removed "the Nameplate Power is the upper limit"
 when no cap is enforced, since the Nameplate Power of a power supply
 is its provided Power while a Power Cap limits the received Power.<a href="#appendix-B.4-1.12.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="appendix-B.4-1.13">
+            <p id="appendix-B.4-1.13.1">Abstract: what the data model covers.<a href="#appendix-B.4-1.13.1" class="pilcrow">¶</a></p>
 </li>
         </ul>
 </section>

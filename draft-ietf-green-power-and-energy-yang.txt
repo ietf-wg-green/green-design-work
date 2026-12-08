@@ -20,7 +20,14 @@ Abstract
 
    This document defines a YANG data model for Power and Energy
    monitoring and control of devices within or connected to
-   communication networks.
+   communication networks.  For each Energy Object of a device, the data
+   model reports the Power and Energy that it receives and provides,
+   together with the accuracy of these values, as well as its Nameplate
+   Power, its Power State, its certifications, and its relationships
+   with other Energy Objects.  It also allows an administrator or a
+   controller to request a Power State or a Power Cap. Its identities,
+   types, and groupings can be reused by other data models, for example
+   on a controller.
 
 Status of This Memo
 
@@ -2623,6 +2630,8 @@ B.4.  Changes from 06 to 07
       limit" when no cap is enforced, since the Nameplate Power of a
       power supply is its provided Power while a Power Cap limits the
       received Power.
+
+   *  Abstract: what the data model covers.
 
 Authors' Addresses
 
