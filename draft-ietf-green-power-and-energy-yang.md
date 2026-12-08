@@ -443,8 +443,8 @@ routers) generate the UUID, and the controller can query it.
 
 The ietf-hardware YANG module {{!RFC8348}} allows discovering all the
 device components, including the containment tree, and the parent/child
-relationship, which is important for Energy/Power aggregation (see the
-contains-child relationship in RFC 8348).
+relationship, which determines the Energy Objects whose values an
+Energy Object includes (see the contains-child leaf-list in RFC 8348).
 
 # Relationship to the EMAN Work
 
@@ -531,13 +531,14 @@ the following module.
 
 # Operational Considerations {#operational-considerations}
 
-Heterogeneous sensor capabilities across Components complicate Power
-and Energy aggregation. Operators must use the data-source-accuracy
-identities (e.g., accuracy-measured-bronze vs. accuracy-estimated) to
-weight data reliability carefully before aggregating Power (the
-received and provided instantaneous-power) and Energy (the received
-and provided total-energy) values to avoid skewing Device Level
-Energy Efficiency (DLEE) metrics.
+Heterogeneous sensor capabilities across devices complicate the
+aggregation of Power and Energy values, for example for network-wide
+totals or Device Level Energy Efficiency (DLEE) metrics. Operators
+need to check the data-source-accuracy of each value before
+aggregating: the error bounds of measured values add up, while an
+estimated value carries no quantified accuracy, so that no error bound
+can be derived for a total that includes it. Only Energy Objects that
+are not contained in one another are aggregated.
 
 The device reports the Power and Energy that each Energy Object
 receives and provides, not a single consumption value. The consumption
@@ -705,8 +706,9 @@ Example - A sensor with `accuracy-measured-gold-10` reports:
 
 Explicit accuracy reporting enables:
 
-- Weighted aggregation: High-precision measurements carry appropriate
-  weight when calculating network-wide Energy consumption
+- Error bounds: Derive the error bound of a network-wide Energy
+  consumption from the accuracy of the values that it includes, when
+  all of them are measured
 - Upgrade prioritization: Identify devices with low-accuracy reporting
   for sensor upgrades or replacement
 - Compliance validation: Automated verification against regulatory
