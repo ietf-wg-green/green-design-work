@@ -228,18 +228,18 @@ for Energy), together with the measurement accuracy, etc.
 
 Power and Energy are reported per direction, as unsigned values.
 Received is the Power or Energy flowing into the Energy Object through
-its Power Inlets, and provided is the Power or Energy flowing out of
-it to other Energy Objects through its Power Outlets. Both can be
-non-zero at the same time: a power supply receives Power from its
-source and provides Power to the device, and the difference is its
-loss. The same Power Interface can act as a Power Inlet and a Power
-Outlet: a battery receives Power while charging and provides Power
+its Power Inlets, and provided is the Power or Energy flowing out of it
+to other Energy Objects through its Power Outlets. Both can be non-zero
+at the same time: a power supply receives Power from its source and
+provides Power to the other Components of the device, and the difference
+is its loss. The same Power Interface can act as a Power Inlet and a
+Power Outlet: a battery receives Power while charging and provides Power
 while discharging. The state of a battery, such as its charge and
-capacity, is out of scope of this document; it is covered by the
-Battery MIB {{?RFC7577}}. For Power over Ethernet, the Power provided
-by a switch is measured at its PoE ports, and the Power received by a
-powered device at its own Power Inlet; the difference is dissipated
-mainly in the cable and connectors.
+capacity, is out of scope of this document; it is covered by the Battery
+MIB {{?RFC7577}}. For Power over Ethernet, the Power provided by a
+switch is measured at its PoE ports, and the Power received by a powered
+device at its own Power Inlet; the difference is dissipated mainly in
+the cable and connectors.
 
 The values of an Energy Object include those of the Energy Objects
 that it contains, following the containment tree of ietf-hardware
