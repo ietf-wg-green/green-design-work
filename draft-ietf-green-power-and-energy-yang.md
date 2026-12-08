@@ -269,12 +269,14 @@ a case, the accuracy of each is needed to assess the net Power (see
 each direction is reported in its own container, received or provided,
 with its own data-source-accuracy and measurement-local leaves. These
 are presence containers: a container exists only when the Energy
-Object receives or provides Power or Energy in that direction, through
-its own Power Interfaces or through those of the Energy Objects that
-it contains. For an Energy Object that has an aggregating relationship
-(Aggregation Relationship), a container exists when one of the Energy
-Objects that it aggregates receives or provides Power or Energy in
-that direction. The power-factor leaf is also
+Object can receive or provide Power or Energy in that direction,
+through its own Power Interfaces or through those of the Energy
+Objects that it contains. For an Energy Object that has an aggregating
+relationship (Aggregation Relationship), a container exists when one
+of the Energy Objects that it aggregates can receive or provide Power
+or Energy in that direction. A container remains when the Power in its
+direction is zero: for example, the provided container of a battery
+remains while the battery is charging. The power-factor leaf is also
 reported per direction: at the Power Outlets, it is the Power Factor
 of the loads that the Energy Object supplies.
 
@@ -1194,9 +1196,9 @@ provides to the Power it receives. A high Power Factor does not imply
 a high efficiency: in this example, the Power Factor is 98% and the
 efficiency is 94%.
 
-A battery is modeled in the same way: it reports received Power and
-Energy while charging, and provided Power and Energy while
-discharging.
+A battery is modeled in the same way: it reports both a received and
+a provided container; its received Power is non-zero while charging,
+and its provided Power while discharging.
 
 # Changes {#changes}
 

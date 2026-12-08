@@ -491,7 +491,7 @@ module ietf-power-and-energy-types {
 
       container received {
         presence
-          "The Energy Object receives Power.";
+          "The Energy Object can receive Power.";
         description
           "The Power that the Energy Object receives, and its data
            source.";
@@ -552,7 +552,7 @@ module ietf-power-and-energy-types {
 
       container provided {
         presence
-          "The Energy Object provides Power.";
+          "The Energy Object can provide Power.";
         description
           "The Power that the Energy Object provides to other
            Energy Objects, and its data source.";
@@ -685,7 +685,7 @@ module ietf-power-and-energy-types {
 
       container received {
         presence
-          "The Energy Object receives Energy.";
+          "The Energy Object can receive Energy.";
         description
           "The Energy that the Energy Object receives, and its data
            source.";
@@ -737,7 +737,7 @@ module ietf-power-and-energy-types {
 
       container provided {
         presence
-          "The Energy Object provides Energy.";
+          "The Energy Object can provide Energy.";
         description
           "The Energy that the Energy Object provides to other
            Energy Objects, and its data source.";
