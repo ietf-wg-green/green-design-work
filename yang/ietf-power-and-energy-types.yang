@@ -508,7 +508,8 @@ module ietf-power-and-energy-types {
           type power-factor;
           description
             "The percent value of the Power Factor measured at the
-             Power Inlets of the Energy Object. The Power Factor
+             Power Inlets of the Energy Object, including those of
+             the Energy Objects that it contains. The Power Factor
              applies to Alternating Current (AC) Power Inlets; for
              Direct Current (DC) Power Inlets, it is 100%, and the
              leaf is usually omitted. This information is important
