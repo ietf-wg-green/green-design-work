@@ -1193,10 +1193,10 @@ The Power Factor and the efficiency are distinct metrics. The Power
 Factor is the ratio of real power to apparent power at an Alternating
 Current (AC) Power Inlet or Power Outlet, and is considered to be 100%
 for Direct Current (DC). The efficiency of an Energy Object that
-provides Power, such as a power supply, is the ratio of the Power it
-provides to the Power it receives. A high Power Factor does not imply
-a high efficiency: in this example, the Power Factor is 98% and the
-efficiency is 94%.
+provides Power, such as a power supply, is the ratio of the real power
+that it provides to the real power that it receives. A high Power Factor
+does not imply a high efficiency: in this example, the Power Factor is
+98% and the efficiency is 94%.
 
 A battery is modeled in the same way: it reports both a received and
 a provided container; its received Power is non-zero while charging,
