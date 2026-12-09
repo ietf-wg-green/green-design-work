@@ -1283,8 +1283,8 @@ be reused by other data models, for example on a controller.<a href="#section-ab
 described in BCP 14 <span>[<a href="#RFC2119" class="cite xref">RFC2119</a>]</span> <span>[<a href="#RFC8174" class="cite xref">RFC8174</a>]</span> when, and only when, they
 appear in all capitals, as shown here.<a href="#section-1-1" class="pilcrow">¶</a></p>
 <p id="section-1-2">This document defines a YANG data model for Power and Energy
-Monitoring and control of devices within or connected to communication
-networks, for the use cases document in
+monitoring and control of devices within or connected to communication
+networks, for the use cases documented in
 <span>[<a href="#I-D.ietf-green-use-cases" class="cite xref">I-D.ietf-green-use-cases</a>]</span>.<a href="#section-1-2" class="pilcrow">¶</a></p>
 <p id="section-1-3">The data model includes both the monitoring and control of Energy
 Objects for networked devices.<a href="#section-1-3" class="pilcrow">¶</a></p>
@@ -1450,11 +1450,11 @@ its own Power Interfaces or, for an aggregating Energy Object, through
 the Energy Objects that it aggregates. The power-factor leaf is also
 reported per direction: at the Power Outlets, it is the Power Factor
 of the loads that the Energy Object supplies.<a href="#section-3-4" class="pilcrow">¶</a></p>
-<p id="section-3-5">A containment tree view of the Power and Energy Monitoring is
-presented. The model uses the admin leaf in the power-state container
-of /energy-control and the oper leaf in the power-state container of
-/energy-objects to represent the intended (administrative) and
-operational (actual) Power States respectively. The two leaves
+<p id="section-3-5">The tree diagram of the ietf-power-and-energy module is given at the end
+of this section. The model uses the admin leaf in the power-state
+container of /energy-control and the oper leaf in the power-state
+container of /energy-objects to represent the intended (administrative)
+and operational (actual) Power States respectively. The two leaves
 together form the complete Power State management interface. The
 operational tree ('container energy-objects') will typically contain a
 significantly larger number of instances than the configuration tree
@@ -1848,15 +1848,10 @@ module ietf-power-and-energy-types {
        trailing zeros.
 
        Since percent-wise accuracy works poorly for very small
-       values, standards such as IEC 62053, IEC 61850-7-4 and
-       IEEE 1451 define accuracy classes based on a combination of
-       percent-wise accuracy and absolute accuracy thresholds.
-       E.g. +/-1 % of reading  +  +/-0.05 absolute units.
-
-       Similarly, for each percent-wise accuracy class, this module
-       defines a few absolute tolerance classes, indicated by
-       suffixes to the accuracy identity names. The suffixes indicate
-       absolute accuracy thresholds:
+       values, this module combines each percent-wise accuracy class
+       with an absolute accuracy threshold, indicated by a suffix to
+       the accuracy identity name; the accuracy is the larger of the
+       two. The suffixes indicate absolute accuracy thresholds:
           no suffix:   +/-0.5  absolute units
           -1:          +/-1    absolute unit
           -10:         +/-10   absolute units
@@ -2750,9 +2745,9 @@ module ietf-power-and-energy {
             base pe-types:power-state;
           }
           description
-            "The current operational Power State of this Component,
-             as reported by the device. The leaf reflects the actual
-             observed Power State.";
+            "The current operational Power State of this Energy
+             Object, as reported by the device. The leaf reflects the
+             actual observed Power State.";
         }
       }
 
@@ -2796,13 +2791,13 @@ module ietf-power-and-energy {
             }
             description
               "The administratively requested Power State for this
-               Component. This leaf represents the management system
-               intended Power State. When this leaf and the 'oper'
-               leaf of the same Energy Object in /energy-objects
-               differ, a transition toward the 'admin' Power State is
-               in progress. Absence of a configured value indicates
-               that the Component operates at its default Power
-               State.";
+               Energy Object. This leaf represents the management
+               system intended Power State. When this leaf and the
+               'oper' leaf of the same Energy Object in
+               /energy-objects differ, a transition toward the
+               'admin' Power State is in progress. Absence of a
+               configured value indicates that the Energy Object
+               operates at its default Power State.";
           }
         }
 
@@ -3072,8 +3067,8 @@ implementation point of view, to facilitate data collection and
 aggregation at runtime and to avoid post-aggregation data confidence
 interval issues, operators and implementers should use the
 accuracy-like-parent identity as much as possible.<a href="#section-7-7" class="pilcrow">¶</a></p>
-<p id="section-7-8">YANG Push support eliminates device-side bucket storage by streaming
-Energy telemetry directly to controller-side via subscriptions.
+<p id="section-7-8">YANG-Push support eliminates device-side bucket storage by streaming
+Energy telemetry directly to the controller via subscriptions.
 Operators must verify the 'yang-push' bundle is enabled and validate
 push-max-operational limits accommodate all Component subscriptions,
 preventing notification flooding while avoiding memory overhead on the
@@ -3187,8 +3182,9 @@ quantified accuracy: no error bound can be assumed for an estimated
 value, and an estimated value cannot be placed on the same scale as a
 measured value.<a href="#section-7.2-4" class="pilcrow">¶</a></p>
 <p id="section-7.2-5">Percentage-based accuracy fails for small values. For example, +/-5% of
-100 mW is only 5 mW, which may be smaller than sensor noise. Industry
-standards (IEC 62053, IEC 61850-7-4) address this by specifying:
+100 mW is only 5 mW, which may be smaller than sensor noise. For this
+reason, each accuracy class is combined with an absolute threshold,
+and the accuracy is the larger of the two:
 Accuracy = MAX(percentage_error, absolute_threshold)<a href="#section-7.2-5" class="pilcrow">¶</a></p>
 <p id="section-7.2-6">The absolute threshold suffixes (<code>-1</code>, <code>-10</code>, <code>-100</code>, <code>-1000</code>) are
 expressed in the unit of the qualified value: milliwatts for Power,
@@ -3699,7 +3695,7 @@ registry group.<a href="#section-11.3-1" class="pilcrow">¶</a></p>
 <code>certification-type</code> identity in the <code>iana-power-and-energy</code> YANG
 module. The registry assigns string identity names for power and energy
 efficiency certification types, for use as identityref values in
-"ietf-power-and-energy" YANG module. The registered value is the
+the ietf-power-and-energy-types YANG module. The registered value is the
 unqualified identity name (e.g., energy-star or c80-plus). No
 numeric code points are assigned by this registry. Registry Template is
 as follows.<a href="#section-11.3-2" class="pilcrow">¶</a></p>
@@ -4330,6 +4326,9 @@ Object does not report the same data.<a href="#appendix-B.4-1.14.1" class="pilcr
             <p id="appendix-B.4-1.15.1">Accuracy: the estimated identities carry no quantified accuracy;
 Operational Considerations: error bound of a consumption computed
 from the received and provided values.<a href="#appendix-B.4-1.15.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="appendix-B.4-1.16">
+            <p id="appendix-B.4-1.16.1">Editorial fixes.<a href="#appendix-B.4-1.16.1" class="pilcrow">¶</a></p>
 </li>
         </ul>
 </section>
