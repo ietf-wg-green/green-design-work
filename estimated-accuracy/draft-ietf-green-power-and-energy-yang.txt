@@ -5,12 +5,12 @@
 GREEN                                                          B. Claise
 Internet-Draft                                   Everything OPS & Arrcus
 Intended status: Standards Track                                 G. Chen
-Expires: 11 June 2027                                             Huawei
+Expires: 12 June 2027                                             Huawei
                                                               M. Palmero
                                                               Individual
                                                              J. Lindblad
                                                              All For Eco
-                                                         8 December 2026
+                                                         9 December 2026
 
 
                       Power and Energy YANG Module
@@ -44,7 +44,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 11 June 2027.
+   This Internet-Draft will expire on 12 June 2027.
 
 Copyright Notice
 
@@ -908,8 +908,8 @@ Table of Contents
        }
        default 100;
        description
-         "The percent value of the Power Factor measurement.
-          Leaf often omitted, implying 100%.";
+         "The Power Factor, expressed as a percentage. When the leaf is
+          omitted, the Power Factor is 100%.";
      }
 
      identity power-state {
@@ -1019,10 +1019,13 @@ Table of Contents
              type power-factor;
              description
                "The percent value of the Power Factor measured at the
-                Power Inlets of the Energy Object. This information is
-                important for understanding the electrical
-                characteristics of the Energy Object and for correctly
-                interpreting the received Power data.";
+                Power Inlets of the Energy Object. The Power Factor
+                applies to Alternating Current (AC) Power Inlets; for
+                Direct Current (DC) Power Inlets, it is 100%, and the
+                leaf is usually omitted. This information is important
+                for understanding the electrical characteristics of the
+                Energy Object and for correctly interpreting the
+                received Power data.";
            }
            leaf data-source-accuracy {
              type identityref {
@@ -1082,9 +1085,14 @@ Table of Contents
              description
                "The percent value of the Power Factor measured at the
                 Power Outlets of the Energy Object, that is, the Power
-                Factor of the loads that it supplies. This information
-                is useful when these loads do not report their own
-                Power Factor.";
+                Factor of the loads that it supplies. The Power Factor
+                applies to AC Power Outlets, for example those of a
+                Power Distribution Unit (PDU), an uninterruptible power
+                supply, or an inverter; for DC Power Outlets, such as
+                the output of a power supply or Power over Ethernet, it
+                is 100%, and the leaf is usually omitted. This
+                information is useful when these loads do not report
+                their own Power Factor.";
            }
            leaf data-source-accuracy {
              type identityref {
@@ -2635,10 +2643,10 @@ Appendix A.  Example: Modeling a 750 W Power Supply
    Factor is the ratio of real power to apparent power at an Alternating
    Current (AC) Power Inlet or Power Outlet, and is considered to be
    100% for Direct Current (DC).  The efficiency of an Energy Object
-   that provides Power, such as a power supply, is the ratio of the
-   Power it provides to the Power it receives.  A high Power Factor does
-   not imply a high efficiency: in this example, the Power Factor is 98%
-   and the efficiency is 94%.
+   that provides Power, such as a power supply, is the ratio of the real
+   power that it provides to the real power that it receives.  A high
+   Power Factor does not imply a high efficiency: in this example, the
+   Power Factor is 98% and the efficiency is 94%.
 
    A battery is modeled in the same way: it reports received Power and
    Energy while charging, and provided Power and Energy while
