@@ -118,12 +118,18 @@ module ietf-power-and-energy {
       }
 
       uses pe-types:power-values {
-        refine "power/data-source-accuracy" {
+        refine "power/received/data-source-accuracy" {
+          default "pe-types:accuracy-like-parent";
+        }
+        refine "power/provided/data-source-accuracy" {
           default "pe-types:accuracy-like-parent";
         }
       }
       uses pe-types:energy-values {
-        refine "energy/data-source-accuracy" {
+        refine "energy/received/data-source-accuracy" {
+          default "pe-types:accuracy-like-parent";
+        }
+        refine "energy/provided/data-source-accuracy" {
           default "pe-types:accuracy-like-parent";
         }
       }
