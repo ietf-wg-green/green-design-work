@@ -4,21 +4,30 @@ module: ietf-power-and-energy
   |     +--ro id                     string
   |     +--ro source-component-id?   -> /hw:hardware/component/name
   |     +--ro power
-  |     |  +--ro instantaneous-power-received?   uint64
-  |     |  +--ro instantaneous-power-provided?   uint64
-  |     |  +--ro nameplate-power?                uint64
-  |     |  +--ro data-source-accuracy?           identityref
-  |     |  +--ro power-factor?                   power-factor
-  |     |  +--ro measurement-local?              boolean
+  |     |  +--ro received!
+  |     |  |  +--ro instantaneous-power?    uint64
+  |     |  |  +--ro power-factor?           power-factor
+  |     |  |  +--ro data-source-accuracy?   identityref
+  |     |  |  +--ro measurement-local?      boolean
+  |     |  +--ro provided!
+  |     |  |  +--ro instantaneous-power?    uint64
+  |     |  |  +--ro power-factor?           power-factor
+  |     |  |  +--ro data-source-accuracy?   identityref
+  |     |  |  +--ro measurement-local?      boolean
+  |     |  +--ro nameplate-power?   uint64
   |     |  +--ro power-cap!
   |     |     +--ro limit       uint64
   |     |     +--ro limiting?   boolean
   |     +--ro energy
-  |     |  +--ro total-energy-received?   yang:counter64
-  |     |  +--ro total-energy-provided?   yang:counter64
-  |     |  +--ro discontinuity-time?      yang:date-and-time
-  |     |  +--ro data-source-accuracy?    identityref
-  |     |  +--ro measurement-local?       boolean
+  |     |  +--ro received!
+  |     |  |  +--ro total-energy?           yang:counter64
+  |     |  |  +--ro data-source-accuracy?   identityref
+  |     |  |  +--ro measurement-local?      boolean
+  |     |  +--ro provided!
+  |     |  |  +--ro total-energy?           yang:counter64
+  |     |  |  +--ro data-source-accuracy?   identityref
+  |     |  |  +--ro measurement-local?      boolean
+  |     |  +--ro discontinuity-time?   yang:date-and-time
   |     +--ro certifications*        identityref
   |     +--ro power-state
   |     |  +--ro oper?   identityref
