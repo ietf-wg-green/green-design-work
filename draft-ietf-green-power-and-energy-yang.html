@@ -1421,36 +1421,55 @@ including the Nameplate Power and the Power Cap, and milliwatt-hours
 for Energy), together with the measurement accuracy, etc.<a href="#section-3-1" class="pilcrow">¶</a></p>
 <p id="section-3-2">Power and Energy are reported per direction, as unsigned values.
 Received is the Power or Energy flowing into the Energy Object through
-its Power Inlets, and provided is the Power or Energy flowing out of
-it to other Energy Objects through its Power Outlets. Both can be
-non-zero at the same time: a power supply receives Power from its
-source and provides Power to the device, and the difference is its
-loss. The same Power Interface can act as a Power Inlet and a Power
-Outlet: a battery receives Power while charging and provides Power
+its Power Inlets, and provided is the Power or Energy flowing out of it
+to other Energy Objects through its Power Outlets. Both can be non-zero
+at the same time: a power supply receives Power from its source and
+provides Power to the other Components of the device, and the difference
+is its loss. The same Power Interface can act as a Power Inlet and a
+Power Outlet: a battery receives Power while charging and provides Power
 while discharging. The state of a battery, such as its charge and
-capacity, is out of scope of this document; it is covered by the
-Battery MIB <span>[<a href="#RFC7577" class="cite xref">RFC7577</a>]</span>. For Power over Ethernet, the Power provided
-by a switch is measured at its PoE ports, and the Power received by a
-powered device at its own Power Inlet; the difference is dissipated
-mainly in the cable and connectors.<a href="#section-3-2" class="pilcrow">¶</a></p>
-<p id="section-3-3">The net Power of an Energy Object is its received Power
+capacity, is out of scope of this document; it is covered by the Battery
+MIB <span>[<a href="#RFC7577" class="cite xref">RFC7577</a>]</span>. For Power over Ethernet, the Power provided by a
+switch is measured at its PoE ports, and the Power received by a powered
+device at its own Power Inlet; the difference is dissipated mainly in
+the cable and connectors.<a href="#section-3-2" class="pilcrow">¶</a></p>
+<p id="section-3-3">The values of an Energy Object include those of the Energy Objects
+that it contains, following the containment tree of ietf-hardware
+<span>[<a href="#RFC8348" class="cite xref">RFC8348</a>]</span>. For such an Energy Object, received is the Power or
+Energy that enters it, and provided is the Power or Energy that
+leaves it, through its own Power Interfaces or through those of the
+Energy Objects that it contains; the Power passed between the Energy
+Objects that it contains is internal to it and is not reported. For
+example, the Power received by a chassis is the Power that the device
+receives through the Power Inlets of its power supplies: it includes
+the loss of the power supplies and the Power used by the line cards,
+and the chassis does not provide Power to its line cards.<a href="#section-3-3" class="pilcrow">¶</a></p>
+<p id="section-3-4">The net Power of an Energy Object is its received Power
 minus its provided Power, so that Power passed from one Energy Object
 to another is not counted twice when the net Power of several Energy
-Objects is summed. An example is given in <a href="#psu-example" class="auto internal xref">Appendix A</a>.<a href="#section-3-3" class="pilcrow">¶</a></p>
-<p id="section-3-4">The Power received and the Power provided are sometimes obtained
+Objects is summed. This holds only for Energy Objects that are not
+contained in one another, since the values of an Energy Object
+already include those of the Energy Objects that it contains. An
+example is given in <a href="#psu-example" class="auto internal xref">Appendix A</a>.<a href="#section-3-4" class="pilcrow">¶</a></p>
+<p id="section-3-5">The Power received and the Power provided are sometimes obtained
 differently, for example measured at the Power Inlets of a power
 supply and estimated at its Power Outlets from its efficiency. In such
-a case, the accuracy of each is needed to compute the net Power and
-its error bound (see <a href="#operational-considerations" class="auto internal xref">Section 7</a>). For this reason,
+a case, the accuracy of each is needed to assess the net Power (see
+<a href="#operational-considerations" class="auto internal xref">Section 7</a>). For this reason,
 each direction is reported in its own container, received or provided,
 with its own data-source-accuracy and measurement-local leaves. These
 are presence containers: a container exists only when the Energy
-Object receives or provides Power or Energy in that direction, through
-its own Power Interfaces or, for an aggregating Energy Object, through
-the Energy Objects that it aggregates. The power-factor leaf is also
+Object can receive or provide Power or Energy in that direction,
+through its own Power Interfaces or through those of the Energy
+Objects that it contains. For an Energy Object that has an aggregating
+relationship (Aggregation Relationship), a container exists when one
+of the Energy Objects that it aggregates can receive or provide Power
+or Energy in that direction. A container remains when the Power in its
+direction is zero: for example, the provided container of a battery
+remains while the battery is charging. The power-factor leaf is also
 reported per direction: at the Power Outlets, it is the Power Factor
-of the loads that the Energy Object supplies.<a href="#section-3-4" class="pilcrow">¶</a></p>
-<p id="section-3-5">The tree diagram of the ietf-power-and-energy module is given at the end
+of the loads that the Energy Object supplies.<a href="#section-3-5" class="pilcrow">¶</a></p>
+<p id="section-3-6">The tree diagram of the ietf-power-and-energy module is given at the end
 of this section. The model uses the admin leaf in the power-state
 container of /energy-control and the oper leaf in the power-state
 container of /energy-objects to represent the intended (administrative)
@@ -1462,8 +1481,8 @@ significantly larger number of instances than the configuration tree
 to explicitly provisioned entries, provides a compact self-contained
 view of the intent. For this reason, although an NMDA (Network
 Management Datastore Architecture) design with a single "state" leaf
-(per <span>[<a href="#RFC8342" class="cite xref">RFC8342</a>]</span>) was considered, it is not adopted in this document.<a href="#section-3-5" class="pilcrow">¶</a></p>
-<p id="section-3-6">The model also allows an administrator or controller to request a
+(per <span>[<a href="#RFC8342" class="cite xref">RFC8342</a>]</span>) was considered, it is not adopted in this document.<a href="#section-3-6" class="pilcrow">¶</a></p>
+<p id="section-3-7">The model also allows an administrator or controller to request a
 Power Cap on an Energy Object, for example to cap the Power of a GPU
 in a cluster. The requested limit is
 configured in the power-cap container in /energy-control. The device
@@ -1475,8 +1494,8 @@ by firmware; it is then reported in the operational state even if no
 cap is requested, and it can be lower than the requested limit. The
 range of limits that a Component accepts can be discovered before a
 limit is requested, with "A YANG Data Model for Power State Capability
-Discovery" <span>[<a href="#I-D.claise-green-capability-discovery" class="cite xref">I-D.claise-green-capability-discovery</a>]</span>.<a href="#section-3-6" class="pilcrow">¶</a></p>
-<p id="section-3-7">The existence of a Power Cap and its effect are reported separately. The
+Discovery" <span>[<a href="#I-D.claise-green-capability-discovery" class="cite xref">I-D.claise-green-capability-discovery</a>]</span>.<a href="#section-3-7" class="pilcrow">¶</a></p>
+<p id="section-3-8">The existence of a Power Cap and its effect are reported separately. The
 power-cap container in /energy-objects is present only while a cap is
 enforced, and the Energy Object then does not draw more Power than the
 enforced limit. The limiting leaf indicates whether the cap is
@@ -1486,14 +1505,14 @@ operation is reduced to stay within the limit. For example, with a cap
 of 300 W, a GPU that would draw 80 W when idle, or 200 W with a light
 workload, is not constrained (limiting is false), whereas a GPU that
 would draw 450 W during a training job is held at 300 W and runs more
-slowly (limiting is true).<a href="#section-3-7" class="pilcrow">¶</a></p>
-<p id="section-3-8">A management system cannot reliably derive the limiting indication by
+slowly (limiting is true).<a href="#section-3-8" class="pilcrow">¶</a></p>
+<p id="section-3-9">A management system cannot reliably derive the limiting indication by
 comparing the received Power with the enforced limit: the Power
 that the Energy Object would draw without the cap is not observable,
 caps are typically enforced as an average over a time window, and the
 measurement accuracy blurs the comparison. The device, which applies
-the cap, knows whether it is constraining the Energy Object.<a href="#section-3-8" class="pilcrow">¶</a></p>
-<p id="section-3-9">The id of an entry in /energy-control/energy-objects/energy-object
+the cap, knows whether it is constraining the Energy Object.<a href="#section-3-9" class="pilcrow">¶</a></p>
+<p id="section-3-10">The id of an entry in /energy-control/energy-objects/energy-object
 <span class="bcp14">SHOULD</span> be the id of an existing or anticipated entry in
 /energy-objects/energy-object. This allows an administrator or
 controller to correlate a configured Power State intent with the Energy
@@ -1501,15 +1520,15 @@ Object being monitored. The id is a leafref with require-instance
 false, so that the configuration can be created before the Energy
 Object is introduced and remains after it has disappeared from the
 system. If the referred Energy Object does not currently exist, the
-configuration item for it has no effect.<a href="#section-3-9" class="pilcrow">¶</a></p>
-<p id="section-3-10">The relationship list models the relationship between an Energy
+configuration item for it has no effect.<a href="#section-3-10" class="pilcrow">¶</a></p>
+<p id="section-3-11">The relationship list models the relationship between an Energy
 Object and its peer Energy Objects, using the
 <code>energy-relationship-type</code> identities: <code>powered-by</code> and <code>powering</code>
 (Power Source Relationship), <code>metered-by</code> and <code>metering</code> (Metering
 Relationship), <code>aggregated-by</code> and <code>aggregating</code> (Aggregation
 Relationship), and <code>enabled-by</code> and <code>enabling</code> (Functional Enablement
-Relationship).<a href="#section-3-10" class="pilcrow">¶</a></p>
-<p id="section-3-11">Each pair of identities expresses the same relationship from the
+Relationship).<a href="#section-3-11" class="pilcrow">¶</a></p>
+<p id="section-3-12">Each pair of identities expresses the same relationship from the
 perspective of each participant (e.g., if Energy Object A is powered-by
 Energy Object B, then Energy Object B is powering Energy Object A).
 These relationship categories, including their use for power/metering
@@ -1518,32 +1537,42 @@ are defined in <span>[<a href="#I-D.ietf-green-framework" class="cite xref">I-D.
 type, one or more peer Energy Objects can be identified via the <code>id</code>
 leaf within the <code>peer</code> list, a string value that is preferably the
 peer's UUID; if the UUID is not known, another identifier can be used,
-together with human-readable details captured in the <code>details</code> leaf.<a href="#section-3-11" class="pilcrow">¶</a></p>
-<p id="section-3-12">Regarding relationships among Energy Objects, this document does not
+together with human-readable details captured in the <code>details</code> leaf.<a href="#section-3-12" class="pilcrow">¶</a></p>
+<p id="section-3-13">Regarding relationships among Energy Objects, this document does not
 provide a mechanism to configure relationships on the device (i.e.,
 there is no relationship list under /energy-control); the
 relationship list under /energy-objects/energy-object is read-only
-operational data (config false).<a href="#section-3-12" class="pilcrow">¶</a></p>
-<p id="section-3-13">For relationships between Components within the same device (e.g.,
-between a Line Processing Unit (LPU) and a Switch Fabric Unit (SFU)),
-the device can typically determine and populate this data directly,
-without requiring external configuration.<a href="#section-3-13" class="pilcrow">¶</a></p>
-<p id="section-3-14">Relationships between Energy Objects located on different devices are
+operational data (config false).<a href="#section-3-13" class="pilcrow">¶</a></p>
+<p id="section-3-14">The Power Source Relationship (powered-by and powering) and the
+Aggregation Relationship (aggregated-by and aggregating) <span class="bcp14">SHOULD NOT</span> be
+established between Energy Objects of the same device, consistently
+with the EMAN framework <span>[<a href="#RFC7326" class="cite xref">RFC7326</a>]</span>. The values of an Energy
+Object already include those of the Energy Objects that it contains,
+and the Power passed between Components of a device often has no
+single source: for example, redundant power supplies that feed a
+shared backplane do not each power a given line card.<a href="#section-3-14" class="pilcrow">¶</a></p>
+<p id="section-3-15">Relationships between Energy Objects located on different devices are
 generally established and maintained at the controller or Energy
 Management System (EnMS) level, which has visibility into the
 broader network topology, as discussed in
 <span>[<a href="#I-D.ietf-green-framework" class="cite xref">I-D.ietf-green-framework</a>]</span>. A device may still report a known
 inter-device relationship (e.g., using the peer's network-level UUID)
 when it has been made aware of it, but this module does not provide a
-mechanism to configure such relationships on the device itself.<a href="#section-3-14" class="pilcrow">¶</a></p>
-<p id="section-3-15">A separate YANG module, ietf-power-and-energy-types, defines the
+mechanism to configure such relationships on the device itself.<a href="#section-3-15" class="pilcrow">¶</a></p>
+<p id="section-3-16">The Functional Enablement Relationship is also generally established
+at the controller or EnMS level, even between Components of the same
+device. Whether an Energy Object functions without another one
+depends on the redundancy, for example a Line Processing Unit (LPU)
+that requires only some of the Switch Fabric Units (SFUs) of the
+chassis, and on whether the network can reroute the traffic.<a href="#section-3-16" class="pilcrow">¶</a></p>
+<p id="section-3-17">A separate YANG module, ietf-power-and-energy-types, defines the
 identities for the accuracy of the Power and Energy data sources,
 the Power States, and the relationships between Energy Objects; the
 power-factor type; and the groupings for the Power values, the
 Energy values, the certifications, and the relationships of an
 Energy Object. Other modules, for example a controller-side module,
-can then reuse them without depending on the device data model.<a href="#section-3-15" class="pilcrow">¶</a></p>
-<div class="lang-yangtree sourcecode" id="section-3-16">
+can then reuse them without depending on the device data model.<a href="#section-3-17" class="pilcrow">¶</a></p>
+<div class="lang-yangtree sourcecode" id="section-3-18">
 <pre>
 module: ietf-power-and-energy
   +--ro energy-objects
@@ -1591,7 +1620,7 @@ module: ietf-power-and-energy
            |  +--rw admin?   identityref
            +--rw power-cap
               +--rw limit?   uint64
-</pre><a href="#section-3-16" class="pilcrow">¶</a>
+</pre><a href="#section-3-18" class="pilcrow">¶</a>
 </div>
 </section>
 </div>
@@ -1635,8 +1664,8 @@ and the UUIDs on the controller side. In general, the devices (such as
 routers) generate the UUID, and the controller can query it.<a href="#section-4-6" class="pilcrow">¶</a></p>
 <p id="section-4-7">The ietf-hardware YANG module <span>[<a href="#RFC8348" class="cite xref">RFC8348</a>]</span> allows discovering all the
 device components, including the containment tree, and the parent/child
-relationship, which is important for Energy/Power aggregation (see the
-contains-child relationship in RFC 8348).<a href="#section-4-7" class="pilcrow">¶</a></p>
+relationship, which determines the Energy Objects whose values an
+Energy Object includes (see the contains-child leaf-list in RFC 8348).<a href="#section-4-7" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="relationship-to-the-eman-work">
@@ -2190,9 +2219,7 @@ module ietf-power-and-energy-types {
 
       container received {
         presence
-          "The Energy Object receives Power, through its Power
-           Inlets or, for an aggregating Energy Object, through the
-           Energy Objects that it aggregates.";
+          "The Energy Object can receive Power.";
         description
           "The Power that the Energy Object receives, and its data
            source.";
@@ -2204,14 +2231,18 @@ module ietf-power-and-energy-types {
              summed over all its Power Inlets. It includes the
              Power that the Energy Object uses itself and the Power
              that it converts, passes on, or stores, for example in
-             a power supply or a charging battery. If the device
-             can measure this value, it MUST report it.";
+             a power supply or a charging battery. For an Energy
+             Object that contains other Energy Objects, it is the
+             Power that enters it, including through the Power
+             Inlets of the Energy Objects that it contains. If the
+             device can measure this value, it MUST report it.";
         }
         leaf power-factor {
           type power-factor;
           description
             "The percent value of the Power Factor measured at the
-             Power Inlets of the Energy Object. The Power Factor
+             Power Inlets of the Energy Object, including those of
+             the Energy Objects that it contains. The Power Factor
              applies to Alternating Current (AC) Power Inlets; for
              Direct Current (DC) Power Inlets, it is 100%, and the
              leaf is usually omitted. This information is important
@@ -2253,9 +2284,7 @@ module ietf-power-and-energy-types {
 
       container provided {
         presence
-          "The Energy Object provides Power, through its Power
-           Outlets or, for an aggregating Energy Object, through the
-           Energy Objects that it aggregates.";
+          "The Energy Object can provide Power.";
         description
           "The Power that the Energy Object provides to other
            Energy Objects, and its data source.";
@@ -2269,8 +2298,11 @@ module ietf-power-and-energy-types {
              Power over Ethernet, or a discharging battery. The
              difference between the received and the provided
              Power is the Power that the Energy Object dissipates or
-             stores. If the device can measure this value, it MUST
-             report it.";
+             stores. For an Energy Object that contains other Energy
+             Objects, it is the Power that leaves it, including
+             through the Power Outlets of the Energy Objects that it
+             contains, but not the Power passed between them. If the
+             device can measure this value, it MUST report it.";
         }
         leaf power-factor {
           type power-factor;
@@ -2390,9 +2422,7 @@ module ietf-power-and-energy-types {
 
       container received {
         presence
-          "The Energy Object receives Energy, through its Power
-           Inlets or, for an aggregating Energy Object, through the
-           Energy Objects that it aggregates.";
+          "The Energy Object can receive Energy.";
         description
           "The Energy that the Energy Object receives, and its data
            source.";
@@ -2444,9 +2474,7 @@ module ietf-power-and-energy-types {
 
       container provided {
         presence
-          "The Energy Object provides Energy, through its Power
-           Outlets or, for an aggregating Energy Object, through the
-           Energy Objects that it aggregates.";
+          "The Energy Object can provide Energy.";
         description
           "The Energy that the Energy Object provides to other
            Energy Objects, and its data source.";
@@ -2971,13 +2999,14 @@ module iana-power-and-energy {
       <h2 id="name-operational-considerations">
 <a href="#section-7" class="section-number selfRef">7. </a><a href="#name-operational-considerations" class="section-name selfRef">Operational Considerations</a>
       </h2>
-<p id="section-7-1">Heterogeneous sensor capabilities across Components complicate Power
-and Energy aggregation. Operators must use the data-source-accuracy
-identities (e.g., accuracy-measured-bronze vs. accuracy-estimated) to
-weight data reliability carefully before aggregating Power (the
-received and provided instantaneous-power) and Energy (the received
-and provided total-energy) values to avoid skewing Device Level
-Energy Efficiency (DLEE) metrics.<a href="#section-7-1" class="pilcrow">¶</a></p>
+<p id="section-7-1">Heterogeneous sensor capabilities across devices complicate the
+aggregation of Power and Energy values, for example for network-wide
+totals or Device Level Energy Efficiency (DLEE) metrics. Operators
+need to check the data-source-accuracy of each value before
+aggregating: the error bounds of measured values add up, while an
+estimated value carries no quantified accuracy, so that no error bound
+can be derived for a total that includes it. Only Energy Objects that
+are not contained in one another are aggregated.<a href="#section-7-1" class="pilcrow">¶</a></p>
 <p id="section-7-2">The device reports the Power and Energy that each Energy Object
 receives and provides, not a single consumption value. The consumption
 of an Energy Object is its net value, received minus provided, which a
@@ -3204,8 +3233,9 @@ milliwatts for a Power value.<a href="#section-7.2-6" class="pilcrow">¶</a></p>
 <p id="section-7.2-9">Explicit accuracy reporting enables:<a href="#section-7.2-9" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="section-7.2-10.1">
-            <p id="section-7.2-10.1.1">Weighted aggregation: High-precision measurements carry appropriate
-weight when calculating network-wide Energy consumption<a href="#section-7.2-10.1.1" class="pilcrow">¶</a></p>
+            <p id="section-7.2-10.1.1">Error bounds: Derive the error bound of a network-wide Energy
+consumption from the accuracy of the values that it includes, when
+all of them are measured<a href="#section-7.2-10.1.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-7.2-10.2">
             <p id="section-7.2-10.2.1">Upgrade prioritization: Identify devices with low-accuracy reporting
@@ -3963,6 +3993,10 @@ document.<a href="#section-12-1" class="pilcrow">¶</a></p>
         <dd>
 <span class="refAuthor">Feng, A. H.</span>, <span class="refAuthor">Francois, P.</span>, <span class="refAuthor">Zhou, T.</span>, <span class="refAuthor">Graf, T.</span>, and <span class="refAuthor">P. Lucente</span>, <span class="refTitle">"UDP-based Transport for Configured Subscriptions"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-ietf-netconf-udp-notif-27</span>, <time datetime="2026-11-17" class="refDate">17 November 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-ietf-netconf-udp-notif-27">https://datatracker.ietf.org/doc/html/draft-ietf-netconf-udp-notif-27</a>&gt;</span>. </dd>
 <dd class="break"></dd>
+<dt id="RFC7326">[RFC7326]</dt>
+        <dd>
+<span class="refAuthor">Parello, J.</span>, <span class="refAuthor">Claise, B.</span>, <span class="refAuthor">Schoening, B.</span>, and <span class="refAuthor">J. Quittek</span>, <span class="refTitle">"Energy Management Framework"</span>, <span class="seriesInfo">RFC 7326</span>, <span class="seriesInfo">DOI 10.17487/RFC7326</span>, <time datetime="2014-09" class="refDate">September 2014</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc7326">https://www.rfc-editor.org/rfc/rfc7326</a>&gt;</span>. </dd>
+<dd class="break"></dd>
 <dt id="RFC7460">[RFC7460]</dt>
         <dd>
 <span class="refAuthor">Chandramouli, M.</span>, <span class="refAuthor">Claise, B.</span>, <span class="refAuthor">Schoening, B.</span>, <span class="refAuthor">Quittek, J.</span>, and <span class="refAuthor">T. Dietz</span>, <span class="refTitle">"Monitoring and Control MIB for Power and Energy"</span>, <span class="seriesInfo">RFC 7460</span>, <span class="seriesInfo">DOI 10.17487/RFC7460</span>, <time datetime="2015-03" class="refDate">March 2015</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc7460">https://www.rfc-editor.org/rfc/rfc7460</a>&gt;</span>. </dd>
@@ -4002,19 +4036,40 @@ document.<a href="#section-12-1" class="pilcrow">¶</a></p>
 <a href="#appendix-A" class="section-number selfRef">Appendix A. </a><a href="#name-example-modeling-a-750-w-po" class="section-name selfRef">Example: Modeling a 750 W Power Supply</a>
       </h2>
 <p id="appendix-A-1">This appendix shows how a 750 W power supply is modeled. The power
-supply, psu-1, is fed by outlet 7 of a PDU and powers the chassis of
-the device. Both are Components in the ietf-hardware module
-<span>[<a href="#RFC8348" class="cite xref">RFC8348</a>]</span>, and psu-1 is contained in the chassis. The values are
-illustrative: the power supply receives 400 W from the PDU and
-provides 376 W to the chassis, an efficiency of 94% at about half its
-Nameplate Power, and the Energy counters cover the 30 days at that load
-since their last discontinuity, reported in discontinuity-time.<a href="#appendix-A-1" class="pilcrow">¶</a></p>
-<p id="appendix-A-2">The following instance data is encoded in JSON <span>[<a href="#RFC7951" class="cite xref">RFC7951</a>]</span>. Power is
-in milliwatts and Energy in milliwatt-hours, and the uint64 values are
+supply, psu-1, is fed by outlet 7 of a PDU and is contained in the
+chassis of the device; both are Components in the ietf-hardware module
+<span>[<a href="#RFC8348" class="cite xref">RFC8348</a>]</span>. The values are illustrative: the power supply receives
+400 W from the PDU and provides 376 W to the other Components of the
+device, an efficiency of 94% at about half its Nameplate Power, and
+the Energy counters cover the 30 days at that load since their last
+discontinuity, reported in discontinuity-time. The chassis contains
+the power supply: it reports the 400 W that the device receives, and
+no provided Power, as no Power leaves the device.<a href="#appendix-A-1" class="pilcrow">¶</a></p>
+<p id="appendix-A-2">The following instance data is encoded in JSON <span>[<a href="#RFC7951" class="cite xref">RFC7951</a>]</span>. The
+ietf-hardware data shows a simplified view of the containment: the
+parent leaf of psu-1 is the chassis, and the source-component-id of
+each Energy Object is the name of its Component. Power is in
+milliwatts and Energy in milliwatt-hours, and the uint64 values are
 encoded as JSON strings.<a href="#appendix-A-2" class="pilcrow">¶</a></p>
 <div class="breakable lang-json sourcecode" id="appendix-A-3">
 <pre>
 {
+  "ietf-hardware:hardware": {
+    "component": [
+      {
+        "name": "chassis",
+        "class": "iana-hardware:chassis",
+        "uuid": "0b1e2f6c-4a57-4c3e-9d2a-7f3e5c1a9b20"
+      },
+      {
+        "name": "psu-1",
+        "class": "iana-hardware:power-supply",
+        "parent": "chassis",
+        "parent-rel-pos": 1,
+        "uuid": "5d8c3a41-2e7b-4f19-8c6d-1a4b9e7f2c35"
+      }
+    ]
+  },
   "ietf-power-and-energy:energy-objects": {
     "energy-object": [
       {
@@ -4036,32 +4091,39 @@ encoded as JSON strings.<a href="#appendix-A-2" class="pilcrow">¶</a></p>
         },
         "energy": {
           "received": { "total-energy": "288000000" },
-          "provided": { "total-energy": "270720000" },
+          "provided": {
+            "total-energy": "270720000",
+            "data-source-accuracy":
+              "ietf-power-and-energy-types:accuracy-measured-red"
+          },
           "discontinuity-time": "2026-10-01T00:00:00Z"
         },
         "certifications": [ "iana-power-and-energy:c80-plus" ],
         "relationship": [
           { "type": "ietf-power-and-energy-types:powered-by",
             "peer": [ { "id": "pdu-a-outlet-7",
-                        "details": "PDU A, outlet 7" } ] },
-          { "type": "ietf-power-and-energy-types:powering",
-            "peer": [ { "id": "chassis" } ] }
+                        "details": "PDU A, outlet 7" } ] }
         ]
       },
       {
         "id": "chassis",
         "source-component-id": "chassis",
         "power": {
-          "received": { "instantaneous-power": "376000" }
+          "received": {
+            "instantaneous-power": "400000",
+            "power-factor": 98,
+            "data-source-accuracy":
+              "ietf-power-and-energy-types:accuracy-measured-red"
+          }
         },
         "energy": {
-          "received": { "total-energy": "270720000" },
+          "received": {
+            "total-energy": "288000000",
+            "data-source-accuracy":
+              "ietf-power-and-energy-types:accuracy-measured-red"
+          },
           "discontinuity-time": "2026-10-01T00:00:00Z"
-        },
-        "relationship": [
-          { "type": "ietf-power-and-energy-types:powered-by",
-            "peer": [ { "id": "psu-1" } ] }
-        ]
+        }
       }
     ]
   }
@@ -4078,10 +4140,10 @@ encoded as JSON strings.<a href="#appendix-A-2" class="pilcrow">¶</a></p>
 confirm over the period (270,720 Wh / 288,000 Wh);<a href="#appendix-A-5.2.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="appendix-A-5.3">
-          <p id="appendix-A-5.3.1">the Power drawn from the PDU, by summing the net Power of the Energy
-Objects: 24 W for the power supply plus 376 W for the chassis, that
-is 400 W, without counting twice the Power passed from the power
-supply to the chassis.<a href="#appendix-A-5.3.1" class="pilcrow">¶</a></p>
+          <p id="appendix-A-5.3.1">the Power drawn from the PDU: the received Power of the chassis,
+400 W, which includes the loss of the power supply. The net Power of
+the power supply is not added to that of the chassis, which contains
+it: this would count its loss twice.<a href="#appendix-A-5.3.1" class="pilcrow">¶</a></p>
 </li>
       </ul>
 <p id="appendix-A-6">The Power Factor and the efficiency are distinct metrics. The Power
@@ -4092,9 +4154,9 @@ provides Power, such as a power supply, is the ratio of the real power
 that it provides to the real power that it receives. A high Power Factor
 does not imply a high efficiency: in this example, the Power Factor is
 98% and the efficiency is 94%.<a href="#appendix-A-6" class="pilcrow">¶</a></p>
-<p id="appendix-A-7">A battery is modeled in the same way: it reports received Power and
-Energy while charging, and provided Power and Energy while
-discharging.<a href="#appendix-A-7" class="pilcrow">¶</a></p>
+<p id="appendix-A-7">A battery is modeled in the same way: it reports both a received and
+a provided container; its received Power is non-zero while charging,
+and its provided Power while discharging.<a href="#appendix-A-7" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="changes">
@@ -4329,6 +4391,11 @@ from the received and provided values.<a href="#appendix-B.4-1.15.1" class="pilc
 </li>
           <li class="normal" id="appendix-B.4-1.16">
             <p id="appendix-B.4-1.16.1">Editorial fixes.<a href="#appendix-B.4-1.16.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="appendix-B.4-1.17">
+            <p id="appendix-B.4-1.17.1">Containment: the values of an Energy Object include those of the
+Energy Objects that it contains; relationships within a device
+clarified. Appendix A updated accordingly.<a href="#appendix-B.4-1.17.1" class="pilcrow">¶</a></p>
 </li>
         </ul>
 </section>
