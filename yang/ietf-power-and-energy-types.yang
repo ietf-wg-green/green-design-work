@@ -486,9 +486,7 @@ module ietf-power-and-energy-types {
 
       container received {
         presence
-          "The Energy Object receives Power, through its Power
-           Inlets or, for an aggregating Energy Object, through the
-           Energy Objects that it aggregates.";
+          "The Energy Object can receive Power.";
         description
           "The Power that the Energy Object receives, and its data
            source.";
@@ -500,14 +498,18 @@ module ietf-power-and-energy-types {
              summed over all its Power Inlets. It includes the
              Power that the Energy Object uses itself and the Power
              that it converts, passes on, or stores, for example in
-             a power supply or a charging battery. If the device
-             can measure this value, it MUST report it.";
+             a power supply or a charging battery. For an Energy
+             Object that contains other Energy Objects, it is the
+             Power that enters it, including through the Power
+             Inlets of the Energy Objects that it contains. If the
+             device can measure this value, it MUST report it.";
         }
         leaf power-factor {
           type power-factor;
           description
             "The percent value of the Power Factor measured at the
-             Power Inlets of the Energy Object. The Power Factor
+             Power Inlets of the Energy Object, including those of
+             the Energy Objects that it contains. The Power Factor
              applies to Alternating Current (AC) Power Inlets; for
              Direct Current (DC) Power Inlets, it is 100%, and the
              leaf is usually omitted. This information is important
@@ -549,9 +551,7 @@ module ietf-power-and-energy-types {
 
       container provided {
         presence
-          "The Energy Object provides Power, through its Power
-           Outlets or, for an aggregating Energy Object, through the
-           Energy Objects that it aggregates.";
+          "The Energy Object can provide Power.";
         description
           "The Power that the Energy Object provides to other
            Energy Objects, and its data source.";
@@ -565,8 +565,11 @@ module ietf-power-and-energy-types {
              Power over Ethernet, or a discharging battery. The
              difference between the received and the provided
              Power is the Power that the Energy Object dissipates or
-             stores. If the device can measure this value, it MUST
-             report it.";
+             stores. For an Energy Object that contains other Energy
+             Objects, it is the Power that leaves it, including
+             through the Power Outlets of the Energy Objects that it
+             contains, but not the Power passed between them. If the
+             device can measure this value, it MUST report it.";
         }
         leaf power-factor {
           type power-factor;
@@ -686,9 +689,7 @@ module ietf-power-and-energy-types {
 
       container received {
         presence
-          "The Energy Object receives Energy, through its Power
-           Inlets or, for an aggregating Energy Object, through the
-           Energy Objects that it aggregates.";
+          "The Energy Object can receive Energy.";
         description
           "The Energy that the Energy Object receives, and its data
            source.";
@@ -740,9 +741,7 @@ module ietf-power-and-energy-types {
 
       container provided {
         presence
-          "The Energy Object provides Energy, through its Power
-           Outlets or, for an aggregating Energy Object, through the
-           Energy Objects that it aggregates.";
+          "The Energy Object can provide Energy.";
         description
           "The Energy that the Energy Object provides to other
            Energy Objects, and its data source.";
