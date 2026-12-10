@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-12-08T08:50:07.160673+00:00",
+  "timestamp": "2026-12-10T11:47:23.359356+00:00",
   "repo": "ietf-wg-green/green-design-work",
   "labels": [
     {
@@ -110,15 +110,15 @@
       "id": "I_kwDOP9HHVc7SjYCc",
       "title": "Traceability",
       "url": "https://github.com/ietf-wg-green/green-design-work/issues/4",
-      "state": "OPEN",
+      "state": "CLOSED",
       "author": "bclaise",
       "authorAssociation": "COLLABORATOR",
       "assignees": [],
       "labels": [],
       "body": "How to add the traceability to source id? For example, the validation coming from draft-ietf-opsawg-yang-provenance, in the controller\n\nThis might be another attribute, next to the source-id... \n   +--rw sources\n     |  +--rw source* [id]\n     |     +--rw id            source-id\n     |     +--rw mechanisms*   -> ../../../mechanisms/mechanism/name\n     |     +--ro tracebility-verified *\n\n\n",
       "createdAt": "2025-10-20T13:38:32Z",
-      "updatedAt": "2026-06-17T07:47:42Z",
-      "closedAt": null,
+      "updatedAt": "2026-12-09T15:20:03Z",
+      "closedAt": "2026-12-09T15:20:03Z",
       "comments": [
         {
           "author": "marisolpalmero",
@@ -133,6 +133,13 @@
           "body": "@bclaise, could we have your view on following points?\n\n* should the source-id be linked to a signature  in its own? or linked to another kind of counters to be signed?\n\n* different situations:\nsource-id initiated by the device or by the device?\n\n* provenance=certificate for source-id?\n\n\n",
           "createdAt": "2026-06-17T07:47:42Z",
           "updatedAt": "2026-06-17T07:47:42Z"
+        },
+        {
+          "author": "marisolpalmero",
+          "authorAssociation": "COLLABORATOR",
+          "body": "mail sent to the GREEN provenance and GREEN YANG data model authors:\nHi ,We would like to progress on the issue #4, opened by Benoit sometime ago:https://github.com/ietf-wg-green/green-design-work/issues/4\n\nIt refers\u00a0to\u00a0\"Traceability\" in the GREEN design repo, asking how to link the validation done under draft-ietf-opsawg-yang-provenance to a source id.\n\n\nThe two drafts, provenance OPSAWG and GREEN provenance drafts, split the work like this:\n\n- draft-ietf-opsawg-yang-provenance: how to sign YANG data with COSE, how to carry the signature (leaf, notification, instance data, annotation), and how the receiver verifies it. It ends with a result: valid or not.\n- draft-madpr-green-provenance-01: where the controller records that result. It adds five read-only leaves to the GREEN controller model (draft-swepcarl-green-controller-yang), at node and component level: provenance-key-id, provenance-key-owner (device, controller or external authority), traceability-verified, traceability-last-verified and traceability-failure-reason. The signature itself is not stored yet.\nThe controller assigns its own identifier to each node. The device's own id is kept separately, in the references field of the controller model.\u00a0So the link works only if your source is a node or a component in the controller model.\nTwo questions or clarifications I would like your view on:* I understand the traceability should remain in the controller model, but is the source a node, a component, or something else? because it could be coming from an external authority; probably to clarify, but my understanding from the discussions on the mic, at IETF 127, Mahesh mentioned that it is out of scope for the charter\n* The green provenance proposal does not define certificate or key management, it only covers who owns the key: a device, a controller, or an external authority. Should the draft extend to \"traceability\"?\n\n\n- Jan: where an energy source fits in the controller model, as a node or as a component with a reference (issue #11 in the provenance repo).\n- To all: whether the controller should keep the detached signature for offline verification, an optional leaf (issue #13).\n\nIssues:\nhttps://github.com/marisolpalmero/green-provenance/issues/11\nhttps://github.com/marisolpalmero/green-provenance/issues/13\n\nI will like to close issue #4, saying that it is in scope or not, and if yes, we will need to have a follow up on the controller and the GREEN provenance drafts.Best regards,\nMarisol",
+          "createdAt": "2026-12-09T08:31:27Z",
+          "updatedAt": "2026-12-09T08:31:27Z"
         }
       ]
     },
@@ -150,7 +157,7 @@
       "labels": [],
       "body": "Should we replace \"accuracy-measured-red\" by \"accuracy-measured-platinium\" to mantain the logic of the next level in tiered systems (e.g., loyalty programs, credit cards, medals)?\n        \u2514\u2500\u2500 accuracy-measured\n             \u251c\u2500\u2500 accuracy-measured-bronze\n             \u251c\u2500\u2500 accuracy-measured-silver\n             \u251c\u2500\u2500 accuracy-measured-gold\n             \u251c\u2500\u2500 accuracy-measured-red <<<<<<<<< to be replaced by accuracy-measured-platinium?",
       "createdAt": "2025-12-12T08:23:15Z",
-      "updatedAt": "2026-11-18T19:56:05Z",
+      "updatedAt": "2026-12-08T14:28:16Z",
       "closedAt": "2026-11-18T19:56:05Z",
       "comments": [
         {
@@ -159,6 +166,13 @@
           "body": "@janlindblad what do you think about that one?\n",
           "createdAt": "2026-08-06T10:17:06Z",
           "updatedAt": "2026-08-06T10:17:06Z"
+        },
+        {
+          "author": "janlindblad",
+          "authorAssociation": "COLLABORATOR",
+          "body": "Platinum would do perfectly. We can go with that instead.",
+          "createdAt": "2026-12-08T14:28:16Z",
+          "updatedAt": "2026-12-08T14:28:16Z"
         }
       ]
     },
@@ -455,7 +469,7 @@
       "labels": [],
       "body": "From Tony Li\n\n    1) I would like to propose that we stop using accuracy banding and instead just include numerical values.  Old school resistors used a color code to represent accuracy because they had only a single strip of color to work with.  Fortunately, YANG is much more expressive.  There is no need for us to hobble ourselves with bands when we are perfectly capable of expressing explicit error bounds, such at 650W \u00b130W or 700W \u00b110%.  This would be the scientifically accurate thing to do.\n\n\nThis issue was also covered at https://github.com/ietf-wg-green/green-design-work/issues/43\n\n    The notion of accuracy bands and tolerance classes seems unnecessary. We have the capability of transmitting numbers. If I know that my measurement is +/- 23.7%, why not just say so?\n\nHowever, this issue was closed automatically due to a link PR",
       "createdAt": "2026-07-04T07:53:38Z",
-      "updatedAt": "2026-08-06T10:17:48Z",
+      "updatedAt": "2026-12-08T14:48:30Z",
       "closedAt": null,
       "comments": [
         {
@@ -464,6 +478,13 @@
           "body": "see also #7 ",
           "createdAt": "2026-08-06T10:17:48Z",
           "updatedAt": "2026-08-06T10:17:48Z"
+        },
+        {
+          "author": "janlindblad",
+          "authorAssociation": "COLLABORATOR",
+          "body": "There were essentially three reasons why I chose the bronze-silver-gold-... model in the first version I proposed:\n+ I wanted to create an incentive for OEMs to not only declare their accuracy, but to improve it over time. By giving certain thresholds value-bound names like \"gold\" it would create a slight pressure to go from +/-6% to +/-3.5% and someone with 23.7 would have to live with a \"bronze\" categorization. \n+ I wanted to allow simple implementations of the controller, which is confronted with the task of generating aggregate accuracy values based on data from a large number of sources. Safely summing up \"650W +/- 30W\" with \"700W +/- 10%\" and \"xxxW +/- 23.7%\" is non trivial and a hassle with fluctuating numbers.\n+ Reporting a % value is problematic for values that might be close to zero. 0.001 W > 0.0 W +/- 23.7% meaning a 1 mW measurement error does not even qualify for a \"bronze\" label if the system reports 0.0W. This is probably one reason why electricity knowledgeable organizations like IEEE and IEC do their accuracy reporting in classes rather than free form % values. Classes can and do have a little more complex definitions than just a % number.\n\nI am certainly open to other suggestions, but a simple % accuracy number is not very useful imho.",
+          "createdAt": "2026-12-08T14:48:30Z",
+          "updatedAt": "2026-12-08T14:48:30Z"
         }
       ]
     },
@@ -740,7 +761,7 @@
       "id": "I_kwDOP9HHVc8AAAABLa3J3w",
       "title": "Controller YANG Module: Poll result during Vienna IETF 126",
       "url": "https://github.com/ietf-wg-green/green-design-work/issues/70",
-      "state": "OPEN",
+      "state": "CLOSED",
       "author": "marisolpalmero",
       "authorAssociation": "COLLABORATOR",
       "assignees": [
@@ -749,8 +770,8 @@
       "labels": [],
       "body": "\"Should the base network controller model be scoped to include more than just power/energy attributes?\" \u2192 Yes: 16, No: 2, NoOp: 5. The working group agreed? the model's scope should expand beyond just power/energy?.\n\nNext?",
       "createdAt": "2026-08-04T13:59:54Z",
-      "updatedAt": "2026-08-06T10:10:32Z",
-      "closedAt": null,
+      "updatedAt": "2026-12-09T13:02:05Z",
+      "closedAt": "2026-12-09T13:02:05Z",
       "comments": [
         {
           "author": "marisolpalmero",
@@ -765,6 +786,13 @@
           "body": "1st option: decide to move the GREEN provenance draft to the controller. \n2nd option: more generic... move it outside of the GREEN WG, with an independent annotation linked to the RFC 7952\n\nTo be discussed with the GREEN provenance authors.",
           "createdAt": "2026-08-06T09:15:14Z",
           "updatedAt": "2026-08-06T09:15:14Z"
+        },
+        {
+          "author": "bclaise",
+          "authorAssociation": "COLLABORATOR",
+          "body": "This issue is not for the GREEN YANG",
+          "createdAt": "2026-12-09T13:02:05Z",
+          "updatedAt": "2026-12-09T13:02:05Z"
         }
       ]
     },
@@ -893,7 +921,7 @@
       "id": "I_kwDOP9HHVc8AAAABdklPfQ",
       "title": "Clarify whether estimated carries an accuracy level and how it relates to measured accuracy levels",
       "url": "https://github.com/ietf-wg-green/green-design-work/issues/88",
-      "state": "OPEN",
+      "state": "CLOSED",
       "author": "williamchern",
       "authorAssociation": "COLLABORATOR",
       "assignees": [
@@ -904,8 +932,8 @@
       "labels": [],
       "body": "The draft defines accuracy levels for measured values, but it does not state whether estimated values also carry an accuracy level, or whether estimated and measured values are meant to be comparable on the same accuracy scale.\n\nThis leaves the accuracy positioning of estimated unclear. Without clarification, applications may incorrectly assume an estimated value is comparable to a measured value of the same or similar accuracy, or may not know how to treat estimated values when comparing or aggregating data. This is a semantics question, not a request for fixed thresholds.",
       "createdAt": "2026-11-09T03:41:12Z",
-      "updatedAt": "2026-12-08T06:44:35Z",
-      "closedAt": null,
+      "updatedAt": "2026-12-09T12:10:45Z",
+      "closedAt": "2026-12-09T12:10:44Z",
       "comments": [
         {
           "author": "bclaise",
@@ -1012,9 +1040,38 @@
       "labels": [],
       "body": "@janlindblad\n\nFollowing up on my email below, I would like to settle the units before posting draft-ietf-green-power-and-energy-yang-07, and the same decision applies to draft-claise-green-capability-discovery.\n\nTo make it concrete, is this what you have in mind? A typedef in ietf-power-and-energy-types, used by all Power leaves (instantaneous Power received and provided, nameplate-power, and the requested and enforced Power Cap):\n\n  typedef power-watts {\n    type decimal64 {\n      fraction-digits 3;\n      range \"0 .. max\";\n    }\n    units \"watts\";\n    description\n      \"A Power value in watts, with a resolution of one\n       milliwatt.\";\n  }\n\n  leaf instantaneous-power-received {\n    type power-watts;\n    ...\n  }\n\nThe -07 working copy has all Power leaves, including nameplate-power and the Power Cap, as uint64 in milliwatts, and the Energy counters as counter64 in milliwatt-hours, with a discontinuity-time leaf. A decimal64 with 3 fraction digits in watts would give the same 1 mW resolution and more readable values (750.0 instead of 750000), but we see two costs:\n\n1. Energy counters. There is no standard decimal64 counter type: RFC 9911 defines counters on uint32 and uint64 only, and none of the counter typedefs in the YANG Catalog is decimal64-based. Either the Energy counters stay counter64 in milliwatt-hours, and the model mixes watts for Power with milliwatt-hours for Energy, or they become decimal64 in watt-hours and lose the counter semantics and the discontinuity-time handling.\n\n2. Accuracy identities. The absolute thresholds of the accuracy identities (the -10, -100, and -1000 suffixes) are expressed in absolute units of the reported value, that is, milliwatts today. In watts, \u00b110 would mean \u00b110 W, so these thresholds would have to be redefined.\n\nSo what benefit do you expect beyond readability?\n\nRegards, Benoit ",
       "createdAt": "2026-12-04T13:58:38Z",
-      "updatedAt": "2026-12-04T13:58:38Z",
+      "updatedAt": "2026-12-09T12:59:50Z",
       "closedAt": null,
-      "comments": []
+      "comments": [
+        {
+          "author": "janlindblad",
+          "authorAssociation": "COLLABORATOR",
+          "body": "Yes, your understanding of my vague sketch is correct, that is exactly what I meant. Great parsing work!\n\nThe main reason I think this is a good idea is that it would keep us using SI-units, such as Watt, Volt, Ampere, ... instead of non-standard units like mW, etc. In science, the expectation is that reporting is done using SI units.\n\nFor implementors, it can be very easy. Keep using that int64 mW unit internally (e.g. a 750000 value). When reporting, just insert a dot . three positions from the end (e.g. \"750.000\").",
+          "createdAt": "2026-12-08T15:13:40Z",
+          "updatedAt": "2026-12-08T15:13:40Z"
+        },
+        {
+          "author": "janlindblad",
+          "authorAssociation": "COLLABORATOR",
+          "body": "Regarding the accuracy class definitions: Yes, we would need to redefine them. Maybe we should do that anyway.",
+          "createdAt": "2026-12-08T15:15:01Z",
+          "updatedAt": "2026-12-08T15:15:01Z"
+        },
+        {
+          "author": "bclaise",
+          "authorAssociation": "COLLABORATOR",
+          "body": "> Yes, your understanding of my vague sketch is correct, that is exactly what I meant. Great parsing work!\n> \n> The main reason I think this is a good idea is that it would keep us using SI-units, such as Watt, Volt, Ampere, ... instead of non-standard units like mW, etc. In science, the expectation is that reporting is done using SI units.\n> \n> For implementors, it can be very easy. Keep using that int64 mW unit internally (e.g. a 750000 value). When reporting, just insert a dot . three positions from the end (e.g. \"750.000\").\n\nWhile I see some value in reporting with this typedef (on the other hand, I am not really convinced: if it is only about presentation, that is a GUI job, not a modeling job), the key question is about Energy: do we want to mix W for Power with counter64 in mWh for Energy, or use decimal64 in Wh without counter semantics? I am not sure the switch to W is a good idea.\n",
+          "createdAt": "2026-12-08T16:10:08Z",
+          "updatedAt": "2026-12-08T16:10:08Z"
+        },
+        {
+          "author": "bclaise",
+          "authorAssociation": "COLLABORATOR",
+          "body": "This one is not addressed in draft-ietf-green-power-and-energy-yang-07. It needs more discussion\n",
+          "createdAt": "2026-12-09T12:59:50Z",
+          "updatedAt": "2026-12-09T12:59:50Z"
+        }
+      ]
     }
   ],
   "pulls": [
@@ -4458,25 +4515,35 @@
       "id": "PR_kwDOP9HHVc8AAAABUz1Oqg",
       "title": "Accuracy per direction; estimated identities carry no quantified accuracy",
       "url": "https://github.com/ietf-wg-green/green-design-work/pull/106",
-      "state": "OPEN",
+      "state": "MERGED",
       "author": "bclaise",
       "authorAssociation": "COLLABORATOR",
       "assignees": [],
       "labels": [],
       "body": "Closes #88.\r\n\r\nIssue #88 asks whether estimated values carry an accuracy level and whether they can be compared with measured values. This PR answers it, and gives each direction (received and provided) its own accuracy, so that the model never has to combine two accuracies.\r\n\r\nEstimated versus measured (#88):\r\n\r\n* The estimated identities describe how a value is obtained, not how accurate it is: they carry no quantified accuracy, and an estimated value cannot be placed on the same scale as a measured value. Stated in the accuracy section, in the data-source-accuracy hierarchy, and in the accuracy-estimated identity.\r\n* The double-accounting bullet no longer attributes \"+/-30%\" to device estimates.\r\n* Operational Considerations: the error bound of a consumption computed as received minus provided is, in the worst case, the sum of the two error bounds. With the Appendix A power supply at +/-2%, the 24 W loss is +/-15.5 W. When one value is estimated, no error bound can be derived.\r\n\r\nAccuracy per direction:\r\n\r\n* power and energy each have a received and a provided presence container, each with its own value (instantaneous-power or total-energy), data-source-accuracy, and measurement-local. power-factor is also reported per direction. nameplate-power, power-cap, and discontinuity-time stay at the Energy Object level.\r\n* A container exists only when the Energy Object receives or provides Power or Energy in that direction, through its own Power Interfaces or, for an aggregating Energy Object, through the Energy Objects that it aggregates. This keeps the accuracy-like-parent default from applying to a direction that does not exist.\r\n* accuracy-like-parent inherits per direction. If the parent Energy Object does not report that direction, for example the provided Power of a power supply contained in a chassis, the accuracy is unknown, and the Energy Object SHOULD report it explicitly.\r\n* The tree, the RFC 7460 mapping table, the Appendix A example, and the change log are updated.\r\n\r\nThe framework draft uses the old leaf names (RFC 7460 table and PoE example) and will need a follow-up PR.",
       "createdAt": "2026-12-07T12:34:38Z",
-      "updatedAt": "2026-12-08T06:48:15Z",
+      "updatedAt": "2026-12-09T12:10:43Z",
       "baseRepository": "ietf-wg-green/green-design-work",
       "baseRefName": "main",
-      "baseRefOid": "a7361d68cbb22b588292717d23ac2ea0f51b93df",
+      "baseRefOid": "5715e6b8ce0369d1f3dbc3e63010464e7fc9680b",
       "headRepository": "ietf-wg-green/green-design-work",
       "headRefName": "estimated-accuracy",
-      "headRefOid": "5229d2302b736184cc8daabb1f7132c5aea26634",
-      "closedAt": null,
-      "mergedAt": null,
-      "mergedBy": null,
-      "mergeCommit": null,
-      "comments": [],
+      "headRefOid": "9ae5f1b4ba5db2683f2711d99df76713e4e3418b",
+      "closedAt": "2026-12-09T12:10:43Z",
+      "mergedAt": "2026-12-09T12:10:43Z",
+      "mergedBy": "bclaise",
+      "mergeCommit": {
+        "oid": "461533176a9a3ccc4512037c8be903689e73b529"
+      },
+      "comments": [
+        {
+          "author": "bclaise",
+          "authorAssociation": "COLLABORATOR",
+          "body": "I adressed Marisol's comments part of this commits: https://github.com/ietf-wg-green/green-design-work/commit/9ae5f1b4ba5db2683f2711d99df76713e4e3418b\r\nAll are taken into account, except the point 6.\r\n\r\n",
+          "createdAt": "2026-12-09T12:09:45Z",
+          "updatedAt": "2026-12-09T12:09:45Z"
+        }
+      ],
       "reviews": [
         {
           "id": "PRR_kwDOP9HHVc8AAAABc6uEDg",
@@ -4490,6 +4557,69 @@
           "createdAt": "2026-12-08T06:48:15Z",
           "updatedAt": "2026-12-08T06:48:15Z",
           "comments": []
+        },
+        {
+          "id": "PRR_kwDOP9HHVc8AAAABdO7BOg",
+          "commit": {
+            "abbreviatedOid": "fc526dc"
+          },
+          "author": "marisolpalmero",
+          "authorAssociation": "COLLABORATOR",
+          "state": "COMMENTED",
+          "body": "",
+          "createdAt": "2026-12-09T08:41:41Z",
+          "updatedAt": "2026-12-09T09:10:43Z",
+          "comments": [
+            {
+              "originalPosition": 86,
+              "body": "Power factor only applies to AC power. For a power supply converting AC to\nDC, it is measured at the AC inlet of the PSU. The components fed by the DC\noutput (children) have no power factor.\n\nSuggest saying so in the description, for example: \"This leaf applies to\nEnergy Objects that draw AC power, such as a power supply or a device with an\nAC inlet. It is not meaningful for Energy Objects powered with DC, and SHOULD\nbe omitted for them.\"\n\nOn the typedef default of 100: this is consistent for DC, since the text says the Power Factor is considered 100% for DC. My only request is that the leaf descriptions say so, for example: \"For DC Power Inlets the Power Factor is 100%, and the leaf is usually omitted.\" The same sentence would go in the provided container, for DC Power Outlets such as the output of a power supply or Power over Ethernet.",
+              "createdAt": "2026-12-09T08:41:41Z",
+              "updatedAt": "2026-12-09T09:24:58Z"
+            },
+            {
+              "originalPosition": 160,
+              "body": "Same point as on the received side: power factor only applies to AC.\nOn the provided side it is meaningful when the outlets supply AC, for example\na PDU, a UPS or an inverter. It is not meaningful for DC outputs, such as the\nDC output of a power supply, Power over Ethernet or a DC battery discharge.\n\nSuggest adding to the description: \"This leaf applies when the Power Outlets\nsupply AC power. It SHOULD be omitted for DC outlets.\"\n\nAs on the received side, the typedef default of 100 would make an omitted\nleaf read as 100%. Should omitted be read as \"not applicable\"?",
+              "createdAt": "2026-12-09T08:44:44Z",
+              "updatedAt": "2026-12-09T09:10:43Z"
+            },
+            {
+              "originalPosition": 151,
+              "body": "I would replace original sentence by this one: \"The efficiency of an Energy Object that provides Power, such as a power supply, is the ratio of the **real Power** it provides to the **real Power** it receives\"",
+              "createdAt": "2026-12-09T08:51:20Z",
+              "updatedAt": "2026-12-09T09:10:43Z"
+            },
+            {
+              "originalPosition": 163,
+              "body": "suggestion to add to the description of power-factor in the **provided** container:\n\"The percent value of the Power Factor measured at the Power Outlets of the Energy Object, that is, the Power Factor of the loads that it supplies. For DC Power Outlets, such as the output of a power supply or Power over Ethernet, the Power Factor is 100%, and the leaf is usually omitted. This information is useful when these loads do not report their own Power Factor.\"",
+              "createdAt": "2026-12-09T08:54:06Z",
+              "updatedAt": "2026-12-09T09:10:43Z"
+            },
+            {
+              "originalPosition": 89,
+              "body": "Suggestion for the description of the power-factor in the received: \n\n\"The percent value of the Power Factor measured at the Power Inlets of the Energy Object. For DC Power Inlets the Power Factor is 100%, and the leaf is usually omitted. This information is important for understanding the electrical characteristics of the Energy Object and for correctly interpreting the received Power data.\"",
+              "createdAt": "2026-12-09T08:56:32Z",
+              "updatedAt": "2026-12-09T09:10:43Z"
+            },
+            {
+              "originalPosition": 153,
+              "body": "I know some vendors will relate the two metrics: efficiency and power factor. Not sure if we should dig into it, I think this also explains: \"The Power Factor is the ratio of real Power to apparent Power (reference in the GREEN Terminology draft), and the current drawn depends on the apparent Power, so a low Power Factor means a higher current for the same real Power, which can slightly increase losses, while the efficiency still compares only the real Power provided with the real Power received.\"",
+              "createdAt": "2026-12-09T09:10:26Z",
+              "updatedAt": "2026-12-09T09:10:43Z"
+            }
+          ]
+        },
+        {
+          "id": "PRR_kwDOP9HHVc8AAAABdPk_kw",
+          "commit": {
+            "abbreviatedOid": "fc526dc"
+          },
+          "author": "marisolpalmero",
+          "authorAssociation": "COLLABORATOR",
+          "state": "COMMENTED",
+          "body": "reviewing one my previous comments",
+          "createdAt": "2026-12-09T09:26:12Z",
+          "updatedAt": "2026-12-09T09:26:12Z",
+          "comments": []
         }
       ]
     },
@@ -4498,24 +4628,26 @@
       "id": "PR_kwDOP9HHVc8AAAABU2yoAQ",
       "title": "power-cap presence: drop the Nameplate Power as upper limit when no cap is enforced",
       "url": "https://github.com/ietf-wg-green/green-design-work/pull/107",
-      "state": "OPEN",
+      "state": "MERGED",
       "author": "bclaise",
       "authorAssociation": "COLLABORATOR",
       "assignees": [],
       "labels": [],
       "body": "The presence statement of the power-cap container in /energy-objects said: \"When this container is absent, no cap is enforced and the Nameplate Power is the upper limit.\"\n\nThe second half is not correct. For a power supply, the Nameplate Power is the rated provided Power (see the nameplate-power description), while a Power Cap limits the received Power, so the two are not comparable. Even for an Energy Object that only receives Power, the Nameplate Power is a design rating, not a limit that the device enforces.\n\nThis PR keeps \"When this container is absent, no cap is enforced.\" and adds a change log bullet. The YANG module is otherwise unchanged.",
       "createdAt": "2026-12-07T15:31:22Z",
-      "updatedAt": "2026-12-08T06:57:38Z",
+      "updatedAt": "2026-12-08T11:10:14Z",
       "baseRepository": "ietf-wg-green/green-design-work",
       "baseRefName": "main",
       "baseRefOid": "a7361d68cbb22b588292717d23ac2ea0f51b93df",
       "headRepository": "ietf-wg-green/green-design-work",
       "headRefName": "power-cap-presence",
       "headRefOid": "b5a7e9c1c17e5f83b3b8cc7eabd0228ee82dd9ae",
-      "closedAt": null,
-      "mergedAt": null,
-      "mergedBy": null,
-      "mergeCommit": null,
+      "closedAt": "2026-12-08T11:10:14Z",
+      "mergedAt": "2026-12-08T11:10:14Z",
+      "mergedBy": "bclaise",
+      "mergeCommit": {
+        "oid": "4fc0959f98e03bd90be69191f4e4c45141653f14"
+      },
       "comments": [],
       "reviews": [
         {
@@ -4538,25 +4670,35 @@
       "id": "PR_kwDOP9HHVc8AAAABU21Npw",
       "title": "Abstract: describe what the data model covers",
       "url": "https://github.com/ietf-wg-green/green-design-work/pull/108",
-      "state": "OPEN",
+      "state": "MERGED",
       "author": "bclaise",
       "authorAssociation": "COLLABORATOR",
       "assignees": [],
       "labels": [],
       "body": "The abstract was a single sentence. Following the abstracts of RFCs that define YANG data models (for example RFC 8343 and RFC 8345), it now says what the data model reports for each Energy Object (Power and Energy received and provided, with their accuracy, Nameplate Power, Power State, certifications, and relationships), what can be requested (Power State and Power Cap), and that its identities, types, and groupings can be reused by other data models, for example on a controller. It does not name the YANG modules.",
       "createdAt": "2026-12-07T15:33:36Z",
-      "updatedAt": "2026-12-08T07:02:02Z",
+      "updatedAt": "2026-12-08T11:13:55Z",
       "baseRepository": "ietf-wg-green/green-design-work",
       "baseRefName": "main",
-      "baseRefOid": "a7361d68cbb22b588292717d23ac2ea0f51b93df",
+      "baseRefOid": "4fc0959f98e03bd90be69191f4e4c45141653f14",
       "headRepository": "ietf-wg-green/green-design-work",
       "headRefName": "abstract",
-      "headRefOid": "46b677e1b35cf66b9ce813610131a1581993a840",
-      "closedAt": null,
-      "mergedAt": null,
-      "mergedBy": null,
-      "mergeCommit": null,
-      "comments": [],
+      "headRefOid": "191c34e0bcc43045d5ee50a6ce8b02d0c32220a6",
+      "closedAt": "2026-12-08T11:13:55Z",
+      "mergedAt": "2026-12-08T11:13:55Z",
+      "mergedBy": "bclaise",
+      "mergeCommit": {
+        "oid": "5715e6b8ce0369d1f3dbc3e63010464e7fc9680b"
+      },
+      "comments": [
+        {
+          "author": "marisolpalmero",
+          "authorAssociation": "COLLABORATOR",
+          "body": "good to approve",
+          "createdAt": "2026-12-08T09:56:46Z",
+          "updatedAt": "2026-12-08T09:56:46Z"
+        }
+      ],
       "reviews": [
         {
           "id": "PRR_kwDOP9HHVc8AAAABc63dlA",
@@ -4569,6 +4711,144 @@
           "body": "Good.",
           "createdAt": "2026-12-08T07:02:02Z",
           "updatedAt": "2026-12-08T07:02:02Z",
+          "comments": []
+        },
+        {
+          "id": "PRR_kwDOP9HHVc8AAAABc9IBuA",
+          "commit": {
+            "abbreviatedOid": "46b677e"
+          },
+          "author": "marisolpalmero",
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "body": "",
+          "createdAt": "2026-12-08T10:00:04Z",
+          "updatedAt": "2026-12-08T10:09:30Z",
+          "comments": [
+            {
+              "originalPosition": 1,
+              "body": "approved",
+              "createdAt": "2026-12-08T10:00:04Z",
+              "updatedAt": "2026-12-08T10:09:30Z"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 109,
+      "id": "PR_kwDOP9HHVc8AAAABVH64yg",
+      "title": "Containment: an Energy Object includes the Energy Objects that it contains",
+      "url": "https://github.com/ietf-wg-green/green-design-work/pull/109",
+      "state": "MERGED",
+      "author": "bclaise",
+      "authorAssociation": "COLLABORATOR",
+      "assignees": [],
+      "labels": [],
+      "body": "Depends on #106; until it is merged, the diff also shows #106. The containment changes are in the last commit.\r\n\r\nAppendix A had psu-1 powering its own parent, the chassis. This PR adopts containment: the values of an Energy Object include those of the Energy Objects that it contains. accuracy-like-parent already assumes this.\r\n\r\n- Section 3: containment defined; net Power is summed only over Energy Objects not contained in one another.\r\n- Relationships: no Power Source or Aggregation within a device (RFC 7326). Functional Enablement is generally established at the controller level, even within a device (redundancy, rerouting).\r\n- YANG: the presence statements no longer name a relationship type; instantaneous-power covers contained Energy Objects.\r\n- Appendix A: the chassis reports the 400 W of the device; ietf-hardware data added to show the containment.\r\n- Also: consistency fixes found in review (net Power accuracy wording, Appendix A accuracy and Power Factor, presence means \"can receive or provide\", Operational Considerations aggregation text).",
+      "createdAt": "2026-12-08T12:30:31Z",
+      "updatedAt": "2026-12-09T12:41:59Z",
+      "baseRepository": "ietf-wg-green/green-design-work",
+      "baseRefName": "main",
+      "baseRefOid": "55c4e426b228f2037181e1db71e72cd3c5ad8954",
+      "headRepository": "ietf-wg-green/green-design-work",
+      "headRefName": "containment",
+      "headRefOid": "1688fd9e693262be8dfad2127c6c26aae415ba33",
+      "closedAt": "2026-12-09T12:41:59Z",
+      "mergedAt": "2026-12-09T12:41:59Z",
+      "mergedBy": "bclaise",
+      "mergeCommit": {
+        "oid": "2680c104a549d52eb92894e566e52bd18c01756d"
+      },
+      "comments": [
+        {
+          "author": "marisolpalmero",
+          "authorAssociation": "COLLABORATOR",
+          "body": "Does this PR overlaps somehow with https://github.com/ietf-wg-green/green-design-work/pull/106? if so I would like to see 106 approved, before reviewing this one. \r\nBoth PRs will need to apply also changes to the framework draft... ",
+          "createdAt": "2026-12-09T09:18:46Z",
+          "updatedAt": "2026-12-09T09:18:46Z"
+        }
+      ],
+      "reviews": [
+        {
+          "id": "PRR_kwDOP9HHVc8AAAABdO5uiA",
+          "commit": {
+            "abbreviatedOid": "10c92df"
+          },
+          "author": "williamchern",
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "body": "\u201cThe values of an Energy Object include those of the Energy Objects\nthat it contains, following the containment tree of ietf-hardware\n{{!RFC8348}}. \u201d\n\u2014\u2014 I really like this description, it's kind of what is really implemented now.",
+          "createdAt": "2026-12-09T08:39:59Z",
+          "updatedAt": "2026-12-09T08:39:59Z",
+          "comments": []
+        },
+        {
+          "id": "PRR_kwDOP9HHVc8AAAABdSQf5A",
+          "commit": {
+            "abbreviatedOid": "1688fd9"
+          },
+          "author": "marisolpalmero",
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "body": "approving PR",
+          "createdAt": "2026-12-09T12:37:12Z",
+          "updatedAt": "2026-12-09T12:37:12Z",
+          "comments": []
+        }
+      ]
+    },
+    {
+      "number": 110,
+      "id": "PR_kwDOP9HHVc8AAAABVJjV0A",
+      "title": "Editorial fixes",
+      "url": "https://github.com/ietf-wg-green/green-design-work/pull/110",
+      "state": "MERGED",
+      "author": "bclaise",
+      "authorAssociation": "COLLABORATOR",
+      "assignees": [],
+      "labels": [],
+      "body": "- oper and admin descriptions: \"this Energy Object\" instead of \"this Component\".\n- IANA Considerations: the certification identities are used in the ietf-power-and-energy-types module.\n- Accuracy thresholds: the MAX rule is presented as this module's own, without attributing it to IEC 62053, IEC 61850-7-4, or IEEE 1451, which were cited without references and do not define it as stated.\n- Typos",
+      "createdAt": "2026-12-08T14:09:25Z",
+      "updatedAt": "2026-12-09T12:15:49Z",
+      "baseRepository": "ietf-wg-green/green-design-work",
+      "baseRefName": "main",
+      "baseRefOid": "461533176a9a3ccc4512037c8be903689e73b529",
+      "headRepository": "ietf-wg-green/green-design-work",
+      "headRefName": "editorial-fixes",
+      "headRefOid": "aa382190a872aeccd61be5981e593517180f47e2",
+      "closedAt": "2026-12-09T12:15:49Z",
+      "mergedAt": "2026-12-09T12:15:49Z",
+      "mergedBy": "bclaise",
+      "mergeCommit": {
+        "oid": "55c4e426b228f2037181e1db71e72cd3c5ad8954"
+      },
+      "comments": [],
+      "reviews": [
+        {
+          "id": "PRR_kwDOP9HHVc8AAAABdBn88w",
+          "commit": {
+            "abbreviatedOid": "9602b43"
+          },
+          "author": "marisolpalmero",
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "body": "All good from my side",
+          "createdAt": "2026-12-08T14:42:50Z",
+          "updatedAt": "2026-12-08T14:42:50Z",
+          "comments": []
+        },
+        {
+          "id": "PRR_kwDOP9HHVc8AAAABdO8NTw",
+          "commit": {
+            "abbreviatedOid": "9602b43"
+          },
+          "author": "williamchern",
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "body": "It's getting perfect, thanks.",
+          "createdAt": "2026-12-09T08:43:03Z",
+          "updatedAt": "2026-12-09T08:43:03Z",
           "comments": []
         }
       ]
