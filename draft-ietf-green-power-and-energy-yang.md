@@ -1,6 +1,6 @@
 ---
-title: Power and Energy YANG Module
-abbrev: GREEN-PEM-YANG
+title: A YANG Data Model for Power and Energy
+abbrev: GREEN PEM YANG
 docname: draft-ietf-green-power-and-energy-yang-latest
 category: std
 submissionType: IETF
@@ -49,6 +49,33 @@ normative:
     date: 2016-08
     target: https://datatracker.ietf.org/doc/html/rfc7950
 
+   RFC8341:
+    title: Network Configuration Access Control Model
+    date: 2018-03
+    target: https://datatracker.ietf.org/doc/html/rfc8341
+
+   RFC3688:
+    title: The IETF XML Registry
+    date: 2004-01
+    target: https://datatracker.ietf.org/doc/html/rfc3688
+
+   RFC6020:
+    title: YANG - A Data Modeling Language for the Network Configuration Protocol (NETCONF)
+    date: 2010-10
+    target: https://datatracker.ietf.org/doc/html/rfc6020
+
+   RFC9890:
+    title: An Update to YANG Module Names Registration
+    date: 2025-10
+    target: https://datatracker.ietf.org/doc/html/rfc9890
+
+informative:
+
+   RFC9907:
+    title: Guidelines for Authors and Reviewers of Documents Containing YANG Data Models
+    date: 2026-03
+    target: https://datatracker.ietf.org/doc/html/rfc9907
+
    RFC8340:
     title: YANG Tree Diagrams
     date: 2018-03
@@ -79,73 +106,42 @@ normative:
     date: 2021-05
     target: https://datatracker.ietf.org/doc/html/rfc9000
 
-   RFC8341:
-    title: Network Configuration Access Control Model
-    date: 2018-03
-    target: https://datatracker.ietf.org/doc/html/rfc8341
-
-   RFC3688:
-    title: The IETF XML Registry
-    date: 2004-01
-    target: https://datatracker.ietf.org/doc/html/rfc3688
-
-   RFC6020:
-    title: YANG - A Data Modeling Language for the Network Configuration Protocol (NETCONF)
-    date: 2010-10
-    target: https://datatracker.ietf.org/doc/html/rfc6020
-
-   RFC9890:
-    title: An Update to YANG Module Names Registration
-    date: 2025-10
-    target: https://datatracker.ietf.org/doc/html/rfc9890
-
-informative:
-
-   RFC9907:
-    title: Guidelines for Authors and Reviewers of Documents Containing YANG Data Models
-    date: 2026-03
-    target: https://datatracker.ietf.org/doc/html/rfc9907
-
-
-
 --- abstract
 
 This document defines a YANG data model for Power and Energy
-monitoring and control of devices within or connected to communication
-networks. For each Energy Object of a device, the data model reports
+monitoring and control of devices within or connected to a communication
+network. For each Energy Object of a device, the data model reports
 the Power and Energy that it receives and provides, together with the
 accuracy of these values, as well as its Nameplate Power, its Power
 State, its certifications, and its relationships with other Energy
-Objects. It also allows an administrator or a controller to request a
+Objects. The data model also allows an administrator or a controller to request a
 Power State or a Power Cap. Its identities, types, and groupings can
-be reused by other data models, for example on a controller.
+be reused by other data models, for example, on a controller.
 
 --- middle
 
 # Introduction
 
-{::boilerplate bcp14-tagged}
-
 This document defines a YANG data model for Power and Energy
 monitoring and control of devices within or connected to communication
-networks, for the use cases documented in
+networks. Main targeted use cases are documented in
 {{?I-D.ietf-green-use-cases}}.
 
 The data model includes both the monitoring and control of Energy
 Objects for networked devices.
 
-This YANG data model is based on the "GREEN framework"
-{{?I-D.ietf-green-framework}}, following the "GREEN terminology"
+This YANG data model is based on the "Framework for Energy Efficiency Management"
+{{?I-D.ietf-green-framework}}, following the "Terminology for Energy Efficiency Network Management"
 {{!I-D.ietf-green-terminology}}.
 
 Power and Energy Monitoring and Control can be applied to devices in
-communication networks. All identifiable devices with measurable or
+a communication network. All identifiable devices with measurable or
 representable Power and Energy characteristics fall within the scope
 of this specification. Target devices include, but are not limited to,
 routers, switches, Power over Ethernet (PoE) endpoints, smart Power
 Distribution Units (PDUs), and storage and compute servers.
 
-Where applicable, device monitoring extends to the Components of the
+Where applicable, device monitoring extends to the Components of a
 device as well as software and services running on the device. As a
 result, the metrics to be monitored include Device Level Energy
 Efficiency (DLEE), Component Level Energy Efficiency (CLEE), and
@@ -155,6 +151,8 @@ Processing Unit (LPU), a Switch Fabric Unit (SFU), and a Main
 Processing Unit (MPU).
 
 ## Terminology
+
+{::boilerplate bcp14-tagged}
 
 This document makes use of the terms defined in
 {{!I-D.ietf-green-terminology}}:
@@ -183,14 +181,31 @@ This document defines the following term, which is also capitalized:
 
 Power Cap:
 : An upper limit on the Power that an Energy Object receives,
-  enforced locally by the device, for example by reducing the clock
+  enforced locally by the device, for example, by reducing the clock
   frequency of a Component; also known as a power limit. It is set by
   an administrator or a controller, or by the device itself, for
-  example by its firmware. A controller that manages a power budget
+  example, by its firmware. A controller that manages a power budget
   shared by several Energy Objects, on one or several devices, does so
   by setting their individual Power Caps; the budget itself is not
   modeled in this document. Unlike the Nameplate Power, which is a
   fixed design value, a Power Cap can change during operation.
+
+The terminology for describing YANG modules is defined in {{RFC7950}}.
+
+The meanings of the symbols in the YANG tree diagrams are defined in
+{{RFC8340}}.
+
+# The GREEN Framework
+
+The "GREEN framework" described in {{?I-D.ietf-green-framework}}
+covers monitoring and controlling devices and Components where
+monitoring includes measuring Power, Energy, demand, and attributes of
+Power.
+
+For the whole picture of the monitoring interfaces and the relevant
+requirements, readers should refer to {{Section 3 of ?I-D.ietf-green-framework}}.
+
+# Power and Energy Data Model
 
 This document uses the terms Power and Energy in accordance with
 {{!I-D.ietf-green-terminology}}. Power refers to the instantaneous
@@ -204,24 +219,7 @@ necessary for accounting, reporting, and even for sustainability
 analysis. This specification includes both Power and Energy
 attributes.
 
-The terminology for describing YANG modules is defined in [RFC7950].
-The meanings of the symbols in the YANG tree diagrams are defined in
-[RFC8340].
-
-# The GREEN Framework
-
-The "GREEN framework" described in {{?I-D.ietf-green-framework}}
-covers monitoring and controlling devices and Components where
-monitoring includes measuring Power, Energy, demand and attributes of
-Power.
-
-For the whole picture of the monitoring interfaces and the relevant
-requirements, please refer to the "GREEN reference model" in
-{{?I-D.ietf-green-framework}}.
-
-# Power and Energy Data Model
-
-The Power and Energy Data Model reports the Power and Energy of each
+The Power and Energy data model reports the Power and Energy of each
 Energy Object, in fixed units per leaf (milliwatts for Power,
 including the Nameplate Power and the Power Cap, and milliwatt-hours
 for Energy), together with the measurement accuracy, etc.
@@ -241,8 +239,8 @@ switch is measured at its PoE ports, and the Power received by a powered
 device at its own Power Inlet; the difference is dissipated mainly in
 the cable and connectors.
 
-The values of an Energy Object include those of the Energy Objects
-that it contains, following the containment tree of ietf-hardware
+The values of attributes of an Energy Object include those of the Energy Objects
+that it contains, following the containment tree of "ietf-hardware"
 {{!RFC8348}}. For such an Energy Object, received is the Power or
 Energy that enters it, and provided is the Power or Energy that
 leaves it, through its own Power Interfaces or through those of the
@@ -280,11 +278,11 @@ remains while the battery is charging. The power-factor leaf is also
 reported per direction: at the Power Outlets, it is the Power Factor
 of the loads that the Energy Object supplies.
 
-The tree diagram of the ietf-power-and-energy module is given at the end
-of this section. The model uses the admin leaf in the power-state
-container of /energy-control and the oper leaf in the power-state
-container of /energy-objects to represent the intended (administrative)
-and operational (actual) Power States respectively. The two leaves
+The tree diagram of the "ietf-power-and-energy" YANG module is given at the end
+of this section. The data model uses the 'admin' leaf in the 'power-state'
+container of '/energy-control' and the 'oper' leaf in the 'power-state'
+container of '/energy-objects' to represent the intended (administrative)
+and operational (actual) Power States respectively. The two leafs
 together form the complete Power State management interface. The
 operational tree ('container energy-objects') will typically contain a
 significantly larger number of instances than the configuration tree
@@ -294,14 +292,14 @@ view of the intent. For this reason, although an NMDA (Network
 Management Datastore Architecture) design with a single "state" leaf
 (per {{?RFC8342}}) was considered, it is not adopted in this document.
 
-The model also allows an administrator or controller to request a
+The data model also allows an administrator or controller to request a
 Power Cap on an Energy Object, for example to cap the Power of a GPU
 in a cluster. The requested limit is
-configured in the power-cap container in /energy-control. The device
+configured in the 'power-cap' container in '/energy-control'. The device
 enforces the requested limit, or the closest value that the Energy
-Object supports, and reports the limit in effect in the power-cap
-container of the Power attributes in /energy-objects. The enforced
-limit can also result from a cap set outside this module, for example
+Object supports, and reports the limit in effect in the 'power-cap'
+container of the Power attributes in '/energy-objects'. The enforced
+limit can also result from a cap set outside this module, for example,
 by firmware; it is then reported in the operational state even if no
 cap is requested, and it can be lower than the requested limit. The
 range of limits that a Component accepts can be discovered before a
@@ -309,9 +307,9 @@ limit is requested, with "A YANG Data Model for Power State Capability
 Discovery" {{?I-D.claise-green-capability-discovery}}.
 
 The existence of a Power Cap and its effect are reported separately. The
-power-cap container in /energy-objects is present only while a cap is
+'power-cap' container in '/energy-objects' is present only while a cap is
 enforced, and the Energy Object then does not draw more Power than the
-enforced limit. The limiting leaf indicates whether the cap is
+enforced limit. The 'limiting' leaf indicates whether the cap is
 constraining the Energy Object at this time, that is, whether the
 Energy Object would draw more Power without the cap, so that its
 operation is reduced to stay within the limit. For example, with a cap
@@ -327,11 +325,11 @@ caps are typically enforced as an average over a time window, and the
 measurement accuracy blurs the comparison. The device, which applies
 the cap, knows whether it is constraining the Energy Object.
 
-The id of an entry in /energy-control/energy-objects/energy-object
+The 'id' of an entry in '/energy-control/energy-objects/energy-object'
 SHOULD be the id of an existing or anticipated entry in
-/energy-objects/energy-object. This allows an administrator or
+'/energy-objects/energy-object'. This allows an administrator or
 controller to correlate a configured Power State intent with the Energy
-Object being monitored. The id is a leafref with require-instance
+Object being monitored. The 'id' is a leafref with require-instance
 false, so that the configuration can be created before the Energy
 Object is introduced and remains after it has disappeared from the
 system. If the referred Energy Object does not currently exist, the
@@ -362,8 +360,8 @@ there is no relationship list under /energy-control); the
 relationship list under /energy-objects/energy-object is read-only
 operational data (config false).
 
-The Power Source Relationship (powered-by and powering) and the
-Aggregation Relationship (aggregated-by and aggregating) SHOULD NOT be
+The Power Source Relationship ('powered-by' and 'powering') and the
+Aggregation Relationship ('aggregated-by' and 'aggregating') SHOULD NOT be
 established between Energy Objects of the same device, consistently
 with the EMAN framework {{?RFC7326}}. The values of an Energy
 Object already include those of the Energy Objects that it contains,
@@ -387,12 +385,12 @@ depends on the redundancy, for example a Line Processing Unit (LPU)
 that requires only some of the Switch Fabric Units (SFUs) of the
 chassis, and on whether the network can reroute the traffic.
 
-A separate YANG module, ietf-power-and-energy-types, defines the
+A separate YANG module, "ietf-power-and-energy-types", defines the
 identities for the accuracy of the Power and Energy data sources,
 the Power States, and the relationships between Energy Objects; the
-power-factor type; and the groupings for the Power values, the
+'power-factor' type; and the groupings for the Power values, the
 Energy values, the certifications, and the relationships of an
-Energy Object. Other modules, for example a controller-side module,
+Energy Object. Other modules, for example, a controller-side module,
 can then reuse them without depending on the device data model.
 
 ~~~~ yangtree
@@ -402,25 +400,25 @@ can then reuse them without depending on the device data model.
 
 # Relationship to the Hardware YANG Data Model
 
-The ietf-hardware YANG Data Model for Hardware Management [RFC8348]
+The "ietf-hardware" YANG Data Model for Hardware Management [RFC8348]
 is required in connection with the 'source-component-id' leaf.
 
 In the Power and Energy YANG Module defined in this specification,
 the leaf 'source-component-id' refers to a hardware component
 defined in the ietf-hardware module [RFC8348].
 
-The ietf-hardware module provides three identifiers for hardware
+The "ietf-hardware" module provides three identifiers for hardware
 components: 'name', 'physical-index', and 'uuid'.  The 'name'
 leaf is the list key and uniquely identifies a component within
 a single device, but carries no uniqueness guarantee across
 different devices or management systems.  The 'physical-index'
 leaf optionally matches entPhysicalIndex in the Entity MIB
-[RFC6933] when the entity-mib feature is supported.  The 'uuid'
-leaf is a Universally Unique Identifier [RFC9562], intended to
+{{RFC6933}} when the 'entity-mib' feature is supported.  The 'uuid'
+leaf is a Universally Unique Identifier {{!RFC9562}}, intended to
 be unique across space and time, and therefore suitable for
 stable identification of a component across management systems.
 
-The GREEN YANG module imports the ietf-hardware module [RFC8348]
+The GREEN YANG module imports the "ietf-hardware" module [RFC8348]
 and uses the 'name' leaf as the value of 'source-component-id'. The
 'name' leaf is the list key of the hardware components and uniquely
 identifies a component within a single device. For component
@@ -428,7 +426,7 @@ identification across devices and management systems, the device
 SHOULD also report the 'uuid' leaf of the referenced component.
 
 The mapping between energy-object entries in this YANG Module and the
-hardware-components in ietf-hardware YANG module {{!RFC8348}} is
+hardware-components in "ietf-hardware" YANG module {{!RFC8348}} is
 designed to be 1:1, architecturally aligning each energy-object entry
 with exactly one physical hardware component via source-component-id.
 As no hardware class exists for hardware accelerators such as GPUs,
@@ -441,10 +439,10 @@ document the mappings between the UUIDs generated on the hardware side
 and the UUIDs on the controller side. In general, the devices (such as
 routers) generate the UUID, and the controller can query it.
 
-The ietf-hardware YANG module {{!RFC8348}} allows discovering all the
+The "ietf-hardware" YANG module {{!RFC8348}} allows discovering all the
 device components, including the containment tree, and the parent/child
 relationship, which determines the Energy Objects whose values an
-Energy Object includes (see the contains-child leaf-list in RFC 8348).
+Energy Object includes (see the contains-child leaf-list in {{!RFC8348}}).
 
 # Relationship to the EMAN Work
 
@@ -486,17 +484,17 @@ import the ietf-yang-semver module of
 {{!I-D.ietf-netmod-yang-semver}}, to carry the version of each module
 revision.
 
-## The ietf-power-and-energy-types YANG Module {#types-module}
+## The "ietf-power-and-energy-types" YANG Module {#types-module}
 
-The ietf-power-and-energy-types YANG module defines the identities
+The "ietf-power-and-energy-types" YANG module defines the identities
 for the accuracy of the Power and Energy data sources, the Power
 States, and the relationships between Energy Objects; the
 power-factor type; and the groupings for the Power values, the
 Energy values, the certifications, and the relationships of an
-Energy Object. They are used by the ietf-power-and-energy YANG
+Energy Object. They are used by the "ietf-power-and-energy" YANG
 module and intended for reuse by other modules.
 
-The identities used as values by the ietf-power-and-energy YANG
+The identities used as values by the "ietf-power-and-energy" YANG
 module are defined in the ietf-power-and-energy-types YANG module.
 A server that implements ietf-power-and-energy therefore also
 implements ietf-power-and-energy-types, since the valid values of an
@@ -508,9 +506,9 @@ that the server implements (Section 9.10.2 of {{RFC7950}}).
 ~~~~
 {: sourcecode-markers="true" sourcecode-name="ietf-power-and-energy-types@2026-12-03.yang"}
 
-## The ietf-power-and-energy YANG Module {#main-module}
+## The "ietf-power-and-energy" YANG Module {#main-module}
 
-The ietf-power-and-energy YANG module is used to monitor and control
+The "ietf-power-and-energy" YANG module is used to monitor and control
 Power and Energy usage of network devices and the Components on these
 devices.
 
@@ -518,16 +516,6 @@ devices.
 {::include yang/ietf-power-and-energy.yang}
 ~~~~
 {: sourcecode-markers="true" sourcecode-name="ietf-power-and-energy@2026-12-03.yang"}
-
-## The iana-power-and-energy YANG Module {#iana-module}
-
-The IANA-maintained identities for certification types are defined in
-the following module.
-
-~~~~ yang
-{::include yang/iana-power-and-energy.yang}
-~~~~
-{: sourcecode-markers="true" sourcecode-name="iana-power-and-energy@2026-12-03.yang"}
 
 # Operational Considerations {#operational-considerations}
 
@@ -1037,37 +1025,30 @@ Expert Review {{!RFC8126}}. The Designated Expert(s) should verify that:
   standards body, testing laboratory, regulatory authority, or
   equivalent organization.
 - The certification has a stable, publicly accessible reference.
-- The proposed identity name SHOULD be a short mnemonic derived
+- The proposed identity name should be a short mnemonic derived
   from the official certification name.
 
 When a new certification type is added to the registry, a new
-`identity` statement MUST be added to the `iana-power-and-energy` YANG
-module. The following substatements to the `identity` statement MUST be
+`identity` statement must be added to the `iana-power-and-energy` YANG
+module. The following substatements to the `identity` statement must be
 defined:
 
-- `base`: MUST contain the value `certification-type`.
+- `base`: contains the value `certification-type`.
 - `status`: Include only if a registration has been deprecated (use the
   value `deprecated`) or obsoleted (use the value `obsolete`).
-- `description`: MUST include the full name of the certification
+- `description`: includes the full name of the certification
   program and a brief description of its energy efficiency scope.
-  Lines MUST NOT exceed 72 characters.
-- `reference`: MUST include a stable URI to the certification program's
+  Lines must not exceed 72 characters.
+- `reference`: includes a stable URI to the certification program's
   official documentation or registry.
-
-Unassigned or reserved values MUST NOT be present in the module.
-
-When the "Power and Energy Certification Types" registry is updated
-with a new entry, a corresponding new `identity` statement MUST be
-added to the `iana-power-and-energy` YANG module, and a new revision
-statement MUST be added in front of the existing revision statements.
 
 IANA is requested to add the following note to the "Power and Energy
 Certification Types" registry:
 
-Certification types MUST NOT be directly added to the
+Certification types must not be directly added to the
 iana-power-and-energy YANG module. They MUST instead be added to the
 "Power and Energy Certification Types" registry. When this registry is
-updated, the iana-power-and-energy YANG module MUST be updated as
+updated, the iana-power-and-energy YANG module must be updated as
 defined in RFC XXXX.
 
 # Acknowledgments
@@ -1081,6 +1062,18 @@ and Amanda Baber for their helpful comments and reviews of this
 document.
 
 --- back
+
+## The "iana-power-and-energy" YANG Module {#iana-module}
+
+> Note to the RFC Editor: Please remove this module before publication as RFC.
+
+The IANA-maintained identities for certification types are defined in
+the following module.
+
+~~~~ yang
+{::include yang/iana-power-and-energy.yang}
+~~~~
+{: sourcecode-markers="true" sourcecode-name="iana-power-and-energy@2026-12-03.yang"}
 
 # Example: Modeling a 750 W Power Supply {#psu-example}
 
