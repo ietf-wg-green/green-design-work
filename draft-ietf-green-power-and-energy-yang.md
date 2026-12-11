@@ -280,7 +280,7 @@ of the loads that the Energy Object supplies.
 
 The tree diagram of the "ietf-power-and-energy" YANG module is given at the end
 of this section. The data model uses the 'admin' leaf in the 'power-state'
-container of '/energy-contro' and the 'oper' leaf in the 'power-state'
+container of '/energy-control' and the 'oper' leaf in the 'power-state'
 container of '/energy-objects' to represent the intended (administrative)
 and operational (actual) Power States respectively. The two leafs
 together form the complete Power State management interface. The
