@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-12-10T11:47:23.359356+00:00",
+  "timestamp": "2026-12-13T10:31:26.696434+00:00",
   "repo": "ietf-wg-green/green-design-work",
   "labels": [
     {
@@ -4850,6 +4850,53 @@
           "createdAt": "2026-12-09T08:43:03Z",
           "updatedAt": "2026-12-09T08:43:03Z",
           "comments": []
+        }
+      ]
+    },
+    {
+      "number": 111,
+      "id": "PR_kwDOP9HHVc8AAAABVx0Vug",
+      "title": "Some quick clean-up",
+      "url": "https://github.com/ietf-wg-green/green-design-work/pull/111",
+      "state": "OPEN",
+      "author": "boucadair",
+      "authorAssociation": "NONE",
+      "assignees": [],
+      "labels": [],
+      "body": "* minor edits flagged when reading the doc.\n* updates to be consistent with RFC9907\n* avoid normative language in IANA\n* etc.\n\nI hope to have more time to review more in details",
+      "createdAt": "2026-12-10T14:33:57Z",
+      "updatedAt": "2026-12-11T06:11:07Z",
+      "baseRepository": "ietf-wg-green/green-design-work",
+      "baseRefName": "main",
+      "baseRefOid": "2680c104a549d52eb92894e566e52bd18c01756d",
+      "headRepository": "boucadair/green-design-work",
+      "headRefName": "patch-1",
+      "headRefOid": "64aebedf951cdba31a0624625b9c50d6f5a2c21a",
+      "closedAt": null,
+      "mergedAt": null,
+      "mergedBy": null,
+      "mergeCommit": null,
+      "comments": [],
+      "reviews": [
+        {
+          "id": "PRR_kwDOP9HHVc8AAAABdw5_JA",
+          "commit": {
+            "abbreviatedOid": "e0a58e4"
+          },
+          "author": "williamchern",
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "body": "All good to me, except one small typo given blow, thanks.",
+          "createdAt": "2026-12-11T03:28:06Z",
+          "updatedAt": "2026-12-11T03:32:38Z",
+          "comments": [
+            {
+              "originalPosition": 222,
+              "body": "```suggestion\ncontainer of '/energy-control' and the 'oper' leaf in the 'power-state'\n```",
+              "createdAt": "2026-12-11T03:28:06Z",
+              "updatedAt": "2026-12-11T03:32:38Z"
+            }
+          ]
         }
       ]
     }
