@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-12-13T10:31:26.696434+00:00",
+  "timestamp": "2026-12-15T17:17:49.877664+00:00",
   "repo": "ietf-wg-green/green-design-work",
   "labels": [
     {
@@ -1040,7 +1040,7 @@
       "labels": [],
       "body": "@janlindblad\n\nFollowing up on my email below, I would like to settle the units before posting draft-ietf-green-power-and-energy-yang-07, and the same decision applies to draft-claise-green-capability-discovery.\n\nTo make it concrete, is this what you have in mind? A typedef in ietf-power-and-energy-types, used by all Power leaves (instantaneous Power received and provided, nameplate-power, and the requested and enforced Power Cap):\n\n  typedef power-watts {\n    type decimal64 {\n      fraction-digits 3;\n      range \"0 .. max\";\n    }\n    units \"watts\";\n    description\n      \"A Power value in watts, with a resolution of one\n       milliwatt.\";\n  }\n\n  leaf instantaneous-power-received {\n    type power-watts;\n    ...\n  }\n\nThe -07 working copy has all Power leaves, including nameplate-power and the Power Cap, as uint64 in milliwatts, and the Energy counters as counter64 in milliwatt-hours, with a discontinuity-time leaf. A decimal64 with 3 fraction digits in watts would give the same 1 mW resolution and more readable values (750.0 instead of 750000), but we see two costs:\n\n1. Energy counters. There is no standard decimal64 counter type: RFC 9911 defines counters on uint32 and uint64 only, and none of the counter typedefs in the YANG Catalog is decimal64-based. Either the Energy counters stay counter64 in milliwatt-hours, and the model mixes watts for Power with milliwatt-hours for Energy, or they become decimal64 in watt-hours and lose the counter semantics and the discontinuity-time handling.\n\n2. Accuracy identities. The absolute thresholds of the accuracy identities (the -10, -100, and -1000 suffixes) are expressed in absolute units of the reported value, that is, milliwatts today. In watts, \u00b110 would mean \u00b110 W, so these thresholds would have to be redefined.\n\nSo what benefit do you expect beyond readability?\n\nRegards, Benoit ",
       "createdAt": "2026-12-04T13:58:38Z",
-      "updatedAt": "2026-12-09T12:59:50Z",
+      "updatedAt": "2026-12-13T14:14:18Z",
       "closedAt": null,
       "comments": [
         {
@@ -1070,6 +1070,13 @@
           "body": "This one is not addressed in draft-ietf-green-power-and-energy-yang-07. It needs more discussion\n",
           "createdAt": "2026-12-09T12:59:50Z",
           "updatedAt": "2026-12-09T12:59:50Z"
+        },
+        {
+          "author": "janlindblad",
+          "authorAssociation": "COLLABORATOR",
+          "body": "We should of course change to W and Wh (or J) all over. I agree that presentation is not an issue here -- but **interoperability** is. The point with using SI-units is that this is what people expect in this day and age, imho. In the old SNMP world, creative units were frequently used for various implementation reasons, but most modern APIs out there use proper units now, in my experience. YANG modules should too. Decimal64 was invented for precisely this reason. Keep APIs clean and still allow simple implementations.",
+          "createdAt": "2026-12-13T14:14:18Z",
+          "updatedAt": "2026-12-13T14:14:18Z"
         }
       ]
     }
